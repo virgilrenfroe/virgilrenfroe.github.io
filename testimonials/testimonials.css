@@ -1,0 +1,106 @@
+/* Testimonial page extras. Tokens and base type come from sts-system.css.
+   This is not a lab, so the lab color field is not used. */
+
+html.sts-testimonial {
+  --sts-lab: var(--sts-ink);
+  --sts-on-lab: var(--sts-paper);
+}
+
+body.sts.sts-testimonial-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Pending approval must be unmissable, including on a phone. */
+.sts-pending {
+  margin: 0;
+  padding: 0.7rem var(--sts-padr) 0.7rem var(--sts-pad);
+  background: var(--sts-yellow);
+  color: var(--sts-ink);
+  font-family: var(--sts-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sts-testimonial-body .sts-nav {
+  background: var(--sts-ink);
+  color: var(--sts-paper);
+}
+
+.sts-quote-block {
+  flex: 1;
+  padding: 2.2rem var(--sts-padr) 2.4rem var(--sts-pad);
+  max-width: 46rem;
+}
+
+.sts-kicker {
+  margin: 0 0 1.2rem;
+  font-family: var(--sts-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sts-quote {
+  margin: 0;
+  font-family: var(--sts-display);
+  font-weight: 800;
+  font-optical-sizing: auto;
+  font-size: clamp(1.45rem, 4.6vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.sts-cite {
+  display: block;
+  margin: 1.6rem 0 0;
+  font-family: var(--sts-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+.sts-cite-role {
+  display: block;
+  margin-top: 0.35rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+
+.sts-context {
+  margin: 2.2rem 0 0;
+  max-width: 36rem;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.sts-testimonial-body .sts-foot {
+  margin-top: auto;
+  opacity: 0.7;
+}
+
+@media (min-width: 900px) {
+  .sts-pending,
+  .sts-quote-block,
+  .sts-testimonial-body .sts-nav,
+  .sts-testimonial-body .sts-foot {
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+  .sts-quote-block { padding-top: 3rem; padding-bottom: 3.2rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sts-back {
+    transition: opacity 200ms ease;
+  }
+}
