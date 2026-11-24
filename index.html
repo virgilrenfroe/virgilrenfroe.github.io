@@ -22,18 +22,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #efe6d2;
-    --ink: #12110c;
-    --mute: #4e4a40;
-    --accent: #1733c9;
-    --hair: rgba(18, 17, 12, 0.22);
-    --display: "Bricolage Grotesque", "Gill Sans", sans-serif;
-    --body: "Instrument Sans", "Helvetica Neue", sans-serif;
+    --paper: #f3efe6;
+    --ink: #14131a;
+    --mute: #4c4850;
+    --accent: #1e3ad6;
+    --display: "Bricolage Grotesque", sans-serif;
+    --body: "Instrument Sans", sans-serif;
     --mono: "Space Mono", ui-monospace, monospace;
     --pad: max(1.35rem, env(safe-area-inset-left, 0px));
     --padr: max(1.35rem, env(safe-area-inset-right, 0px));
-    --padt: max(1.15rem, env(safe-area-inset-top, 0px));
-    --padb: max(2.4rem, env(safe-area-inset-bottom, 0px));
+    --padt: max(1.2rem, env(safe-area-inset-top, 0px));
+    --padb: max(2.5rem, env(safe-area-inset-bottom, 0px));
   }
   * { box-sizing: border-box; }
   html, body {
@@ -45,177 +44,174 @@
   }
   body {
     font-family: var(--body);
-    line-height: 1.45;
     min-height: 100dvh;
+    line-height: 1.4;
   }
-  a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  /* Gate */
-  .gate {
+  #field, #stage {
     position: fixed;
     inset: 0;
-    z-index: 20;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  #field { z-index: 0; }
+  #stage { z-index: 1; }
+  body.is-gated #stage { pointer-events: auto; touch-action: none; cursor: grab; }
+  body.is-gated #stage.is-drag { cursor: grabbing; }
+  .fallback-field {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 80% 0%, rgba(180, 210, 255, 0.35), transparent 55%),
+      radial-gradient(90% 70% at 10% 100%, rgba(255, 196, 110, 0.22), transparent 50%),
+      var(--paper);
+  }
+
+  .gate-ui {
+    position: fixed; inset: 0; z-index: 2;
     display: none;
-    flex-direction: column;
-    background: var(--paper);
+    pointer-events: none;
     padding: var(--padt) var(--padr) var(--padb) var(--pad);
   }
-  body.is-gated .gate { display: flex; }
-  body.is-gated { overflow: hidden; }
+  body.is-gated .gate-ui { display: block; }
   .gate-skip {
-    align-self: flex-end;
+    position: absolute;
+    top: var(--padt);
+    right: var(--padr);
+    pointer-events: auto;
     font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--mute);
     text-decoration: underline;
-    text-underline-offset: 0.2em;
-    padding: 0.35rem 0 0.5rem;
+    text-underline-offset: 0.22em;
+    padding: 0.4rem 0;
+    z-index: 3;
   }
   .gate-line {
-    margin: 0.15rem 0 0.6rem;
+    position: absolute;
+    left: var(--pad);
+    right: var(--padr);
+    top: calc(var(--padt) + 2rem);
+    margin: 0;
+    max-width: 22rem;
     font-family: var(--display);
     font-weight: 500;
-    font-size: clamp(1.15rem, 5.4vw, 1.85rem);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    max-width: 22rem;
+    font-size: clamp(1.2rem, 5.5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    pointer-events: none;
   }
-  .gate-stage {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .gate-stage canvas {
-    width: 100%;
-    height: 100%;
-    max-width: 42rem;
-    max-height: 28rem;
-    touch-action: none;
-    display: block;
-    cursor: grab;
-  }
-  .gate-stage canvas.is-drag { cursor: grabbing; }
 
-  /* Page */
   main {
+    position: relative;
+    z-index: 2;
     padding: var(--padt) var(--padr) var(--padb) var(--pad);
     max-width: 76rem;
   }
+  body.is-gated main { visibility: hidden; }
   .hero {
     display: grid;
-    gap: 0.85rem 2rem;
-    padding: 0.4rem 0 1.6rem;
-    border-bottom: 1px solid var(--hair);
+    gap: 0.85rem;
+    padding: 0.35rem 0 1.35rem;
   }
   .name {
     margin: 0;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(3rem, 13vw, 8.25rem);
-    line-height: 0.86;
-    letter-spacing: -0.055em;
+    font-size: clamp(3.05rem, 13.5vw, 9.2rem);
+    line-height: 0.84;
+    letter-spacing: -0.06em;
     max-width: 100%;
   }
   .name span { display: block; }
   .frame {
     margin: 0;
-    max-width: 22rem;
-    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    max-width: 18.5rem;
+    font-size: clamp(1.02rem, 2.2vw, 1.22rem);
     line-height: 1.35;
-    color: var(--ink);
   }
   @media (min-width: 900px) {
-    .hero {
-      grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 0.7fr);
-      align-items: end;
-      padding-bottom: 2.1rem;
-    }
-    .frame { justify-self: end; text-align: right; padding-bottom: 0.35rem; }
+    .hero { padding: 1.2rem 0 1.6rem; max-width: 42rem; }
+    .frame { padding-bottom: 0.2rem; }
   }
 
-  .index { list-style: none; margin: 0; padding: 0.2rem 0 0; }
-  .index a {
+  .labs {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0 0;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.75rem;
-    row-gap: 0.2rem;
+    gap: 0.15rem 2.2rem;
+  }
+  .labs a {
+    display: block;
     text-decoration: none;
-    padding: 1.05rem 0;
-    border-bottom: 1px solid var(--hair);
+    padding: 1.05rem 0 1.15rem;
     max-width: 100%;
   }
-  .index a .n {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    padding-top: 0.62rem;
-  }
-  .index a .title {
+  .labs a .title {
     margin: 0;
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(1.55rem, 5.6vw, 3.15rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.7rem, 6.4vw, 3.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
   }
-  .index a .desc {
-    grid-column: 2;
-    margin: 0.15rem 0 0;
+  .labs a .desc {
+    margin: 0.4rem 0 0;
     color: var(--mute);
     font-size: 0.98rem;
     line-height: 1.4;
-    max-width: 38rem;
+    max-width: 28rem;
   }
-  .index a:hover .title,
-  .index a:focus-visible .title { color: var(--accent); }
+  .labs a:hover .title,
+  .labs a:focus-visible .title { color: var(--accent); }
   @media (min-width: 900px) {
-    .index a {
-      grid-template-columns: 2.2rem minmax(0, 0.9fr) minmax(0, 1fr);
-      column-gap: 1.25rem;
-      align-items: end;
-      padding: 1.35rem 0;
+    .labs {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4vw;
+      row-gap: 0.6rem;
+      padding-top: 0.8rem;
     }
-    .index a .desc {
-      grid-column: 3;
-      grid-row: 1;
-      margin: 0;
-      padding-bottom: 0.2rem;
-    }
-    .index li:nth-child(2) a { padding-left: 8vw; }
-    .index li:nth-child(4) a { padding-left: 11vw; }
-    .index li:nth-child(6) a { padding-left: 6vw; }
-    .index li:nth-child(odd):not(:first-child) a { padding-left: 2.4vw; }
+    .labs li:nth-child(1) { grid-column: 1; }
+    .labs li:nth-child(2) { grid-column: 2; margin-top: 3.6rem; }
+    .labs li:nth-child(3) { grid-column: 1; padding-left: 6vw; }
+    .labs li:nth-child(4) { grid-column: 2; margin-top: 0.4rem; }
+    .labs li:nth-child(5) { grid-column: 1 / -1; padding-left: 14vw; max-width: 54rem; }
+    .labs li:nth-child(6) { grid-column: 1; padding-top: 0.6rem; }
+    .labs li:nth-child(7) { grid-column: 2; padding-top: 2.4rem; }
+    .labs li:nth-child(5) .title { font-size: clamp(2.2rem, 6vw, 4.4rem); }
+    .labs a { padding: 0.85rem 0 1.05rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .index a .title { transition: color 160ms ease, transform 160ms ease; }
-    .index a:hover .title,
-    .index a:focus-visible .title { transform: translateX(0.3rem); }
-    body.just-entered main { animation: rise 0.55s ease both; }
+    .labs a .title { transition: color 180ms ease, transform 180ms ease; }
+    .labs a:hover .title,
+    .labs a:focus-visible .title { transform: translateX(0.35rem); }
+    body.just-entered main { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
     @keyframes rise {
-      from { opacity: 0; transform: translateY(0.8rem); }
+      from { opacity: 0; transform: translateY(1.1rem); }
       to { opacity: 1; transform: none; }
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .index a .title, body.just-entered main { transition: none; animation: none; }
+    .labs a .title, body.just-entered main { transition: none; animation: none; }
   }
 </style>
 </head>
 <body>
-  <div class="gate" id="gate" hidden>
+  <div class="fallback-field" id="fallbackField"></div>
+  <canvas id="field" aria-hidden="true" style="display:none"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div class="gate-ui" id="gateUi" hidden>
     <button type="button" class="gate-skip" id="gateSkip">Skip</button>
     <p class="gate-line" id="gateLine"></p>
-    <div class="gate-stage">
-      <canvas id="gateCanvas" width="800" height="520" aria-label=""></canvas>
-    </div>
   </div>
 
   <main id="main">
@@ -223,55 +219,47 @@
       <h1 class="name"><span>Virgil</span> <span>Renfroe</span></h1>
       <p class="frame">Writer and educator who builds interactive science labs.</p>
     </header>
-
-    <ul class="index">
+    <ul class="labs">
       <li>
-        <a href="/physics-lab/">
-          <span class="n">01</span>
+        <a href="/physics-lab/" data-tint="0.12,0.08,0.01">
           <h2 class="title">Physics Lab</h2>
           <p class="desc">Ten interactive physics lessons — mechanics, waves, circuits, magnets, and light — with numbers that change as you play.</p>
         </a>
       </li>
       <li>
-        <a href="/light-lab/">
-          <span class="n">02</span>
+        <a href="/light-lab/" data-tint="0.05,0.08,0.16">
           <h2 class="title">Light Lab</h2>
           <p class="desc">An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked.</p>
         </a>
       </li>
       <li>
-        <a href="/how-machines-work/">
-          <span class="n">03</span>
+        <a href="/how-machines-work/" data-tint="0.18,0.05,0.02">
           <h2 class="title">How Machines Work</h2>
           <p class="desc">A gear train passes rotation from one tooth to the next.</p>
         </a>
       </li>
       <li>
-        <a href="/how-atoms-work/">
-          <span class="n">04</span>
+        <a href="/how-atoms-work/" data-tint="0.04,0.05,0.18">
           <h2 class="title">How Atoms Work</h2>
           <p class="desc">An atom is the smallest piece of an element that still has that element’s chemistry.</p>
         </a>
       </li>
       <li>
-        <a href="/soft-matter-lab/">
-          <span class="n">05</span>
+        <a href="/soft-matter-lab/" data-tint="0.16,0.04,0.08">
           <h2 class="title">Soft Matter Lab</h2>
           <p class="desc">A waves, cloth, flow, and surface-tension exhibit for shop class and intro physics.</p>
         </a>
       </li>
       <li>
-        <a href="/seen-geometry/">
-          <span class="n">06</span>
+        <a href="/seen-geometry/" data-tint="0.04,0.1,0.07">
           <h2 class="title">Seen Geometry</h2>
           <p class="desc">Twelve pictures for a first course in coordinate geometry.</p>
         </a>
       </li>
       <li>
-        <a href="/course-samples/">
-          <span class="n">07</span>
+        <a href="/course-samples/" data-tint="0.06,0.06,0.04">
           <h2 class="title">Course samples</h2>
-          <p class="desc">Three 101s I taught, one AI literacy PD, one faculty sit-down, and six science structure samples I did not teach.</p>
+          <p class="desc">Three 101 courses, an AI literacy workshop, a faculty sit-down, and six science structure pieces.</p>
         </a>
       </li>
     </ul>
@@ -289,382 +277,551 @@
   var param = new URLSearchParams(location.search).get("gate");
   var forced = param === "lever" || param === "lens" || param === "bond" ? param : null;
   var show = reduce ? null : (forced || (sessionStorage.getItem(KEY) === "1" ? null : "lever"));
-
-  var gateEl = document.getElementById("gate");
-  var skipEl = document.getElementById("gateSkip");
-  var lineEl = document.getElementById("gateLine");
-  var canvas = document.getElementById("gateCanvas");
-  var ctx = canvas.getContext("2d");
-  var main = document.getElementById("main");
-  var mode = show;
+  var mode = show || "lens";
+  var entered = !show;
   var done = false;
   var hold = 0;
   var drag = null;
-  var pointer = { x: 0, y: 0, down: false };
   var state = {};
+  var dust = [];
+  var tint = [0, 0, 0];
+  var tintT = [0, 0, 0];
   var raf = 0;
+  var lastT = 0;
+  var frames = [];
+  var hidden = false;
+  var dprCap = 2;
+  var phone = Math.min(window.innerWidth, window.innerHeight) <= 500;
+  if (phone) dprCap = 1.5;
 
-  function enter() {
-    if (document.body.classList.contains("is-in")) return;
-    done = true;
-    sessionStorage.setItem(KEY, "1");
-    document.body.classList.remove("is-gated");
-    document.body.classList.add("is-in");
-    if (!reduce) document.body.classList.add("just-entered");
-    gateEl.hidden = true;
-    gateEl.setAttribute("aria-hidden", "true");
-    main.removeAttribute("aria-hidden");
-    main.removeAttribute("inert");
-    cancelAnimationFrame(raf);
-    var h = document.querySelector(".name");
-    if (h) h.setAttribute("tabindex", "-1"), h.focus({ preventScroll: true });
+  var field = document.getElementById("field");
+  var stage = document.getElementById("stage");
+  var ctx = stage.getContext("2d", { alpha: true });
+  var skipEl = document.getElementById("gateSkip");
+  var lineEl = document.getElementById("gateLine");
+  var gateUi = document.getElementById("gateUi");
+  var main = document.getElementById("main");
+  var fallback = document.getElementById("fallbackField");
+
+  function sizeCanvas(c, cap) {
+    var r = c.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, cap || dprCap);
+    var w = Math.max(1, Math.round(r.width * dpr));
+    var h = Math.max(1, Math.round(r.height * dpr));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return { w: r.width, h: r.height, dpr: dpr };
   }
 
-  if (!show) {
-    document.body.classList.add("is-in");
-    gateEl.hidden = true;
-    return;
+  /* ---------- light field (2D caustics — WebGL is optional and unused on WebKit) ---------- */
+  function drawField2D(c, w, h, now, open, tint) {
+    c.fillStyle = "#f3efe6";
+    c.fillRect(0, 0, w, h);
+    var t = (now || 0) * 0.001;
+    function pool(x, y, r, col, a) {
+      var g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, col.replace("A", a.toFixed(3)));
+      g.addColorStop(1, col.replace("A", "0"));
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+    }
+    var ox = Math.sin(t * 0.31) * w * 0.07;
+    var oy = Math.cos(t * 0.24) * h * 0.05;
+    var o2 = Math.sin(t * 0.19 + 1.2) * w * 0.06;
+    var a0 = 0.34 + 0.16 * open;
+    pool(w * 0.82 + ox * 0.4, h * 0.06, w * 0.72, "rgba(176,210,255,A)", a0 * 0.95);
+    pool(w * 0.22 + ox, h * 0.78 + oy, w * 0.55, "rgba(255,196,110,A)", a0 * 0.62);
+    pool(w * 0.62 + o2, h * 0.42, w * 0.38, "rgba(255,232,180,A)", a0 * 0.4);
+    pool(w * 0.08, h * 0.18 + oy * 0.5, w * 0.32, "rgba(255,255,255,A)", a0 * 0.45);
+    if (tint[0] + tint[1] + tint[2] > 0.001) {
+      c.fillStyle = "rgba(" + Math.round(tint[0]*2550) + "," + Math.round(tint[1]*2550) + "," + Math.round(tint[2]*2550) + "," + (0.18).toFixed(3) + ")";
+      c.fillRect(0, 0, w, h);
+    }
   }
+  var glSys = null;
 
-  gateEl.hidden = false;
-  document.body.classList.add("is-gated");
-  main.setAttribute("aria-hidden", "true");
-  main.setAttribute("inert", "");
-  lineEl.textContent = LINES[mode];
-  canvas.setAttribute("aria-label", LINES[mode]);
-
-  skipEl.addEventListener("click", function (e) { e.preventDefault(); enter(); });
-
+  /* ---------- helpers ---------- */
+  /* ---------- helpers ---------- */
   function cssSize() {
-    var r = canvas.getBoundingClientRect();
-    return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+    var r = stage.getBoundingClientRect();
+    return { w: r.width, h: r.height };
   }
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var s = cssSize();
-    canvas.width = Math.round(s.w * dpr);
-    canvas.height = Math.round(s.h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
   function toLocal(e) {
-    var r = canvas.getBoundingClientRect();
+    var r = stage.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
+  function sphere(c, x, y, r, c0, c1, spec) {
+    var g = c.createRadialGradient(x - r * 0.32, y - r * 0.38, r * 0.08, x, y, r);
+    g.addColorStop(0, c0);
+    g.addColorStop(0.55, c1);
+    g.addColorStop(1, "rgba(8,8,10,0.95)");
+    c.fillStyle = g;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    c.fillStyle = spec || "rgba(255,255,255,0.7)";
+    c.beginPath(); c.ellipse(x - r * 0.28, y - r * 0.34, r * 0.22, r * 0.14, -0.5, 0, Math.PI * 2); c.fill();
+  }
+  function softShadow(c, x, y, rx, ry, a) {
+    var g = c.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry));
+    g.addColorStop(0, "rgba(20,16,10," + a + ")");
+    g.addColorStop(1, "rgba(20,16,10,0)");
+    c.fillStyle = g;
+    c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill();
+  }
 
-  function init() {
-    var s = cssSize();
-    var w = s.w, h = s.h;
+  function initDust(w, h) {
+    dust = [];
+    var n = phone ? 18 : 32;
+    for (var i = 0; i < n; i++) {
+      dust.push({ x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.4, s: 4 + Math.random() * 12, p: Math.random() * 6.28 });
+    }
+  }
+  function drawDust(c, w, h, t) {
+    c.save();
+    c.fillStyle = "rgba(255,255,255,0.45)";
+    for (var i = 0; i < dust.length; i++) {
+      var d = dust[i];
+      var x = (d.x + Math.sin(t * 0.0004 * d.s + d.p) * 18 + t * 0.004) % w;
+      var y = (d.y + Math.cos(t * 0.0003 * d.s + d.p) * 10 + h) % h;
+      c.globalAlpha = 0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.001 + d.p));
+      c.beginPath(); c.arc(x, y, d.r, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  }
+
+  function initMode(w, h) {
     if (mode === "lever") {
       state.cx = w * 0.5;
-      state.cy = h * 0.58;
-      state.L = Math.min(w * 0.42, h * 0.55, 280);
-      state.m1 = 2;
-      state.d1 = state.L * 0.42;
-      state.m2 = 1;
-      state.d2 = state.L * 0.28;
-      state.d2Min = state.L * 0.22;
-      state.d2Max = state.L * 0.98;
+      state.cy = h * 0.62;
+      state.L = Math.min(w * 0.4, h * 0.42, 300);
+      state.m1 = 2; state.d1 = state.L * 0.42;
+      state.m2 = 1; state.d2 = state.L * 0.3; state.v2 = 0; state.target2 = state.d2;
+      state.d2Min = state.L * 0.22; state.d2Max = state.L * 0.98;
       state.angle = 0;
     } else if (mode === "lens") {
-      state.left = w * 0.08;
-      state.right = w * 0.92;
-      state.cy = h * 0.52;
+      state.left = w * 0.08; state.right = w * 0.92;
+      state.cy = h * 0.58;
       state.target = w * 0.78;
       state.f = Math.min(w * 0.22, 150);
-      state.lens = w * 0.32;
-      state.lensMin = w * 0.22;
-      state.lensMax = w * 0.62;
+      state.lens = w * 0.3; state.v = 0; state.targetX = state.lens;
+      state.lensMin = w * 0.2; state.lensMax = w * 0.6;
     } else {
-      var midY = h * 0.52;
-      state.r = Math.min(38, w * 0.09);
-      state.a = { x: w * 0.32, y: midY };
-      state.b = { x: w * 0.72, y: midY };
-      state.bond = 0;
+      var midY = h * 0.56;
+      state.r = Math.min(42, w * 0.1);
+      state.a = { x: w * 0.32, y: midY, vx: 0, vy: 0 };
+      state.b = { x: w * 0.7, y: midY, vx: 0, vy: 0 };
+      state.bond = 0; state.flash = 0;
     }
   }
 
-  function torque() {
-    return state.m2 * state.d2 - state.m1 * state.d1;
-  }
-
-  function hitLever(p) {
-    var ang = state.angle;
-    var x = state.cx + Math.cos(ang) * state.d2;
-    var y = state.cy + Math.sin(ang) * state.d2 - 22;
-    var dx = p.x - x, dy = p.y - y;
-    return dx * dx + dy * dy < 64 * 64;
-  }
-  function dragLever(p) {
-    state.d2 = Math.max(state.d2Min, Math.min(state.d2Max, p.x - state.cx));
-  }
-
-  function hitLens(p) {
-    var dx = p.x - state.lens, dy = p.y - state.cy;
-    return Math.abs(dx) < 36 && Math.abs(dy) < 90;
-  }
-  function dragLens(p) {
-    state.lens = Math.max(state.lensMin, Math.min(state.lensMax, p.x));
-  }
-
-  function hitAtom(p) {
-    function near(atom) {
-      var dx = p.x - atom.x, dy = p.y - atom.y;
-      return dx * dx + dy * dy < (state.r + 28) * (state.r + 28);
-    }
-    if (near(state.a)) return "a";
-    if (near(state.b)) return "b";
-    return null;
-  }
-  function dragAtom(which, p) {
-    var s = cssSize();
-    var m = state.r + 8;
-    var x = Math.max(m, Math.min(s.w - m, p.x));
-    var y = Math.max(m, Math.min(s.h - m, p.y));
-    state[which].x = x;
-    state[which].y = y;
-  }
-
-  canvas.addEventListener("pointerdown", function (e) {
-    if (done) return;
-    var p = toLocal(e);
-    pointer.down = true;
-    if (mode === "lever" && hitLever(p)) drag = "weight";
-    else if (mode === "lens" && hitLens(p)) drag = "lens";
-    else if (mode === "bond") drag = hitAtom(p);
-    if (drag) {
-      canvas.setPointerCapture(e.pointerId);
-      canvas.classList.add("is-drag");
-      if (mode === "lever") dragLever(p);
-      if (mode === "lens") dragLens(p);
-      if (mode === "bond" && drag) dragAtom(drag, p);
-    }
-  });
-  canvas.addEventListener("pointermove", function (e) {
-    if (!pointer.down || !drag || done) return;
-    var p = toLocal(e);
-    if (mode === "lever") dragLever(p);
-    if (mode === "lens") dragLens(p);
-    if (mode === "bond") dragAtom(drag, p);
-  });
-  function endDrag() {
-    drag = null;
-    pointer.down = false;
-    canvas.classList.remove("is-drag");
-  }
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-
-  function rounded(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function drawLever(w, h) {
-    var t = torque();
-    var target = Math.max(-0.34, Math.min(0.34, t / (state.m1 * state.L * 0.9)));
-    state.angle += (target - state.angle) * 0.22;
-    var ang = state.angle;
-    var cx = state.cx, cy = state.cy, L = state.L;
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "#12110c";
-    ctx.fillStyle = "#12110c";
-    ctx.lineWidth = 2;
-    // stand
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + 8);
-    ctx.lineTo(cx - 22, h * 0.86);
-    ctx.lineTo(cx + 22, h * 0.86);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(cx - 36, h * 0.86);
-    ctx.lineTo(cx + 36, h * 0.86);
-    ctx.stroke();
-    // fulcrum
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + 6);
-    ctx.lineTo(cx - 16, cy + 28);
-    ctx.lineTo(cx + 16, cy + 28);
-    ctx.closePath();
-    ctx.fill();
-    // beam
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(ang);
-    ctx.lineWidth = 8;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-L, 0);
-    ctx.lineTo(L, 0);
-    ctx.stroke();
-    // left (fixed) weight
-    ctx.beginPath();
-    ctx.arc(-state.d1, -26, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-state.d1, 0);
-    ctx.lineTo(-state.d1, -6);
-    ctx.stroke();
-    // right (drag) weight
-    ctx.fillStyle = "#1733c9";
-    ctx.beginPath();
-    ctx.arc(state.d2, -26, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#1733c9";
-    ctx.beginPath();
-    ctx.moveTo(state.d2, 0);
-    ctx.lineTo(state.d2, -10);
-    ctx.stroke();
-    ctx.restore();
+  /* ---------- gates ---------- */
+  function drawLever(c, w, h, dt) {
     var targetD = state.m1 * state.d1 / state.m2;
+    if (drag === "weight") {
+      state.v2 += (state.target2 - state.d2) * 0.22;
+    } else {
+      state.v2 += (state.target2 - state.d2) * 0.08;
+    }
+    state.v2 *= 0.78;
+    state.d2 += state.v2;
+    state.d2 = Math.max(state.d2Min, Math.min(state.d2Max, state.d2));
+    var torque = state.m2 * state.d2 - state.m1 * state.d1;
+    var angT = Math.max(-0.36, Math.min(0.36, torque / (state.m1 * state.L * 0.85)));
+    state.angle += (angT - state.angle) * 0.16;
+    var ang = state.angle, cx = state.cx, cy = state.cy, L = state.L;
+    // bench
+    var benchY = cy + 86;
+    var bg = c.createLinearGradient(0, benchY - 10, 0, h);
+    bg.addColorStop(0, "rgba(60,44,28,0.18)");
+    bg.addColorStop(0.15, "rgba(70,50,32,0.28)");
+    bg.addColorStop(1, "rgba(40,30,20,0.0)");
+    c.fillStyle = bg;
+    c.beginPath();
+    c.moveTo(0, benchY);
+    c.lineTo(w, benchY + 8);
+    c.lineTo(w, h); c.lineTo(0, h); c.fill();
+    softShadow(c, cx, benchY + 6, L * 0.9, 22, 0.22);
+    // stand
+    c.fillStyle = "#2a2420";
+    c.beginPath();
+    c.moveTo(cx, cy + 10);
+    c.lineTo(cx - 26, benchY);
+    c.lineTo(cx + 26, benchY);
+    c.closePath(); c.fill();
+    c.fillStyle = "#1a1614";
+    c.fillRect(cx - 40, benchY - 3, 80, 6);
+    // fulcrum
+    c.fillStyle = "#111";
+    c.beginPath();
+    c.moveTo(cx, cy + 4);
+    c.lineTo(cx - 18, cy + 30);
+    c.lineTo(cx + 18, cy + 30);
+    c.closePath(); c.fill();
+    var hg = c.createLinearGradient(cx - 10, cy + 4, cx + 12, cy + 30);
+    hg.addColorStop(0, "rgba(255,255,255,0.35)");
+    hg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = hg; c.fill();
+    // beam
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(ang);
+    softShadow(c, 0, 10, L, 10, 0.18);
+    var beam = c.createLinearGradient(0, -8, 0, 8);
+    beam.addColorStop(0, "#d9c4a0");
+    beam.addColorStop(0.45, "#b08958");
+    beam.addColorStop(1, "#6a4a28");
+    c.fillStyle = beam;
+    c.lineJoin = "round";
+    c.beginPath();
+    var bw = 9;
+    c.moveTo(-L, -bw); c.lineTo(L, -bw); c.lineTo(L, bw); c.lineTo(-L, bw); c.closePath(); c.fill();
+    c.fillStyle = "rgba(255,240,200,0.28)";
+    c.fillRect(-L, -bw, L * 2, 3);
+    // hook stems
+    c.strokeStyle = "#2a2018"; c.lineWidth = 3; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-state.d1, 0); c.lineTo(-state.d1, -8); c.stroke();
+    c.beginPath(); c.moveTo(state.d2, 0); c.lineTo(state.d2, -8); c.stroke();
+    var lx = -state.d1, ly = -28, rx = state.d2, ry = -24;
+    c.restore();
+    // world positions of weights
+    function rot(x, y) {
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      return { x: cx + x * ca - y * sa, y: cy + x * sa + y * ca };
+    }
+    var A = rot(-state.d1, -30);
+    var B = rot(state.d2, -26);
+    softShadow(c, A.x, A.y + 28, 24, 8, 0.25);
+    softShadow(c, B.x, B.y + 22, 18, 7, 0.22);
+    sphere(c, A.x, A.y, 24, "#6a6a70", "#1c1c20", "rgba(255,255,255,0.55)");
+    sphere(c, B.x, B.y, 17, "#6d7cff", "#1a2a9a", "rgba(220,230,255,0.85)");
     if (Math.abs(state.d2 - targetD) < state.L * 0.14) {
-      state.d2 += (targetD - state.d2) * 0.28;
-      if (Math.abs(state.d2 - targetD) < state.L * 0.04 && Math.abs(ang) < 0.05) {
+      state.target2 += (targetD - state.target2) * 0.2;
+      if (Math.abs(state.d2 - targetD) < state.L * 0.045 && Math.abs(ang) < 0.05) {
         hold++;
         if (hold > 14) succeed();
       }
     } else hold = 0;
+    state._hitB = B;
   }
 
-  function drawLens(w, h) {
-    var cy = state.cy, lens = state.lens, f = state.f, target = state.target;
-    var meet = lens + f;
-    ctx.clearRect(0, 0, w, h);
-    // optical axis
-    ctx.strokeStyle = "rgba(18,17,12,0.28)";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 6]);
-    ctx.beginPath();
-    ctx.moveTo(state.left - 4, cy);
-    ctx.lineTo(state.right + 4, cy);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    // incoming + outgoing rays
-    var ys = [-54, -27, 0, 27, 54];
-    var close = Math.abs(meet - target) < 10;
-    ctx.strokeStyle = close ? "#1733c9" : "#12110c";
-    ctx.lineWidth = 1.6;
-    ys.forEach(function (y) {
-      ctx.beginPath();
-      ctx.moveTo(state.left, cy + y);
-      ctx.lineTo(lens, cy + y);
-      ctx.lineTo(meet, cy);
-      if (meet < state.right) ctx.lineTo(state.right, cy - y * 0.15);
-      ctx.stroke();
+  function drawLens(c, w, h) {
+    if (drag === "lens") state.v += (state.targetX - state.lens) * 0.28;
+    else state.v += (state.targetX - state.lens) * 0.1;
+    state.v *= 0.75;
+    state.lens += state.v;
+    state.lens = Math.max(state.lensMin, Math.min(state.lensMax, state.lens));
+    var cy = state.cy, lens = state.lens, f = state.f, target = state.target, meet = lens + f;
+    var close = Math.abs(meet - target) < 12;
+    // bench lip
+    softShadow(c, w * 0.5, cy + 110, w * 0.42, 18, 0.12);
+    // incoming / outgoing volume
+    var ys = [-70, -42, -14, 14, 42, 70];
+    ys.forEach(function (y, i) {
+      var a = 0.045 + 0.03 * (1 - Math.abs(y) / 70);
+      var grd = c.createLinearGradient(state.left, cy, meet, cy);
+      grd.addColorStop(0, "rgba(255, 236, 170," + (a * 0.3) + ")");
+      grd.addColorStop(0.55, "rgba(255, 220, 120," + a + ")");
+      grd.addColorStop(1, close ? "rgba(255, 250, 230,0.85)" : "rgba(255, 230, 160,0.35)");
+      c.fillStyle = grd;
+      c.beginPath();
+      var thick = 3.5;
+      c.moveTo(state.left, cy + y - thick);
+      c.lineTo(lens, cy + y - thick);
+      c.lineTo(meet, cy - thick * 0.3);
+      c.lineTo(meet, cy + thick * 0.3);
+      c.lineTo(lens, cy + y + thick);
+      c.lineTo(state.left, cy + y + thick);
+      c.closePath(); c.fill();
     });
-    // lens
-    ctx.save();
-    ctx.translate(lens, cy);
-    ctx.fillStyle = "rgba(23,51,201,0.10)";
-    ctx.strokeStyle = "#1733c9";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 14, 86, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-    // target point
-    ctx.strokeStyle = "#12110c";
-    ctx.fillStyle = close ? "#1733c9" : "#12110c";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(target - 9, cy);
-    ctx.lineTo(target + 9, cy);
-    ctx.moveTo(target, cy - 9);
-    ctx.lineTo(target, cy + 9);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(target, cy, close ? 5 : 3, 0, Math.PI * 2);
-    ctx.fill();
+    // bloom at meet
+    var bloom = close ? 0.55 : 0.18;
+    var rg = c.createRadialGradient(meet, cy, 0, meet, cy, close ? 70 : 36);
+    rg.addColorStop(0, "rgba(255,252,230," + bloom + ")");
+    rg.addColorStop(0.3, "rgba(255,210,90," + (bloom * 0.45) + ")");
+    rg.addColorStop(1, "rgba(255,200,80,0)");
+    c.fillStyle = rg;
+    c.beginPath(); c.arc(meet, cy, close ? 70 : 36, 0, Math.PI * 2); c.fill();
+    // target card
+    softShadow(c, target, cy + 48, 16, 8, 0.18);
+    c.fillStyle = close ? "#f7f3ea" : "#e7e0d2";
+    c.save();
+    c.translate(target, cy);
+    c.fillRect(-8, -36, 16, 72);
+    c.fillStyle = close ? "#1e3ad6" : "#2a2620";
+    c.fillRect(-8, -2, 16, 4);
+    c.restore();
     if (close) {
-      hold++;
-      if (hold > 16) succeed();
-    } else hold = 0;
+      c.fillStyle = "rgba(255,255,240,0.95)";
+      c.beginPath(); c.arc(target, cy, 4.5, 0, Math.PI * 2); c.fill();
+    }
+    // glass lens
+    softShadow(c, lens, cy + 88, 28, 10, 0.16);
+    c.save();
+    c.translate(lens, cy);
+    var glass = c.createLinearGradient(-16, -90, 18, 90);
+    glass.addColorStop(0, "rgba(230,245,255,0.15)");
+    glass.addColorStop(0.35, "rgba(160,200,255,0.28)");
+    glass.addColorStop(0.55, "rgba(255,255,255,0.18)");
+    glass.addColorStop(1, "rgba(80,120,200,0.22)");
+    c.fillStyle = glass;
+    c.strokeStyle = "rgba(30, 58, 214, 0.85)";
+    c.lineWidth = 3;
+    c.beginPath(); c.ellipse(0, 0, 16, 92, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    // chromatic lip
+    c.strokeStyle = "rgba(255,80,80,0.25)"; c.lineWidth = 1;
+    c.beginPath(); c.ellipse(-1, 0, 16, 92, 0, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = "rgba(80,140,255,0.3)";
+    c.beginPath(); c.ellipse(1, 0, 16, 92, 0, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "rgba(255,255,255,0.55)";
+    c.beginPath(); c.ellipse(-5, -36, 4, 22, 0.1, 0, Math.PI * 2); c.fill();
+    c.restore();
+    if (close) { hold++; if (hold > 14) succeed(); } else hold = 0;
+    state._hitX = lens; state._hitY = cy;
   }
 
-  function drawBond(w, h) {
+  function drawBond(c, w, h, t) {
     var a = state.a, b = state.b, r = state.r;
+    function step(atom, tx, ty) {
+      atom.vx += (tx - atom.x) * 0.22;
+      atom.vy += (ty - atom.y) * 0.22;
+      atom.vx *= 0.72; atom.vy *= 0.72;
+      atom.x += atom.vx; atom.y += atom.vy;
+    }
+    if (drag === "a") step(a, state.tx, state.ty);
+    else if (drag === "b") step(b, state.tx, state.ty);
     var dx = b.x - a.x, dy = b.y - a.y;
     var dist = Math.hypot(dx, dy) || 1;
-    var need = r * 2 + 10;
-    ctx.clearRect(0, 0, w, h);
-    var catchR = need + Math.max(48, r * 1.6);
-    if (dist < catchR) {
-      var t = Math.max(0, 1 - (dist - need) / (catchR - need));
-      state.bond = Math.max(state.bond, t);
-    } else if (!drag) {
-      state.bond *= 0.92;
+    var need = r * 2 + 12;
+    var catchR = need + Math.max(52, r * 1.8);
+    if (dist < catchR && dist > need) {
+      var ux = dx / dist, uy = dy / dist;
+      var pull = dist < need + 40 ? 0.16 : 0.05;
+      a.x += ux * (dist - need) * -pull;
+      a.y += uy * (dist - need) * -pull;
+      b.x += ux * (dist - need) * pull;
+      b.y += uy * (dist - need) * pull;
+      state.bond = Math.max(state.bond, 1 - (dist - need) / (catchR - need));
     }
-    if (dist <= catchR && !done) {
-      if (dist > need) {
-        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        var ux = dx / dist, uy = dy / dist;
-        var pull = dist < need + 36 ? 0.45 : 0.18;
-        a.x += (mx - ux * need / 2 - a.x) * pull;
-        a.y += (my - uy * need / 2 - a.y) * pull;
-        b.x += (mx + ux * need / 2 - b.x) * pull;
-        b.y += (my + uy * need / 2 - b.y) * pull;
-      }
-      if (dist <= need + 12) {
-        state.bond = 1;
-        hold++;
-        if (hold > 12) succeed();
-      } else hold = 0;
-    } else if (state.bond < 1) hold = 0;
-    // bond
+    if (dist <= need + 14) {
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      var ux = dx / dist, uy = dy / dist;
+      a.x += (mx - ux * need / 2 - a.x) * 0.28;
+      a.y += (my - uy * need / 2 - a.y) * 0.28;
+      b.x += (mx + ux * need / 2 - b.x) * 0.28;
+      b.y += (my + uy * need / 2 - b.y) * 0.28;
+      state.bond = 1;
+      if (state.flash < 1) state.flash += 0.08;
+      hold++;
+      if (hold > 12) succeed();
+    } else { hold = 0; state.flash *= 0.9; if (dist > catchR) state.bond *= 0.9; }
+
+    // chamber vignette already in shader; add a well of shade
+    var vg = c.createRadialGradient(w * 0.5, h * 0.55, r * 2, w * 0.5, h * 0.55, Math.max(w, h) * 0.55);
+    vg.addColorStop(0, "rgba(10,12,28,0)");
+    vg.addColorStop(1, "rgba(10,12,28,0.08)");
+    c.fillStyle = vg; c.fillRect(0, 0, w, h);
+
     if (state.bond > 0.05) {
-      ctx.strokeStyle = "rgba(23,51,201," + (0.35 + 0.65 * state.bond) + ")";
-      ctx.lineWidth = 6 * state.bond;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
+      var midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+      c.strokeStyle = "rgba(90, 140, 255," + (0.35 + 0.55 * state.bond) + ")";
+      c.lineWidth = 7 * state.bond;
+      c.lineCap = "round";
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+      c.strokeStyle = "rgba(230,240,255," + (0.2 + 0.5 * state.bond) + ")";
+      c.lineWidth = 2.2 * state.bond;
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
     }
-    function atom(p, fill, letter) {
-      ctx.fillStyle = fill;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#12110c";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = "#efe6d2";
-      ctx.font = "700 " + Math.round(r * 0.85) + "px 'Bricolage Grotesque', sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(letter, p.x, p.y + 1);
+    if (state.flash > 0.02) {
+      var fl = c.createRadialGradient( (a.x+b.x)/2, (a.y+b.y)/2, 0, (a.x+b.x)/2, (a.y+b.y)/2, r * 4);
+      fl.addColorStop(0, "rgba(200,220,255," + (0.35 * state.flash) + ")");
+      fl.addColorStop(1, "rgba(200,220,255,0)");
+      c.fillStyle = fl; c.fillRect(0, 0, w, h);
     }
-    atom(a, "#1733c9", "H");
-    atom(b, "#12110c", "H");
+    function atom(p, core, shell, letter) {
+      var halo = c.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.1);
+      halo.addColorStop(0, shell);
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = halo;
+      c.beginPath(); c.arc(p.x, p.y, r * 2.1, 0, Math.PI * 2); c.fill();
+      sphere(c, p.x, p.y, r, core, shell.replace("0.35", "1"), "rgba(255,255,255,0.7)");
+      // orbit
+      c.save();
+      c.translate(p.x, p.y);
+      c.strokeStyle = "rgba(255,255,255,0.28)";
+      c.lineWidth = 1;
+      c.beginPath(); c.ellipse(0, 0, r * 1.45, r * 0.55, t * 0.0007, 0, Math.PI * 2); c.stroke();
+      var ox = Math.cos(t * 0.002 + p.x) * r * 1.45;
+      var oy = Math.sin(t * 0.002 + p.x) * r * 0.55;
+      c.fillStyle = "#fff";
+      c.beginPath(); c.arc(ox, oy, 2.2, 0, Math.PI * 2); c.fill();
+      c.restore();
+      c.fillStyle = "#f3efe6";
+      c.font = "700 " + Math.round(r * 0.8) + "px 'Bricolage Grotesque', sans-serif";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(letter, p.x, p.y + 1);
+    }
+    atom(a, "#9eb0ff", "rgba(30,58,214,0.35)", "H");
+    atom(b, "#3a3a42", "rgba(20,20,24,0.35)", "H");
+  }
+
+  function drawIdle(c, w, h, t) {
+    var phone = w < 700;
+    var x = phone ? w * 0.82 : w * 0.72;
+    var y = phone ? h * 0.11 : h * 0.26;
+    var rx = phone ? 48 : 120;
+    var ry = phone ? 62 : 150;
+    var sway = Math.sin(t * 0.0006) * (phone ? 3 : 8);
+    softShadow(c, x, y + ry * 0.85, rx * 0.9, 16, 0.1);
+    c.save();
+    c.translate(x + sway * 0.2, y);
+    c.rotate(0.18 + Math.sin(t * 0.0005) * 0.05);
+    var glass = c.createLinearGradient(-rx, -ry, rx, ry);
+    glass.addColorStop(0, "rgba(255,255,255,0.0)");
+    glass.addColorStop(0.35, "rgba(180,210,255,0.28)");
+    glass.addColorStop(0.52, "rgba(255,255,255,0.5)");
+    glass.addColorStop(0.7, "rgba(255,214,140,0.16)");
+    glass.addColorStop(1, "rgba(80,120,200,0.12)");
+    c.fillStyle = glass;
+    c.strokeStyle = "rgba(30,58,214,0.4)";
+    c.lineWidth = phone ? 2 : 3;
+    c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(255,90,90,0.18)"; c.lineWidth = 1;
+    c.beginPath(); c.ellipse(-2, 0, rx, ry, 0, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = "rgba(80,140,255,0.22)";
+    c.beginPath(); c.ellipse(2, 0, rx, ry, 0, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "rgba(255,255,255,0.55)";
+    c.beginPath(); c.ellipse(-rx * 0.28, -ry * 0.28, rx * 0.16, ry * 0.28, 0.3, 0, Math.PI * 2); c.fill();
+    c.restore();
   }
 
   function succeed() {
     if (done) return;
     done = true;
-    setTimeout(enter, reduce ? 0 : 320);
+    setTimeout(enter, reduce ? 0 : 380);
   }
 
-  function frame() {
-    if (done && !document.body.classList.contains("is-gated")) return;
+  function enter() {
+    if (document.body.classList.contains("is-in") && !document.body.classList.contains("is-gated")) return;
+    entered = true; done = true;
+    sessionStorage.setItem(KEY, "1");
+    document.body.classList.remove("is-gated");
+    document.body.classList.add("is-in");
+    if (!reduce) document.body.classList.add("just-entered");
+    gateUi.hidden = true;
+    gateUi.setAttribute("aria-hidden", "true");
+    stage.style.pointerEvents = "none";
+    main.removeAttribute("aria-hidden");
+    main.removeAttribute("inert");
+    var h = document.querySelector(".name");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- input ---------- */
+  stage.addEventListener("pointerdown", function (e) {
+    if (!document.body.classList.contains("is-gated") || done) return;
+    var p = toLocal(e);
+    if (mode === "lever" && state._hitB) {
+      var dx = p.x - state._hitB.x, dy = p.y - state._hitB.y;
+      if (dx * dx + dy * dy < 70 * 70) { drag = "weight"; state.target2 = state.d2; }
+    } else if (mode === "lens") {
+      if (Math.abs(p.x - state._hitX) < 40 && Math.abs(p.y - state._hitY) < 100) {
+        drag = "lens"; state.targetX = state.lens;
+      }
+    } else if (mode === "bond") {
+      function near(atom) {
+        var dx = p.x - atom.x, dy = p.y - atom.y;
+        return dx * dx + dy * dy < (state.r + 30) * (state.r + 30);
+      }
+      if (near(state.a)) drag = "a";
+      else if (near(state.b)) drag = "b";
+      if (drag) { state.tx = p.x; state.ty = p.y; }
+    }
+    if (drag) {
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add("is-drag");
+      if (mode === "lever") state.target2 = Math.max(state.d2Min, Math.min(state.d2Max, p.x - state.cx));
+      if (mode === "lens") state.targetX = Math.max(state.lensMin, Math.min(state.lensMax, p.x));
+    }
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!drag || done) return;
+    var p = toLocal(e);
+    if (mode === "lever") state.target2 = Math.max(state.d2Min, Math.min(state.d2Max, p.x - state.cx));
+    if (mode === "lens") state.targetX = Math.max(state.lensMin, Math.min(state.lensMax, p.x));
+    if (mode === "bond") { state.tx = p.x; state.ty = p.y; }
+  });
+  function endDrag() { drag = null; stage.classList.remove("is-drag"); }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  skipEl.addEventListener("click", function (e) { e.preventDefault(); succeed(); enter(); });
+
+  document.querySelectorAll(".labs a").forEach(function (a) {
+    a.addEventListener("pointerenter", function () {
+      var p = (a.getAttribute("data-tint") || "0,0,0").split(",");
+      tintT = [parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2])];
+    });
+    a.addEventListener("pointerleave", function () { tintT = [0, 0, 0]; });
+  });
+
+  /* ---------- loop ---------- */
+  function loop(now) {
+    if (hidden) { raf = requestAnimationFrame(loop); return; }
+    var s = sizeCanvas(stage, dprCap);
+    ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+    if (!dust.length) initDust(s.w, s.h);
+    tint[0] += (tintT[0] - tint[0]) * 0.08;
+    tint[1] += (tintT[1] - tint[1]) * 0.08;
+    tint[2] += (tintT[2] - tint[2]) * 0.08;
+    var open = entered ? 1 : 0.45;
+    drawField2D(ctx, s.w, s.h, reduce ? 0 : (now || 0), open, tint);
+    if (!entered && show) {
+      if (mode === "lever") drawLever(ctx, s.w, s.h);
+      else if (mode === "lens") drawLens(ctx, s.w, s.h);
+      else drawBond(ctx, s.w, s.h, now || 0);
+      if (!reduce) drawDust(ctx, s.w, s.h, now || 0);
+    } else if (!reduce) {
+      drawIdle(ctx, s.w, s.h, now || 0);
+    }
+    if (lastT) {
+      var ms = now - lastT;
+      frames.push(ms);
+      if (frames.length > 90) frames.shift();
+    }
+    lastT = now;
+    if (!(reduce && entered)) raf = requestAnimationFrame(loop);
+    else raf = 0;
+  }
+  window.__perf = function () {
+    if (!frames.length) return { fps: 0, ms: 0 };
+    var avg = frames.reduce(function (a, b) { return a + b; }, 0) / frames.length;
+    return { fps: Math.round(1000 / avg), ms: Math.round(avg * 10) / 10, n: frames.length };
+  };
+
+  var ro = new ResizeObserver(function () {
     var s = cssSize();
-    if (mode === "lever") drawLever(s.w, s.h);
-    if (mode === "lens") drawLens(s.w, s.h);
-    if (mode === "bond") drawBond(s.w, s.h);
-    raf = requestAnimationFrame(frame);
-  }
+    if (!entered) initMode(s.w, s.h);
+    initDust(s.w, s.h);
+  });
+  ro.observe(stage);
 
-  window.addEventListener("resize", function () { resize(); init(); });
-  resize();
-  init();
-  raf = requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", function () {
+    hidden = document.visibilityState === "hidden";
+    if (!hidden && !raf) raf = requestAnimationFrame(loop);
+  });
+
+  if (show) {
+    document.body.classList.add("is-gated");
+    gateUi.hidden = false;
+    lineEl.textContent = LINES[mode];
+    stage.setAttribute("aria-label", LINES[mode]);
+    main.setAttribute("aria-hidden", "true");
+    main.setAttribute("inert", "");
+    var s0 = cssSize();
+    initMode(s0.w, s0.h);
+  } else {
+    document.body.classList.add("is-in");
+    gateUi.hidden = true;
+    entered = true;
+  }
+  raf = requestAnimationFrame(loop);
 })();
 </script>
 </body>
