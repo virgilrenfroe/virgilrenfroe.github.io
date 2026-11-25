@@ -218,10 +218,22 @@
   }
   .piece {
     margin: 0;
-    padding: 1.05rem 0 1.15rem;
+    padding: 0;
     border-top: 2px solid rgba(255, 255, 255, 0.35);
   }
-  .piece:last-child { padding-bottom: 0; }
+  .piece-hit {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    padding: 1.05rem 0 1.15rem;
+  }
+  .piece:last-child .piece-hit { padding-bottom: 0; }
+  a.piece-hit { cursor: pointer; }
+  a.piece-hit .piece-name {
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+    text-decoration-thickness: 0.07em;
+  }
   .piece-name {
     margin: 0;
     font-family: var(--display);
@@ -314,6 +326,9 @@
     }
     .enter-labs:hover .slab,
     .enter-labs:focus-visible .slab { transform: scale(1.05); }
+    a.piece-hit .piece-name { transition: transform 220ms cubic-bezier(.2,.8,.2,1); transform-origin: left center; }
+    a.piece-hit:hover .piece-name,
+    a.piece-hit:focus-visible .piece-name { transform: translateX(0.12em); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-disc, .hero-slash, .name .n2, .slab, .title { transform: none !important; transition: none; }
@@ -346,22 +361,28 @@
         <p class="desc">CRM and books for home-improvement shops — leads, schedule, sales, payments, and books on one desk.</p>
         <ul class="pieces">
           <li class="piece">
-            <h3 class="piece-name">The landing</h3>
-            <p class="piece-desc">A short public page about ShopConvergence.</p>
+            <a class="piece-hit" href="https://landing-production-7d86.up.railway.app/">
+              <h3 class="piece-name">The landing</h3>
+              <p class="piece-desc">A short public page about ShopConvergence.</p>
+            </a>
           </li>
           <li class="piece">
-            <h3 class="piece-name">The desk</h3>
-            <p class="piece-desc">Today is already laid out. The desk can change how it looks and what it shows.</p>
-            <figure class="clip">
-              <a class="clip-still" href="assets/desk-customize.mp4">
-                <img src="assets/desk-customize.jpg" width="1280" height="720" alt="Example data. A short silent clip of the desk changing how it looks." />
-              </a>
-              <figcaption>Example data. A short silent clip of the desk changing how it looks. <a class="clip-link" href="assets/desk-customize.mp4">Watch the clip</a></figcaption>
-            </figure>
+            <div class="piece-hit">
+              <h3 class="piece-name">The desk</h3>
+              <p class="piece-desc">Today is already laid out. The desk can change how it looks and what it shows.</p>
+              <figure class="clip">
+                <a class="clip-still" href="assets/desk-customize.mp4">
+                  <img src="assets/desk-customize.jpg" width="1280" height="720" alt="Example data. A short silent clip of the desk changing how it looks." />
+                </a>
+                <figcaption>Example data. A short silent clip of the desk changing how it looks. <a class="clip-link" href="assets/desk-customize.mp4">Watch the clip</a></figcaption>
+              </figure>
+            </div>
           </li>
           <li class="piece">
-            <h3 class="piece-name">Close</h3>
-            <p class="piece-desc">The in-home estimating app. Signed jobs land on the desk. It needs a signal.</p>
+            <a class="piece-hit" href="https://pitch-production-8043.up.railway.app/piedmont/kitchen">
+              <h3 class="piece-name">Close</h3>
+              <p class="piece-desc">The in-home estimating app. Signed jobs land on the desk. It needs a signal.</p>
+            </a>
           </li>
         </ul>
       </section>
