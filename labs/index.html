@@ -60,8 +60,7 @@
   .exhibit--physics :focus-visible,
   .exhibit--atoms :focus-visible,
   .exhibit--soft :focus-visible,
-  .exhibit--machines :focus-visible,
-  .exhibit--samples :focus-visible { outline-color: #fff; }
+  .exhibit--machines :focus-visible { outline-color: #fff; }
 
   #stage {
     position: fixed;
@@ -335,8 +334,6 @@
   .exhibit--soft .slab { background: var(--magenta); }
   .exhibit--geometry { --tilt: 2deg; color: var(--ink); }
   .exhibit--geometry .slab { background: var(--teal); }
-  .exhibit--samples { --tilt: -3deg; color: var(--yellow); }
-  .exhibit--samples .slab { background: var(--ink); }
 
   .exhibit--physics .motif { color: var(--yellow); }
   .exhibit--light .motif { color: var(--cobalt); }
@@ -344,7 +341,6 @@
   .exhibit--atoms .motif { color: #d9c8ff; }
   .exhibit--soft .motif { color: #ffd0e0; }
   .exhibit--geometry .motif { color: var(--ink); }
-  .exhibit--samples .motif { color: var(--yellow); }
 
   .exhibit--physics.exhibit--clip,
   .exhibit--light.exhibit--clip,
@@ -396,7 +392,6 @@
     .exhibit--soft { grid-column: 1; --tilt: -6deg; margin-top: -4rem; }
     .exhibit--soft .title { font-size: clamp(4.6rem, 9vw, 9.2rem); }
     .exhibit--geometry { grid-column: 1; --tilt: 3deg; }
-    .exhibit--samples { grid-column: 2; --tilt: -4deg; margin-top: 6vh; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -411,7 +406,6 @@
     .exhibit--atoms { animation-delay: 0.16s; }
     .exhibit--soft { animation-delay: 0.2s; }
     .exhibit--geometry { animation-delay: 0.24s; }
-    .exhibit--samples { animation-delay: 0.28s; }
     @keyframes slam {
       from { opacity: 0; transform: translateY(3.2rem) scale(0.94); }
       to { opacity: 1; transform: none; }
@@ -513,14 +507,6 @@
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 L90 82 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="12" r="4" fill="currentColor"/><circle cx="90" cy="82" r="4" fill="currentColor"/><circle cx="10" cy="82" r="4" fill="currentColor"/></svg>
           <h2 class="title"><span>Seen</span> <span>Geometry</span></h2>
           <p class="desc">Twelve pictures for a first course in coordinate geometry.</p>
-        </a>
-      </li>
-      <li class="exhibit exhibit--samples">
-        <a href="/course-samples/">
-          <span class="slab" aria-hidden="true"></span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="18" width="46" height="62" fill="none" stroke="currentColor" stroke-width="5"/><rect x="32" y="28" width="46" height="62" fill="none" stroke="currentColor" stroke-width="5"/></svg>
-          <h2 class="title"><span>Course</span> <span>samples</span></h2>
-          <p class="desc">Three 101 courses, an AI literacy workshop, a faculty sit-down, and six science structure pieces.</p>
         </a>
       </li>
     </ul>
