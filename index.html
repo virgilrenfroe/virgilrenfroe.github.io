@@ -34,6 +34,9 @@
     --ink: #0d0c0b;
     --yellow: #ffd000;
     --cobalt: #1a2cff;
+    --rust: #ff5a00;
+    --teal: #00c2a8;
+    --violet: #5b1fff;
     --display: "Bricolage Grotesque", sans-serif;
     --body: "Instrument Sans", sans-serif;
     --mono: "Space Mono", ui-monospace, monospace;
@@ -61,7 +64,11 @@
   }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .enter-shop :focus-visible { outline-color: var(--paper); }
+  .enter-shop :focus-visible,
+  .work-tile.shop :focus-visible,
+  .work-tile.noctuary :focus-visible,
+  .work-tile.testing :focus-visible { outline-color: var(--paper); }
+  .work-tile.samples :focus-visible { outline-color: var(--yellow); }
 
   .skip-wrap {
     position: absolute;
@@ -71,7 +78,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    transform: translateY(-160%);
+    transform: translateY(calc(-100% - 4rem));
   }
   .skip-wrap:focus-within { transform: none; }
   .skip {
@@ -200,6 +207,90 @@
     font-weight: 500;
   }
 
+  .about,
+  .work-head,
+  .contact {
+    padding: 2.2rem var(--padr) 2.4rem var(--pad);
+  }
+  .about { background: var(--paper); }
+  .sec-title {
+    margin: 0.45rem 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-optical-sizing: auto;
+    font-size: clamp(3.2rem, 14vw, 6rem);
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+  }
+  .about-copy {
+    margin: 1.2rem 0 0;
+    max-width: 36rem;
+    font-size: 1.08rem;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .about-copy p { margin: 0 0 0.9rem; }
+  .about-copy p:last-child { margin-bottom: 0; }
+  .resume-note {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .work-head { padding-bottom: 1.1rem; }
+  .work {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .work-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    padding: 1.6rem var(--padr) 1.8rem var(--pad);
+    min-height: 12rem;
+  }
+  .work-tile .slab { z-index: 0; }
+  .work-tile.labs { color: var(--ink); }
+  .work-tile.labs .slab { background: var(--yellow); }
+  .work-tile.shop { color: var(--paper); }
+  .work-tile.shop .slab { background: var(--cobalt); }
+  .work-tile.samples { color: var(--yellow); }
+  .work-tile.samples .slab { background: var(--ink); }
+  .work-tile.noctuary { color: var(--paper); }
+  .work-tile.noctuary .slab { background: var(--rust); }
+  .work-tile.built { color: var(--ink); }
+  .work-tile.built .slab { background: var(--teal); }
+  .work-tile.testing { color: var(--paper); }
+  .work-tile.testing .slab { background: var(--violet); }
+  .work-tile .title {
+    font-size: clamp(2.4rem, 11vw, 4.2rem);
+    line-height: 0.84;
+  }
+  .work-tile .desc {
+    margin-top: 0.75rem;
+    max-width: 22rem;
+    font-size: 1rem;
+  }
+
+  .contact {
+    padding-top: 2rem;
+    padding-bottom: 1.4rem;
+  }
+  .contact p {
+    margin: 0.7rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    max-width: 28rem;
+  }
+  .contact a {
+    font-weight: 600;
+    text-underline-offset: 0.18em;
+  }
+
   .foot {
     position: relative;
     z-index: 2;
@@ -232,21 +323,39 @@
     .enter-labs .title { font-size: clamp(6.2rem, 13vw, 10rem); }
     .enter-shop .title { font-size: clamp(5.4rem, 11vw, 10rem); }
     .desc { font-size: 1.2rem; max-width: 32rem; }
+    .about,
+    .work-head,
+    .contact,
     .foot { padding-left: 3vw; padding-right: 3vw; }
+    .about { padding-top: 3.2rem; padding-bottom: 3.2rem; }
+    .about-copy { font-size: 1.22rem; max-width: 40rem; }
+    .work-head { padding-bottom: 1.2rem; }
+    .work { grid-template-columns: 1fr 1fr; }
+    .work-tile {
+      padding: 1.6rem 3vw 2rem 3vw;
+      min-height: 16rem;
+    }
+    .work-tile .title { font-size: clamp(3.2rem, 6vw, 5rem); }
+    .work-tile .desc { font-size: 1.15rem; max-width: 30rem; }
+    .contact p { font-size: 1.25rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero-disc, .hero-slash, .slab, .enter-labs .title, .enter-shop .title { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+    .hero-disc, .hero-slash, .slab, .enter-labs .title, .enter-shop .title, .work-tile .title { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
     .enter-labs:hover .title,
     .enter-labs:focus-visible .title,
     .enter-shop:hover .title,
-    .enter-shop:focus-visible .title {
+    .enter-shop:focus-visible .title,
+    .work-tile:hover .title,
+    .work-tile:focus-visible .title {
       transform: rotate(-2deg) scale(1.04) translate3d(calc(var(--px) * 10px), -4px, 0);
     }
     .enter-labs:hover .slab,
     .enter-labs:focus-visible .slab,
     .enter-shop:hover .slab,
-    .enter-shop:focus-visible .slab { transform: scale(1.05); }
+    .enter-shop:focus-visible .slab,
+    .work-tile:hover .slab,
+    .work-tile:focus-visible .slab { transform: scale(1.05); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-disc, .hero-slash, .name .n2, .slab, .title { transform: none !important; transition: none; }
@@ -257,6 +366,8 @@
   <div class="skip-wrap">
     <a class="skip" href="#labs">Skip to labs</a>
     <a class="skip" href="#shop">Skip to ShopConvergence</a>
+    <a class="skip" href="#about">Skip to about</a>
+    <a class="skip" href="#work">Skip to selected work</a>
   </div>
   <main>
     <header class="hero">
@@ -277,6 +388,65 @@
       <h2 class="title"><span class="n1">Shop</span> <span class="n2">Convergence</span></h2>
       <p class="desc">CRM and books for home-improvement shops — leads, schedule, sales, payments, and books on one desk.</p>
     </a>
+
+    <section class="about" id="about">
+      <p class="kicker">First person</p>
+      <h2 class="sec-title">About</h2>
+      <div class="about-copy">
+        <p>I hold an MFA in Creative Writing (UNCG). I was a Lecturer at NC A&amp;T.</p>
+        <p>When I taught large sections at NC A&amp;T, my supplemental online synchronous forums amounted to a 50% increase in test scores across the board.</p>
+        <p>I made music and sound with former creative directors at the United Kingdom Poetry Trust. I received several full scholarships to Sarah Lawrence writing conferences.</p>
+        <p class="resume-note">Resume — coming soon.</p>
+      </div>
+    </section>
+
+    <div class="work-head" id="work">
+      <p class="kicker">A short index</p>
+      <h2 class="sec-title">Selected work</h2>
+    </div>
+    <nav class="work" aria-label="Selected work">
+      <a class="work-tile labs" href="/labs/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">Enter the hall</p>
+        <h3 class="title">Labs</h3>
+        <p class="desc">Interactive science exhibits you can walk into.</p>
+      </a>
+      <a class="work-tile shop" href="https://shopconvergence.com/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">A desk for shops</p>
+        <h3 class="title"><span class="n1">Shop</span> <span class="n2">Convergence</span></h3>
+        <p class="desc">CRM and books for home-improvement shops.</p>
+      </a>
+      <a class="work-tile samples" href="/course-samples/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">Teaching</p>
+        <h3 class="title">Course samples</h3>
+        <p class="desc">Pages and lessons from courses I have taught.</p>
+      </a>
+      <a class="work-tile noctuary" href="https://seethesystems.com/noctuary-corridor/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">Noctuary</p>
+        <h3 class="title">Walk through my earlier work</h3>
+        <p class="desc">A portfolio corridor of earlier pieces.</p>
+      </a>
+      <a class="work-tile built" href="/architecture/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">Structure</p>
+        <h3 class="title">How it's built</h3>
+        <p class="desc">A diagram of the desk, the Assistant, and how a change is tried before it ships.</p>
+      </a>
+      <a class="work-tile testing" href="/testing/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">The eval harness</p>
+        <h3 class="title">How I test AI</h3>
+        <p class="desc">Golden, red-team, and holdout sets, with the scores from the last run.</p>
+      </a>
+    </nav>
+
+    <section class="contact" id="contact">
+      <p class="kicker">Contact</p>
+      <p><a href="https://www.linkedin.com/in/virgil-renfroe-61b9a46a">LinkedIn</a></p>
+    </section>
   </main>
   <footer class="foot">Virgil Renfroe</footer>
   <script>
