@@ -149,20 +149,17 @@
   .enter-labs,
   .enter-shop {
     position: relative;
+    display: block;
     overflow: hidden;
+    text-decoration: none;
     padding: 2rem var(--padr) 2.1rem var(--pad);
+    min-height: 16rem;
   }
   .enter-labs {
-    display: block;
-    text-decoration: none;
     color: var(--ink);
-    min-height: 16rem;
     flex: 1;
   }
-  .enter-shop {
-    color: var(--paper);
-    padding-bottom: 2.6rem;
-  }
+  .enter-shop { color: var(--paper); }
   .slab {
     position: absolute;
     inset: 0;
@@ -172,7 +169,7 @@
   }
   .enter-labs .slab { background: var(--yellow); }
   .enter-shop .slab { background: var(--cobalt); }
-  .kicker, .title, .desc, .pieces, .clip { position: relative; z-index: 2; }
+  .kicker, .title, .desc { position: relative; z-index: 2; }
   .kicker {
     margin: 0;
     font-family: var(--mono);
@@ -203,71 +200,6 @@
     font-weight: 500;
   }
 
-  .pieces {
-    list-style: none;
-    margin: 2.2rem 0 0;
-    padding: 0;
-  }
-  .piece {
-    margin: 0;
-    padding: 0;
-  }
-  .piece + .piece { margin-top: 1.6rem; }
-  .piece-hit {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-  }
-  a.piece-hit { cursor: pointer; }
-  a.piece-hit .piece-name {
-    text-decoration: underline;
-    text-underline-offset: 0.14em;
-    text-decoration-thickness: 0.07em;
-  }
-  .piece-name {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 800;
-    font-optical-sizing: auto;
-    font-size: clamp(2.4rem, 8vw, 4.4rem);
-    line-height: 0.86;
-    letter-spacing: -0.06em;
-  }
-  .piece-desc {
-    margin: 0.45rem 0 0;
-    max-width: 22rem;
-    font-size: 1.05rem;
-    line-height: 1.35;
-    font-weight: 500;
-  }
-
-  .clip {
-    margin: 1.1rem 0 0;
-    max-width: min(42rem, 100%);
-  }
-  .clip-still {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    text-decoration: none;
-  }
-  .clip img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 4px solid var(--ink);
-    background: var(--ink);
-  }
-  .clip figcaption {
-    margin: 0.5rem 0 0;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .clip-link { font-weight: 700; }
-
   .foot {
     position: relative;
     z-index: 2;
@@ -294,33 +226,27 @@
     .frame { margin-top: 1.15rem; margin-bottom: 0; max-width: 28rem; font-size: 1.25rem; }
     .enter-labs,
     .enter-shop {
-      padding: 1.6rem 3vw 1.5rem 3vw;
-    }
-    .enter-labs {
+      padding: 1.6rem 3vw 2.4rem 3vw;
       min-height: 28rem;
-      padding-bottom: 2.4rem;
     }
-    .enter-shop { padding-bottom: 3.2rem; }
     .enter-labs .title { font-size: clamp(6.2rem, 13vw, 10rem); }
     .enter-shop .title { font-size: clamp(5.4rem, 11vw, 10rem); }
-    .desc,
-    .piece-desc { font-size: 1.2rem; max-width: 32rem; }
-    .piece + .piece { margin-top: 2rem; }
-    .clip { max-width: min(52rem, 72%); }
+    .desc { font-size: 1.2rem; max-width: 32rem; }
     .foot { padding-left: 3vw; padding-right: 3vw; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero-disc, .hero-slash, .slab, .enter-labs .title { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+    .hero-disc, .hero-slash, .slab, .enter-labs .title, .enter-shop .title { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
     .enter-labs:hover .title,
-    .enter-labs:focus-visible .title {
+    .enter-labs:focus-visible .title,
+    .enter-shop:hover .title,
+    .enter-shop:focus-visible .title {
       transform: rotate(-2deg) scale(1.04) translate3d(calc(var(--px) * 10px), -4px, 0);
     }
     .enter-labs:hover .slab,
-    .enter-labs:focus-visible .slab { transform: scale(1.05); }
-    a.piece-hit .piece-name { transition: transform 220ms cubic-bezier(.2,.8,.2,1); transform-origin: left center; }
-    a.piece-hit:hover .piece-name,
-    a.piece-hit:focus-visible .piece-name { transform: translateX(0.12em); }
+    .enter-labs:focus-visible .slab,
+    .enter-shop:hover .slab,
+    .enter-shop:focus-visible .slab { transform: scale(1.05); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-disc, .hero-slash, .name .n2, .slab, .title { transform: none !important; transition: none; }
@@ -345,38 +271,12 @@
       <h2 class="title">Labs</h2>
       <p class="desc">Interactive science exhibits you can walk into — physics, light, machines, atoms, soft matter, geometry, and course samples.</p>
     </a>
-    <section class="enter-shop" id="shop" aria-labelledby="shop-title">
+    <a class="enter-shop" id="shop" href="https://shopconvergence.com/">
       <span class="slab" aria-hidden="true"></span>
       <p class="kicker">A desk for shops</p>
-      <h2 class="title" id="shop-title"><span class="n1">Shop</span> <span class="n2">Convergence</span></h2>
+      <h2 class="title"><span class="n1">Shop</span> <span class="n2">Convergence</span></h2>
       <p class="desc">CRM and books for home-improvement shops — leads, schedule, sales, payments, and books on one desk.</p>
-      <ul class="pieces">
-        <li class="piece">
-          <a class="piece-hit" href="https://landing-production-7d86.up.railway.app/">
-            <h3 class="piece-name">The landing</h3>
-            <p class="piece-desc">A short public page about ShopConvergence.</p>
-          </a>
-        </li>
-        <li class="piece">
-          <div class="piece-hit">
-            <h3 class="piece-name">The desk</h3>
-            <p class="piece-desc">Today is already laid out. The desk can change how it looks and what it shows.</p>
-            <figure class="clip">
-              <a class="clip-still" href="assets/desk-customize.mp4">
-                <img src="assets/desk-customize.jpg" width="1280" height="720" alt="Example data. A short silent clip of the desk changing how it looks." />
-              </a>
-              <figcaption>Example data. A short silent clip of the desk changing how it looks. <a class="clip-link" href="assets/desk-customize.mp4">Watch the clip</a></figcaption>
-            </figure>
-          </div>
-        </li>
-        <li class="piece">
-          <a class="piece-hit" href="https://pitch-production-8043.up.railway.app/piedmont/kitchen">
-            <h3 class="piece-name">Close</h3>
-            <p class="piece-desc">The in-home estimating app. Signed jobs land on the desk. It needs a signal.</p>
-          </a>
-        </li>
-      </ul>
-    </section>
+    </a>
   </main>
   <footer class="foot">Virgil Renfroe</footer>
   <script>
