@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>How it's built — tour (draft)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+<style>
+  html, body {
+    margin: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0b0a1c;
+    color: #e8eeff;
+    font-family: Inter, "Helvetica Neue", sans-serif;
+  }
+  #stars, #rings, #glow { position: absolute; inset: 0; pointer-events: none; }
+  #rings {
+    background:
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 9%, rgba(122,107,255,0.08) 9.2%, transparent 9.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 18%, rgba(110,200,255,0.07) 18.2%, transparent 18.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 28%, rgba(122,107,255,0.06) 28.2%, transparent 28.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 39%, rgba(110,200,255,0.055) 39.2%, transparent 39.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 51%, rgba(122,107,255,0.05) 51.2%, transparent 51.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 64%, rgba(110,200,255,0.04) 64.2%, transparent 64.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 78%, rgba(122,107,255,0.035) 78.2%, transparent 78.5%);
+  }
+  #glow {
+    background: radial-gradient(ellipse at 50% 46%, rgba(160, 80, 180, 0.24), rgba(11, 10, 28, 0) 58%);
+  }
+  .corner {
+    position: absolute;
+    top: 36px;
+    left: 44px;
+    z-index: 5;
+    letter-spacing: 0.02em;
+  }
+  .corner .kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7ad7ff;
+  }
+  .corner h1 {
+    margin: 6px 0 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  #stage {
+    position: absolute;
+    inset: 0;
+    perspective: 1800px;
+    overflow: hidden;
+  }
+  #world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2609px;
+    height: 2171px;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  #world img { display: block; width: 2609px; height: 2171px; }
+  #gallery {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 130px 80px 140px;
+    z-index: 3;
+  }
+  #gallery.is-on { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 36px 48px; }
+  .cell { display: flex; flex-direction: column; min-height: 0; }
+  .cell h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: #e8eeff;
+  }
+  .cell .frame {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid rgba(122, 107, 255, 0.45);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(8, 7, 22, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cell img { max-width: 100%; max-height: 100%; display: block; }
+  #caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 48px;
+    z-index: 6;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 24px rgba(11, 10, 28, 0.9);
+    color: #f4f6ff;
+    opacity: 0;
+  }
+  body.is-ready #world { visibility: visible; }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<div id="rings" aria-hidden="true"></div>
+<div class="corner">
+  <p class="kicker">ShopConvergence</p>
+  <h1>How it's built</h1>
+</div>
+<div id="stage">
+  <div id="world">
+    <img id="overview" src="diagrams/overview.svg" width="2609" height="2171" alt="" />
+  </div>
+</div>
+<div id="gallery">
+  <div class="cell">
+    <h2>Runtime</h2>
+    <div class="frame"><img src="diagrams/runtime.svg" alt="" /></div>
+  </div>
+  <div class="cell">
+    <h2>The Assistant</h2>
+    <div class="frame"><img src="diagrams/assistant.svg" alt="" /></div>
+  </div>
+  <div class="cell">
+    <h2>Four layers</h2>
+    <div class="frame"><img src="diagrams/layers.svg" alt="" /></div>
+  </div>
+  <div class="cell">
+    <h2>How a change is tried</h2>
+    <div class="frame"><img src="diagrams/change.svg" alt="" /></div>
+  </div>
+</div>
+<div id="caption"></div>
+<script>
+(function () {
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var W = 1920, H = 1080;
+  canvas.width = W;
+  canvas.height = H;
+  var stars = [];
+  for (var i = 0; i < 260; i++) {
+    stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < 0.85 ? 0.6 : 1.15, a: 0.25 + Math.random() * 0.7 });
+  }
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.fillStyle = "rgba(232,238,255," + s.a + ")";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  })();
+
+  var world = document.getElementById("world");
+  var gallery = document.getElementById("gallery");
+  var captionEl = document.getElementById("caption");
+  var overviewImg = document.getElementById("overview");
+
+  // Keyframes: t in seconds. Map is 2609 x 2171. Viewport 1920 x 1080.
+  // cx, cy = point on the map that sits at the centre of the frame.
+  var keys = [
+    { t: 0.0,  cx: 1304, cy: 1085, scale: 0.46, tilt: 0,   caption: "The whole desk, at once.",              mode: "map" },
+    { t: 7.5,  cx: 1304, cy: 1085, scale: 0.46, tilt: 0,   caption: "The whole desk, at once.",              mode: "map" },
+    { t: 11.0, cx: 580,  cy: 820,  scale: 1.02, tilt: 5,   caption: "A request is bound to one shop and one role.", mode: "map" },
+    { t: 19.5, cx: 580,  cy: 820,  scale: 1.02, tilt: 5,   caption: "A request is bound to one shop and one role.", mode: "map" },
+    { t: 23.0, cx: 1280, cy: 700,  scale: 1.12, tilt: 6,   caption: "Ask it. It drafts. You approve.",       mode: "map" },
+    { t: 32.0, cx: 1280, cy: 700,  scale: 1.12, tilt: 6,   caption: "Ask it. It drafts. You approve.",       mode: "map" },
+    { t: 35.5, cx: 1820, cy: 980,  scale: 1.08, tilt: 4,   caption: "One shop per tenant. A person confirms what lands.", mode: "map" },
+    { t: 44.0, cx: 1820, cy: 980,  scale: 1.08, tilt: 4,   caption: "One shop per tenant. A person confirms what lands.", mode: "map" },
+    { t: 47.5, cx: 2280, cy: 780,  scale: 1.00, tilt: 4,   caption: "A failed check does not ship.",         mode: "map" },
+    { t: 55.0, cx: 2280, cy: 1320, scale: 1.02, tilt: 4,   caption: "A backup counts once it has been restored.", mode: "map" },
+    { t: 60.0, cx: 2280, cy: 1320, scale: 1.02, tilt: 4,   caption: "A backup counts once it has been restored.", mode: "map" },
+    { t: 64.0, cx: 1304, cy: 1085, scale: 0.46, tilt: 0,   caption: "The same desk, in four closer views.",  mode: "map" },
+    { t: 67.5, cx: 1304, cy: 1085, scale: 0.46, tilt: 0,   caption: "The same desk, in four closer views.",  mode: "gallery" },
+    { t: 76.0, cx: 1304, cy: 1085, scale: 0.46, tilt: 0,   caption: "The same desk, in four closer views.",  mode: "gallery" }
+  ];
+  window.__FILM_DURATION = 76;
+
+  function easeInOut(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function stateAt(time) {
+    if (time <= keys[0].t) return keys[0];
+    if (time >= keys[keys.length - 1].t) return keys[keys.length - 1];
+    var i = 0;
+    while (i < keys.length - 1 && keys[i + 1].t < time) i++;
+    var a = keys[i], b = keys[i + 1];
+    var u = (time - a.t) / (b.t - a.t);
+    var e = easeInOut(u);
+    return {
+      cx: lerp(a.cx, b.cx, e),
+      cy: lerp(a.cy, b.cy, e),
+      scale: lerp(a.scale, b.scale, e),
+      tilt: lerp(a.tilt, b.tilt, e),
+      caption: u < 0.5 ? a.caption : b.caption,
+      mode: u < 0.55 ? a.mode : b.mode
+    };
+  }
+
+  var lastCaption = "";
+  var lastMode = "";
+  function apply(st) {
+    var x = W / 2 - st.cx * st.scale;
+    var y = H / 2 - st.cy * st.scale;
+    world.style.transform = "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px) rotateX(" + st.tilt.toFixed(2) + "deg) scale(" + st.scale.toFixed(4) + ")";
+    if (st.caption !== lastCaption) {
+      lastCaption = st.caption;
+      captionEl.textContent = st.caption;
+    }
+    captionEl.style.opacity = "1";
+    if (st.mode !== lastMode) {
+      lastMode = st.mode;
+      if (st.mode === "gallery") {
+        gallery.classList.add("is-on");
+        world.style.opacity = "0";
+      } else {
+        gallery.classList.remove("is-on");
+        world.style.opacity = "1";
+      }
+    }
+  }
+
+  window.__filmSetTime = function (t) { apply(stateAt(t)); };
+  window.__filmStart = function (origin) {
+    var t0 = origin || performance.now();
+    function tick(now) {
+      var t = (now - t0) / 1000;
+      apply(stateAt(Math.min(t, 76)));
+      if (t < 76) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  function ready() {
+    document.body.classList.add("is-ready");
+    apply(stateAt(0));
+    window.__filmReady = true;
+    if (new URLSearchParams(location.search).has("auto")) window.__filmStart();
+  }
+  if (overviewImg.complete) ready();
+  else overviewImg.addEventListener("load", ready);
+})();
+</script>
+</body>
+</html>

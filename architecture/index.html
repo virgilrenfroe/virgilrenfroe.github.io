@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>How it's built — ShopConvergence (draft)</title>
-<meta name="description" content="A draft, in-depth look at how the desk is built, and how a change is tried before it reaches a shop." />
+<meta name="description" content="A draft, in-depth look at how the desk is built: surfaces, checks, records, the Assistant, the eval gate, and the safety nets." />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="canonical" href="https://seethesystems.com/architecture/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,87 +12,117 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #f7f5f0;
-    --sheet: #fff;
-    --ink: #1c1b19;
-    --soft: #4a4742;
-    --line: #d9d4c8;
-    --accent: #ffc83d;
-    --pad: max(1.15rem, env(safe-area-inset-left, 0px));
-    --padr: max(1.15rem, env(safe-area-inset-right, 0px));
-    --padt: max(1rem, env(safe-area-inset-top, 0px));
+    --void: #0b0a1c;
+    --void-2: #141232;
+    --ink: #e8eeff;
+    --soft: #a8b4d4;
+    --faint: #7c89b0;
+    --line: rgba(122, 107, 255, 0.45);
+    --cyan: #7ad7ff;
+    --pad: max(1.1rem, env(safe-area-inset-left, 0px));
+    --padr: max(1.1rem, env(safe-area-inset-right, 0px));
+    --padt: max(0.9rem, env(safe-area-inset-top, 0px));
     --padb: max(2rem, env(safe-area-inset-bottom, 0px));
   }
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
-    background: var(--paper);
+    background: var(--void);
     color: var(--ink);
     max-width: 100%;
-    overflow-x: clip;
   }
   body {
     font-family: Inter, "Helvetica Neue", sans-serif;
     line-height: 1.5;
     font-size: 1.02rem;
     font-optical-sizing: auto;
+    position: relative;
+    min-height: 100vh;
   }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  #stars, #rings, #glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #stars { z-index: 0; }
+  #rings {
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 9%, rgba(122,107,255,0.07) 9.2%, transparent 9.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 18%, rgba(110,200,255,0.06) 18.2%, transparent 18.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 28%, rgba(122,107,255,0.055) 28.2%, transparent 28.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 39%, rgba(110,200,255,0.05) 39.2%, transparent 39.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 51%, rgba(122,107,255,0.045) 51.2%, transparent 51.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 64%, rgba(110,200,255,0.04) 64.2%, transparent 64.5%),
+      radial-gradient(circle at 50% 48%, transparent 0, transparent 78%, rgba(122,107,255,0.035) 78.2%, transparent 78.5%);
+  }
+  #glow {
+    z-index: 0;
+    background: radial-gradient(ellipse at 50% 46%, rgba(160, 80, 180, 0.22), rgba(11, 10, 28, 0) 58%);
+  }
+
+  .wrap { position: relative; z-index: 1; }
 
   .skip {
     position: absolute;
     left: var(--pad);
     top: var(--padt);
     transform: translateY(calc(-100% - 4rem));
-    background: #fff;
+    background: var(--void-2);
+    color: var(--ink);
     padding: 0.4rem 0.65rem;
     font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
     z-index: 8;
+    border-radius: 6px;
   }
   .skip:focus { transform: none; }
 
   .banner {
-    background: var(--ink);
-    color: #f7f5f0;
+    background: rgba(8, 7, 20, 0.72);
+    color: var(--soft);
     font-size: 0.78rem;
     letter-spacing: 0.04em;
     padding: 0.55rem var(--padr) 0.55rem var(--pad);
-  }
-  header {
-    padding: 1.1rem var(--padr) 1.6rem var(--pad);
     border-bottom: 1px solid var(--line);
-    background: var(--sheet);
+    backdrop-filter: blur(10px);
+  }
+
+  header {
+    padding: 1.15rem var(--padr) 1.5rem var(--pad);
   }
   .back {
     display: inline-block;
-    margin: 0 0 1.1rem;
+    margin: 0 0 1.05rem;
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
-    letter-spacing: 0.01em;
+    color: var(--cyan);
   }
   .back:hover { text-decoration: underline; text-underline-offset: 0.15em; }
   .kicker {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 650;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--soft);
+    color: var(--cyan);
   }
   h1 {
     margin: 0.35rem 0 0;
-    font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+    font-size: clamp(1.9rem, 4.4vw, 2.8rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
   }
   .lead {
     margin: 0.85rem 0 0;
-    max-width: 42rem;
+    max-width: 44rem;
     color: var(--soft);
     font-size: 1.05rem;
   }
@@ -101,16 +131,18 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    padding: 0.85rem var(--padr) 0.85rem var(--pad);
-    border-bottom: 1px solid var(--line);
-    background: var(--sheet);
+    padding: 0.8rem var(--padr) 0.8rem var(--pad);
     position: sticky;
     top: 0;
     z-index: 4;
+    background: rgba(11, 10, 28, 0.78);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
   .toc button {
     font: inherit;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
     background: transparent;
     border: 1px solid var(--line);
@@ -120,36 +152,35 @@
     color: var(--ink);
   }
   .toc button[aria-selected="true"] {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
+    background: rgba(122, 215, 255, 0.16);
+    border-color: var(--cyan);
+    color: var(--cyan);
   }
 
-  .stage-wrap {
-    padding: 1.1rem var(--padr) 0.4rem var(--pad);
-  }
+  .stage-wrap { padding: 1.1rem var(--padr) 0.4rem var(--pad); }
   .stage {
-    background: var(--sheet);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 14px;
     overflow: auto;
-    max-width: 72rem;
+    max-width: 88rem;
+    background: rgba(8, 7, 22, 0.35);
+    box-shadow: 0 0 0 1px rgba(122, 107, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.35);
   }
   .stage img {
     display: block;
     width: 100%;
     height: auto;
-    transform-origin: 20% 30%;
+    transform-origin: 20% 28%;
   }
   @media (max-width: 899px) {
     .stage img {
-      width: 64rem;
+      width: 72rem;
       max-width: none;
     }
   }
-  .stage.is-zoom img { transform: scale(1.55); }
+  .stage.is-zoom img { transform: scale(1.7); }
   .zoom {
-    margin: 0.6rem 0 0;
+    margin: 0.65rem 0 0;
     font: inherit;
     font-size: 0.84rem;
     font-weight: 600;
@@ -163,8 +194,8 @@
   }
 
   .notes {
-    padding: 1.4rem var(--padr) 2.4rem var(--pad);
-    max-width: 44rem;
+    padding: 1.5rem var(--padr) 2.4rem var(--pad);
+    max-width: 46rem;
   }
   .notes h2 {
     margin: 0 0 0.5rem;
@@ -175,15 +206,19 @@
   .notes p:last-child { margin-bottom: 0; }
   .chapter { display: none; }
   .chapter.is-on { display: block; }
+  .gloss {
+    color: var(--soft);
+    font-size: 0.95rem;
+  }
 
   .foot {
     margin: 0;
     padding: 1rem var(--padr) var(--padb) var(--pad);
     border-top: 1px solid var(--line);
     font-size: 0.8rem;
-    color: var(--soft);
+    color: var(--faint);
   }
-  .foot a { font-weight: 600; }
+  .foot a { font-weight: 600; color: var(--soft); }
 
   @media (min-width: 900px) {
     header, .banner, .toc, .stage-wrap, .notes, .foot {
@@ -196,72 +231,121 @@
     .stage img { transition: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .stage img { transition: transform 280ms ease; }
+    .stage img { transition: transform 420ms ease; }
   }
 </style>
 </head>
 <body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div id="glow" aria-hidden="true"></div>
+  <div id="rings" aria-hidden="true"></div>
+  <div class="wrap">
   <a class="skip" href="#diagram">Skip to the diagrams</a>
-  <div class="banner">Draft mock for review — not the live page. Diagrams drawn with open-diagram (MIT).</div>
+  <div class="banner">Draft mock for review — not the live page. Diagrams drawn with open-diagram (MIT). The shell is in the spirit of their cinematic video; no mascot.</div>
   <header>
     <a class="back" href="/">Back home</a>
     <p class="kicker">ShopConvergence · system map</p>
     <h1>How it's built</h1>
-    <p class="lead">Five views of the same desk: an overview, the four layers, the runtime, the Assistant, and how a change is tried before it reaches a shop. Click a view to go deeper. This is structure and lessons, not a shop's records.</p>
+    <p class="lead">The Overview is the whole desk at once: surfaces, the request path, the Assistant, records, imports, connectors, the eval gate, CI, backups, and hosting. The other views zoom in from that map. This is structure and lessons, not a shop's records.</p>
   </header>
 
   <nav class="toc" aria-label="Diagrams">
-    <button type="button" data-id="overview" aria-selected="true">Overview</button>
-    <button type="button" data-id="layers">Four layers</button>
-    <button type="button" data-id="runtime">Runtime</button>
-    <button type="button" data-id="assistant">Assistant</button>
-    <button type="button" data-id="change">How a change is tried</button>
+    <button type="button" data-id="overview" data-origin="18% 30%" aria-selected="true">Overview</button>
+    <button type="button" data-id="layers" data-origin="50% 40%">Four layers</button>
+    <button type="button" data-id="runtime" data-origin="30% 40%">Runtime</button>
+    <button type="button" data-id="assistant" data-origin="40% 35%">Assistant</button>
+    <button type="button" data-id="change" data-origin="40% 30%">How a change is tried</button>
   </nav>
 
   <div class="stage-wrap" id="diagram">
     <div class="stage" id="stage">
-      <img id="figure" src="diagrams/overview.svg" alt="ShopConvergence, at a glance: surfaces, the Assistant, checks, records, and how a change is tried." width="1425" height="650" />
+      <img id="figure" src="diagrams/overview.svg" alt="ShopConvergence system map: surfaces, request path, Assistant, records, imports, eval gate, CI, and safety nets, with live, trial, and planned status." width="2609" height="2171" />
     </div>
     <button type="button" class="zoom" id="zoom">Zoom in on the diagram</button>
+    <a class="zoom" href="film.html" style="margin-left:1.1rem">Watch a short silent tour</a>
   </div>
 
   <main class="notes">
     <section class="chapter is-on" id="note-overview">
       <h2>At a glance</h2>
-      <p>The desk is what a shop uses every day. Beside it sit Close / Pitch, for a sale in the room, and an Assistant that can be asked in ordinary language. A swappable model — a hosted model today, or later a local open-weights model on a Mac — does the reading and drafting. Native tool calling, including MCP (Model Context Protocol, a standard way for a model to use tools), goes through the server.</p>
-      <p>Server-side role and permission checks stand in the way of a write. Approvals are human-in-the-loop, or HITL: ask it, it drafts, you approve. Records are multi-tenant: one shop per tenant. A change is tried in an eval harness, then in CI, before it can ship. The desk is hosted on Railway.</p>
+      <p>A person works in the web desk, on a phone or tablet, or in Close / Pitch. They can ask an Assistant in ordinary language. A request is bound to one shop and one role at the edge, then checked against a single rules table on the server — the same table that drives the menus, the API, and the Assistant's capability list.</p>
+      <p>The model can be swapped: a hosted model is live; a shop's own key, and a local open-weights model on a Mac, are planned. Native tool calling, including MCP (Model Context Protocol, a standard way for a model to use tools), goes through the server. Untrusted input — imports, web leads, other people's notes, connector results — arrives as data, never as permission. A proposal is not a permission. Ask it. It drafts. You approve. That is human-in-the-loop, or HITL, by architecture.</p>
+      <p>Records are multi-tenant: one shop per tenant, with a separate ledger journal per shop. Imports are extracted, mapped, and confirmed by a person before they load. A change is scored in an eval harness (golden, red-team, and holdout sets), then held by required status checks in CI. Features roll out behind per-shop switches. Nightly snapshots are restored and compared before they count. The desk runs in containers on a cloud host.</p>
     </section>
     <section class="chapter" id="note-layers">
       <h2>Four layers</h2>
-      <p>Top is where you ask. Bottom is where the facts live. Crew is the desk, the Assistant, and Close / Pitch. Rules holds roles, permissions, and approvals. Ledger holds the books, with one shop per tenant, and imports that a person confirms. Anywhere — other apps, later — is still to come, except for a read-only MCP connector that a shop can allow for Claude or ChatGPT.</p>
+      <p>Top is where you ask. Bottom is where the facts live. Crew is the desk, the Assistant, and Close / Pitch. Rules holds roles, permissions, and approvals. Ledger holds the books, with one shop per tenant, and imports that a person confirms. Anywhere — the desk from chat, email, or phone — is still to come, except for a read-only MCP connector that a shop can allow for Claude or ChatGPT.</p>
     </section>
     <section class="chapter" id="note-runtime">
       <h2>The runtime</h2>
-      <p>A person works in the browser, or in Close / Pitch on a tablet, and may ask the Assistant. The model behind the Assistant can be swapped without rebuilding the rest of the desk. Tool calls are not a private door: they use the same server-side checks as a click. Then a person decides. The request is bound to one shop and stays there. Ledger and books are a separate path, and writes wait on approval.</p>
+      <p>A person works in the browser, or in Close / Pitch on a tablet, and may ask the Assistant. The request hits the edge, is bound to one shop, and is checked against the rules table. The model behind the Assistant can be swapped without rebuilding the rest of the desk. Tool calls are not a private door: they use the same server-side checks as a click. Then a person decides. Ledger and books are a separate path, and writes wait on approval.</p>
     </section>
     <section class="chapter" id="note-assistant">
       <h2>The Assistant</h2>
-      <p>You ask in ordinary language, on the desk you already use. The model can be a hosted model, or later a local open-weights model running on a Mac. When it needs to look something up or prepare an action, it uses native tool calling. MCP is simply the name of that interface.</p>
-      <p>A shop can also allow a read-only MCP connector so Claude or ChatGPT can use the same desk. Drafts from those apps, still stopping in Approvals, are planned. In every case the model has no write path of its own.</p>
+      <p>You ask in ordinary language, on the desk you already use, one action per turn. A gate takes the role from the session, never from the chat text, and can pause the Assistant. Facts are pulled server-side and filtered by role. The model can be a hosted model, or later a shop's own key or a local open-weights model on a Mac. When it needs to look something up or prepare an action, it uses native tool calling. MCP is simply the name of that interface.</p>
+      <p>Every proposed action is re-checked against the same rules as a click. A shop can also allow a read-only MCP connector so Claude or ChatGPT can use the same desk. Drafts from those apps, still stopping in Approvals, are planned. In every case the model has no write path of its own.</p>
     </section>
     <section class="chapter" id="note-change">
       <h2>How a change is tried</h2>
       <p>A golden set is a known-good collection we expect to pass — here, 1,282 cases. A red-team set is written to catch risky or off-limits behavior — here, 114 cases; on the last run neither model invented an amount, and the permission checks held. A holdout set is kept back so we are not only testing what we already know — here, 642 cases. After rewording the tool definitions, the local model reached 73.2% and the hosted model 78.7% on that holdout, a gap of about 5 points, down from 17 on the golden set. The holdout is a different case set, so that is a narrowing, not a like-for-like gain.</p>
-      <p>CI runs those checks automatically. Required status checks are the tests that must stay green before a change can merge or release. A failed check does not ship. The desk is hosted on Railway. A backup only counts once it has been restored.</p>
+      <p>CI is the release gate: unit and route tests, a role-permission matrix walk, role-leak tests, money tie-outs, messy-import fixtures, and real-browser screen checks. Required status checks are the tests that must stay green before a change can merge or release. Visual regression and an accessibility scan are planned. After deploy, the Assistant eval and a read-only tie-out run again. New behavior sits behind a per-shop switch, so “deployed” and “turned on for a shop” are separate decisions. A backup only counts once it has been restored.</p>
     </section>
   </main>
 
   <footer class="foot">
-    Virgil Renfroe. Diagrams generated with <a href="https://github.com/lukendeasy/open-diagram">open-diagram</a> (MIT, © 2026 Luke Deasy). See <a href="THIRD_PARTY.md">third-party notices</a>.
+    Virgil Renfroe. Diagrams generated with <a href="https://github.com/lukendeasy/open-diagram">open-diagram</a> (MIT, © 2026 Luke Deasy). See <a href="THIRD_PARTY.md">third-party notices</a>. The cinematic shell is our own, in the spirit of their video, without their mascot.
   </footer>
+  </div>
   <script>
   (function () {
+    var canvas = document.getElementById("stars");
+    var ctx = canvas.getContext("2d");
+    var stars = [];
+    function resize() {
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round((innerWidth * innerHeight) / 9000);
+      stars = [];
+      for (var i = 0; i < n; i++) {
+        stars.push({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          r: Math.random() < 0.85 ? 0.6 : 1.1,
+          a: 0.25 + Math.random() * 0.7
+        });
+      }
+      draw();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        ctx.fillStyle = "rgba(232,238,255," + s.a + ")";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    resize();
+    addEventListener("resize", resize);
+
     var alts = {
-      overview: "ShopConvergence, at a glance: surfaces, the Assistant, checks, records, and how a change is tried.",
+      overview: "ShopConvergence system map: surfaces, request path, Assistant, records, imports, eval gate, CI, and safety nets, with live, trial, and planned status.",
       layers: "Four layers of the desk: Anywhere, Crew, Rules, and Ledger.",
-      runtime: "Runtime path from the web desk through the Assistant, checks, approvals, and shop records.",
-      assistant: "The Assistant in more depth: swappable model, tool calling, outside apps, and approvals.",
-      change: "How a change is tried: eval harness, last-run scores, CI, release, and backups."
+      runtime: "Runtime path from the web desk through the edge, rules, Assistant, approvals, and shop records.",
+      assistant: "The Assistant in more depth: gate, swappable model, tool calling, outside apps, and approvals.",
+      change: "How a change is tried: eval harness, last-run scores, CI, release, rollout, and backups."
+    };
+    var origins = {
+      overview: "18% 30%",
+      layers: "50% 40%",
+      runtime: "30% 40%",
+      assistant: "40% 35%",
+      change: "40% 30%"
     };
     var buttons = document.querySelectorAll(".toc button");
     var figure = document.getElementById("figure");
@@ -274,6 +358,7 @@
         buttons.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
         figure.src = "diagrams/" + id + ".svg";
         figure.alt = alts[id] || "";
+        figure.style.transformOrigin = origins[id] || "20% 28%";
         notes.forEach(function (n) { n.classList.toggle("is-on", n.id === "note-" + id); });
         stage.classList.remove("is-zoom");
         stage.scrollLeft = 0;
