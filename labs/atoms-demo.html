@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>How Atoms Work — demo — Virgil Renfroe</title>
+<meta name="description" content="A 108-second walk through the How Atoms Work lab: the periodic table, an atom, the nucleus, and how molecules take shape." />
+<link rel="canonical" href="https://seethesystems.com/labs/atoms-demo.html" />
+<meta property="og:title" content="How Atoms Work — demo — Virgil Renfroe" />
+<meta property="og:description" content="A 108-second walk through the How Atoms Work lab." />
+<meta property="og:image" content="https://seethesystems.com/labs/media/how-atoms-work-demo.jpg" />
+<meta property="og:url" content="https://seethesystems.com/labs/atoms-demo.html" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --void: #0b0a1c;
+    --ink: #e8eeff;
+    --soft: #c4cbe0;
+    --violet: #5b1fff;
+    --pad: max(1.1rem, env(safe-area-inset-left, 0px));
+    --padr: max(1.1rem, env(safe-area-inset-right, 0px));
+    --padt: max(1rem, env(safe-area-inset-top, 0px));
+    --padb: max(2.2rem, env(safe-area-inset-bottom, 0px));
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--void);
+    color: var(--ink);
+    font-family: "Instrument Sans", sans-serif;
+    line-height: 1.4;
+  }
+  a { color: #d9c8ff; font-weight: 600; }
+  :focus-visible { outline: 3px solid #d9c8ff; outline-offset: 3px; }
+  header, figure, .links {
+    padding-left: var(--pad);
+    padding-right: var(--padr);
+  }
+  header { padding-top: var(--padt); padding-bottom: 1rem; max-width: 56rem; }
+  .back { display: inline-block; margin: 0 0 1rem; font-size: 0.86rem; text-decoration: none; }
+  .back:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+  h1 {
+    margin: 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  .lead { margin: 0.85rem 0 0; max-width: 38rem; color: var(--soft); }
+  figure { margin: 0; max-width: 88rem; }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #050414;
+    border-radius: 12px;
+  }
+  figcaption { margin: 0.7rem 0 0; font-size: 0.9rem; color: var(--soft); }
+  .links { padding: 1.2rem var(--padr) var(--padb) var(--pad); font-size: 0.95rem; }
+  @media (min-width: 900px) {
+    header, figure, .links { padding-left: 3vw; padding-right: 3vw; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/labs/">Back to Labs</a>
+    <h1>How Atoms Work</h1>
+    <p class="lead">A short walk through the lab: the periodic table, building an atom, the nucleus, and how molecules take shape. Click play for sound. The video does not autoplay.</p>
+  </header>
+  <figure>
+    <video id="demo" controls playsinline preload="metadata" poster="media/how-atoms-work-demo.jpg" width="1920" height="1080">
+      <source src="media/how-atoms-work-demo.mp4" type="video/mp4" />
+    </video>
+    <figcaption>About 108 seconds. Original music. Open the live lab after you watch, or go back to the hall.</figcaption>
+  </figure>
+  <p class="links"><a href="/how-atoms-work/">Open How Atoms Work</a></p>
+</body>
+</html>
