@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Testing — Virgil Renfroe</title>
+<meta name="description" content="How a change is tried before it can merge or release. The fuller picture is on How it's built." />
+<link rel="canonical" href="https://seethesystems.com/testing/" />
+<meta property="og:title" content="Testing — Virgil Renfroe" />
+<meta property="og:description" content="How a change is tried before it can merge or release." />
+<meta property="og:image" content="https://seethesystems.com/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://seethesystems.com/testing/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Testing — Virgil Renfroe" />
+<meta name="twitter:description" content="How a change is tried before it can merge or release." />
+<meta name="twitter:image" content="https://seethesystems.com/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f3ead4;
+    --ink: #0d0c0b;
+    --yellow: #ffd000;
+    --cobalt: #1a2cff;
+    --display: "Bricolage Grotesque", sans-serif;
+    --body: "Instrument Sans", sans-serif;
+    --mono: "Space Mono", ui-monospace, monospace;
+    --pad: max(1.1rem, env(safe-area-inset-left, 0px));
+    --padr: max(1.1rem, env(safe-area-inset-right, 0px));
+    --padt: max(1rem, env(safe-area-inset-top, 0px));
+    --padb: max(2.2rem, env(safe-area-inset-bottom, 0px));
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--body);
+    min-height: 100dvh;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+  .copy :focus-visible, .back :focus-visible { outline-color: var(--ink); }
+
+  .skip-wrap {
+    position: absolute;
+    left: var(--pad);
+    top: var(--padt);
+    z-index: 8;
+    transform: translateY(calc(-100% - 4rem));
+  }
+  .skip-wrap:focus-within { transform: none; }
+  .skip {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: #fff;
+    color: var(--ink);
+    padding: 0.45rem 0.7rem;
+    text-decoration: none;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--padt) var(--padr) 2.4rem var(--pad);
+    background: var(--cobalt);
+    color: var(--paper);
+    min-height: 22rem;
+  }
+  .back {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin: 0 0 auto;
+    padding-top: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--paper);
+  }
+  .back:hover, .back:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
+  .kicker {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .title {
+    margin: 0.5rem 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-optical-sizing: auto;
+    font-size: clamp(4.2rem, 20vw, 8.4rem);
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+  }
+  .lead {
+    margin: 1.1rem 0 0;
+    max-width: 32rem;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .lead a {
+    font-weight: 600;
+    text-underline-offset: 0.18em;
+  }
+
+  .copy {
+    padding: 2rem var(--padr) 2.4rem var(--pad);
+    max-width: 40rem;
+    font-size: 1.08rem;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .copy p { margin: 0 0 0.9rem; }
+  .copy p:last-child { margin-bottom: 0; }
+  .copy a { font-weight: 600; text-underline-offset: 0.18em; }
+
+  .foot {
+    margin: 0;
+    padding: 0.85rem var(--padr) var(--padb) var(--pad);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 900px) {
+    .hero { padding: 1.4rem 3vw 3rem 3vw; min-height: 28rem; }
+    .title { font-size: clamp(6rem, 12vw, 10rem); }
+    .lead { font-size: 1.25rem; max-width: 36rem; }
+    .copy, .foot { padding-left: 3vw; padding-right: 3vw; }
+    .copy { font-size: 1.2rem; padding-top: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="skip-wrap">
+    <a class="skip" href="#copy">Skip to the notes</a>
+  </div>
+  <header class="hero">
+    <a class="back" href="/">Back home</a>
+    <p class="kicker">Before a change ships</p>
+    <h1 class="title">Testing</h1>
+    <p class="lead">A change is tried against a held-out set of cases before it can merge or release. The fuller picture is on <a href="/architecture/">How it's built</a>.</p>
+  </header>
+  <main class="copy" id="copy">
+    <p>The eval harness uses three kinds of cases: a golden set we expect to pass, a red-team set meant to catch risky or off-limits behavior, and a holdout set kept back so we are not only testing what we already know.</p>
+    <p>Continuous integration runs those checks automatically. Required status checks — the tests that must stay green — stand between a change and a merge, then a release. A failed check does not ship.</p>
+    <p>How the web desk, the Assistant, and those checks fit together is the diagram on <a href="/architecture/">How it's built</a>.</p>
+  </main>
+  <footer class="foot">Virgil Renfroe</footer>
+</body>
+</html>
