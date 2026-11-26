@@ -46,8 +46,8 @@
   }
   .corner {
     position: absolute;
-    top: 36px;
-    left: 44px;
+    top: 48px;
+    left: 72px;
     z-index: 8;
     letter-spacing: 0.02em;
   }
@@ -113,12 +113,18 @@
   #gallery {
     position: absolute;
     inset: 0;
-    display: none;
-    padding: 130px 80px 140px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 28px 36px;
+    /* ~10% title-safe margins so a phone crop cannot clip panels or the caption */
+    padding: 120px 200px 168px;
     z-index: 5;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
-  #gallery.is-on { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 36px 48px; }
+  #gallery.is-on { visibility: visible; pointer-events: none; }
   .cell { display: flex; flex-direction: column; min-height: 0; }
   .cell h2 {
     margin: 0 0 10px;
@@ -133,23 +139,24 @@
     border: 1px solid rgba(122, 107, 255, 0.45);
     border-radius: 12px;
     overflow: hidden;
-    background: rgba(8, 7, 22, 0.4);
+    background: rgba(24, 22, 52, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 0 40px rgba(122, 107, 255, 0.18);
   }
-  .cell img { max-width: 100%; max-height: 100%; display: block; }
+  .cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
   #caption {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 48px;
+    left: 200px;
+    right: 200px;
+    bottom: 80px;
     z-index: 8;
     text-align: center;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: -0.025em;
+    line-height: 1.25;
     text-shadow: 0 2px 28px rgba(11, 10, 28, 0.95), 0 0 24px rgba(122, 107, 255, 0.25);
     color: #f4f6ff;
     opacity: 0;
@@ -157,8 +164,8 @@
   }
   #credit {
     position: absolute;
-    right: 44px;
-    bottom: 28px;
+    right: 200px;
+    bottom: 36px;
     z-index: 8;
     font-size: 13px;
     letter-spacing: 0.04em;
@@ -430,6 +437,13 @@
     requestAnimationFrame(tick);
   };
 
+  function allImagesReady() {
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      if (!imgs[i].complete || imgs[i].naturalWidth === 0) return false;
+    }
+    return true;
+  }
   function ready() {
     try { TRACE_LEN = traceLine.getTotalLength() || TRACE_LEN; } catch (e) {}
     traceLine.style.strokeDasharray = String(TRACE_LEN);
@@ -438,8 +452,15 @@
     window.__filmReady = true;
     if (new URLSearchParams(location.search).has("auto")) window.__filmStart();
   }
-  if (overviewImg.complete) ready();
-  else overviewImg.addEventListener("load", ready);
+  function waitReady() {
+    if (allImagesReady()) {
+      // Two frames so the preloaded (but hidden) gallery SVGs have painted.
+      requestAnimationFrame(function () { requestAnimationFrame(ready); });
+    } else {
+      setTimeout(waitReady, 40);
+    }
+  }
+  waitReady();
 })();
 </script>
 </body>
