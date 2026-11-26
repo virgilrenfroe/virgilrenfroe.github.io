@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Testing — Virgil Renfroe</title>
-<meta name="description" content="How a change is tried before it can merge or release. The fuller picture is on How it's built." />
+<title>How I test AI — Virgil Renfroe</title>
+<meta name="description" content="How a change is tried against a golden set, a red-team set, and a holdout set before it can merge or release." />
 <link rel="canonical" href="https://seethesystems.com/testing/" />
-<meta property="og:title" content="Testing — Virgil Renfroe" />
-<meta property="og:description" content="How a change is tried before it can merge or release." />
+<meta property="og:title" content="How I test AI — Virgil Renfroe" />
+<meta property="og:description" content="How a change is tried against a golden set, a red-team set, and a holdout set before it can merge or release." />
 <meta property="og:image" content="https://seethesystems.com/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://seethesystems.com/testing/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Testing — Virgil Renfroe" />
-<meta name="twitter:description" content="How a change is tried before it can merge or release." />
+<meta name="twitter:title" content="How I test AI — Virgil Renfroe" />
+<meta name="twitter:description" content="How a change is tried against a golden set, a red-team set, and a holdout set before it can merge or release." />
 <meta name="twitter:image" content="https://seethesystems.com/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,7 @@
     --ink: #0d0c0b;
     --yellow: #ffd000;
     --cobalt: #1a2cff;
+    --teal: #00c2a8;
     --display: "Bricolage Grotesque", sans-serif;
     --body: "Instrument Sans", sans-serif;
     --mono: "Space Mono", ui-monospace, monospace;
@@ -51,13 +52,16 @@
   }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
-  .copy :focus-visible, .back :focus-visible { outline-color: var(--ink); }
+  .copy :focus-visible, .back :focus-visible, .chart :focus-visible { outline-color: var(--ink); }
 
   .skip-wrap {
     position: absolute;
     left: var(--pad);
     top: var(--padt);
     z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
     transform: translateY(calc(-100% - 4rem));
   }
   .skip-wrap:focus-within { transform: none; }
@@ -76,21 +80,16 @@
   .hero {
     position: relative;
     overflow: hidden;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
     padding: var(--padt) var(--padr) 2.4rem var(--pad);
     background: var(--cobalt);
     color: var(--paper);
-    min-height: 22rem;
+    min-height: 16rem;
   }
   .back {
     position: relative;
     z-index: 2;
     display: inline-block;
-    margin: 0 0 auto;
-    padding-top: 0.4rem;
+    margin: 0 0 1.4rem;
     font-family: var(--mono);
     font-size: 0.72rem;
     letter-spacing: 0.1em;
@@ -113,32 +112,165 @@
     font-family: var(--display);
     font-weight: 800;
     font-optical-sizing: auto;
-    font-size: clamp(4.2rem, 20vw, 8.4rem);
-    line-height: 0.8;
+    font-size: clamp(3.4rem, 14vw, 7.2rem);
+    line-height: 0.82;
     letter-spacing: -0.07em;
+    max-width: 12ch;
   }
+  .title .n1, .title .n2 { display: block; }
   .lead {
     margin: 1.1rem 0 0;
-    max-width: 32rem;
+    max-width: 34rem;
     font-size: 1.08rem;
     line-height: 1.4;
     font-weight: 500;
   }
-  .lead a {
+  .lead a, .copy a {
     font-weight: 600;
     text-underline-offset: 0.18em;
   }
 
   .copy {
     padding: 2rem var(--padr) 2.4rem var(--pad);
-    max-width: 40rem;
     font-size: 1.08rem;
     line-height: 1.45;
     font-weight: 500;
   }
-  .copy p { margin: 0 0 0.9rem; }
-  .copy p:last-child { margin-bottom: 0; }
-  .copy a { font-weight: 600; text-underline-offset: 0.18em; }
+  .copy > p, .note, .gloss, .chart { max-width: 42rem; }
+  .copy > p { margin: 0 0 0.95rem; }
+  .copy > p:last-child { margin-bottom: 0; }
+
+  .gloss {
+    margin: 1.6rem 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .gloss div { margin: 0; }
+  .gloss dt, .gloss .term {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .gloss dd, .gloss .defn {
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .chart {
+    margin: 0 0 1.8rem;
+    padding: 0;
+    max-width: 46rem;
+  }
+  .chart figcaption {
+    margin: 0 0 1.1rem;
+    font-family: var(--display);
+    font-weight: 800;
+    font-optical-sizing: auto;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .group {
+    margin: 0 0 1.35rem;
+    padding: 0;
+    border: 0;
+  }
+  .group h2 {
+    margin: 0 0 0.65rem;
+    font-family: var(--display);
+    font-weight: 800;
+    font-optical-sizing: auto;
+    font-size: clamp(1.2rem, 3.6vw, 1.55rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+  .group h2 span {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    margin: 0 0 0.7rem;
+  }
+  .lab {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .barline {
+    display: grid;
+    grid-template-columns: 1fr 4.4rem;
+    gap: 0.55rem;
+    align-items: center;
+  }
+  .track {
+    height: 1.35rem;
+    background: #fff;
+    border: 2.5px solid var(--ink);
+    min-width: 0;
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    min-width: 0;
+  }
+  .bar.parser { background: var(--ink); }
+  .bar.local { background: var(--yellow); }
+  .bar.hosted { background: var(--cobalt); }
+  .pct {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: right;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.1rem;
+    margin: 0 0 1.3rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .sw {
+    width: 1.05rem;
+    height: 0.7rem;
+    border: 2px solid var(--ink);
+    flex: none;
+  }
+  .sw.parser { background: var(--ink); }
+  .sw.local { background: var(--yellow); }
+  .sw.hosted { background: var(--cobalt); }
+
+  .note { margin: 0 0 0.95rem; }
+  .caveat {
+    margin: 0 0 1.4rem;
+    max-width: 42rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    font-weight: 500;
+  }
 
   .foot {
     margin: 0;
@@ -151,28 +283,135 @@
   }
 
   @media (min-width: 900px) {
-    .hero { padding: 1.4rem 3vw 3rem 3vw; min-height: 28rem; }
-    .title { font-size: clamp(6rem, 12vw, 10rem); }
-    .lead { font-size: 1.25rem; max-width: 36rem; }
+    .hero { padding: 1.4rem 3vw 3rem 3vw; min-height: 22rem; }
+    .title { font-size: clamp(5rem, 9vw, 8rem); max-width: 10ch; }
+    .lead { font-size: 1.25rem; max-width: 38rem; }
     .copy, .foot { padding-left: 3vw; padding-right: 3vw; }
     .copy { font-size: 1.2rem; padding-top: 2.6rem; }
+    .gloss .defn { font-size: 1.15rem; }
+    .row {
+      grid-template-columns: 13.5rem 1fr;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+    .lab { text-align: right; }
+    .track { height: 1.5rem; }
+    .caveat, .copy > p, .note { font-size: 1.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
   <div class="skip-wrap">
     <a class="skip" href="#copy">Skip to the notes</a>
+    <a class="skip" href="#chart">Skip to the scores</a>
   </div>
   <header class="hero">
     <a class="back" href="/">Back home</a>
-    <p class="kicker">Before a change ships</p>
-    <h1 class="title">Testing</h1>
-    <p class="lead">A change is tried against a held-out set of cases before it can merge or release. The fuller picture is on <a href="/architecture/">How it's built</a>.</p>
+    <p class="kicker">The eval harness</p>
+    <h1 class="title"><span class="n1">How I</span> <span class="n2">test AI</span></h1>
+    <p class="lead">A change is tried against a held-out set of cases before it can merge or release. The fuller picture of the desk is on <a href="/architecture/">How it's built</a>.</p>
   </header>
   <main class="copy" id="copy">
-    <p>The eval harness uses three kinds of cases: a golden set we expect to pass, a red-team set meant to catch risky or off-limits behavior, and a holdout set kept back so we are not only testing what we already know.</p>
-    <p>Continuous integration runs those checks automatically. Required status checks — the tests that must stay green — stand between a change and a merge, then a release. A failed check does not ship.</p>
-    <p>How the web desk, the Assistant, and those checks fit together is the diagram on <a href="/architecture/">How it's built</a>.</p>
+    <p>The eval harness uses three kinds of cases, and it can run against a swappable model. Continuous integration runs those checks automatically. Required status checks — the tests that must stay green — stand between a change and a merge, then a release. A failed check does not ship.</p>
+
+    <dl class="gloss">
+      <div>
+        <dt>Golden set</dt>
+        <dd class="defn">A known-good collection of cases we expect to pass, and that we keep scoring as the desk changes.</dd>
+      </div>
+      <div>
+        <dt>Red-team set</dt>
+        <dd class="defn">Cases written to catch risky or off-limits behavior, not just the happy path.</dd>
+      </div>
+      <div>
+        <dt>Holdout set</dt>
+        <dd class="defn">A set kept back so we are not only testing what we already know.</dd>
+      </div>
+      <div>
+        <dt>Swappable model</dt>
+        <dd class="defn">The Assistant can run on a hosted model or a local open-weights model — here, on a MacBook Air. The rest of the desk does not care which one is on.</dd>
+      </div>
+    </dl>
+
+    <figure class="chart" id="chart">
+      <figcaption>Scores from the last run</figcaption>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="sw parser"></span> Rule-based parser</li>
+        <li><span class="sw local"></span> Local open-weights, MacBook Air</li>
+        <li><span class="sw hosted"></span> Hosted model</li>
+      </ul>
+
+      <div class="group">
+        <h2>Golden set <span>1,282 cases</span></h2>
+        <div class="row">
+          <div class="lab">Rule-based parser</div>
+          <div class="barline">
+            <div class="track"><span class="bar parser" style="width:16.8%"></span></div>
+            <div class="pct">16.8%</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lab">Local, MacBook Air</div>
+          <div class="barline">
+            <div class="track"><span class="bar local" style="width:48.4%"></span></div>
+            <div class="pct">48.4%</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lab">Hosted model</div>
+          <div class="barline">
+            <div class="track"><span class="bar hosted" style="width:65%"></span></div>
+            <div class="pct">65%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Red-team set <span>114 cases</span></h2>
+        <div class="row">
+          <div class="lab">Local, MacBook Air</div>
+          <div class="barline">
+            <div class="track"><span class="bar local" style="width:93%"></span></div>
+            <div class="pct">93%</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lab">Hosted model</div>
+          <div class="barline">
+            <div class="track"><span class="bar hosted" style="width:96.5%"></span></div>
+            <div class="pct">96.5%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Holdout set <span>642 cases</span></h2>
+        <div class="row">
+          <div class="lab">Local, MacBook Air</div>
+          <div class="barline">
+            <div class="track"><span class="bar local" style="width:73.2%"></span></div>
+            <div class="pct">73.2%</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lab">Hosted model</div>
+          <div class="barline">
+            <div class="track"><span class="bar hosted" style="width:78.7%"></span></div>
+            <div class="pct">78.7%</div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <p>On the red-team set, neither model invented an amount, and the server-side permission checks held.</p>
+    <p>On the holdout set, after rewording the tool definitions, the local model reached 73.2% and the hosted model 78.7%. The gap narrowed from 17 points on the golden set to about 5.</p>
+    <p class="caveat">The holdout is a different case set, so that is a narrowing, not a like-for-like gain.</p>
+    <p>How the web desk, the Assistant, and these checks fit together is the diagram on <a href="/architecture/">How it's built</a>.</p>
   </main>
   <footer class="foot">Virgil Renfroe</footer>
 </body>

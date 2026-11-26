@@ -36,6 +36,7 @@
     --cobalt: #1a2cff;
     --rust: #ff5a00;
     --teal: #00c2a8;
+    --violet: #5b1fff;
     --display: "Bricolage Grotesque", sans-serif;
     --body: "Instrument Sans", sans-serif;
     --mono: "Space Mono", ui-monospace, monospace;
@@ -65,7 +66,8 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .enter-shop :focus-visible,
   .work-tile.shop :focus-visible,
-  .work-tile.noctuary :focus-visible { outline-color: var(--paper); }
+  .work-tile.noctuary :focus-visible,
+  .work-tile.testing :focus-visible { outline-color: var(--paper); }
   .work-tile.samples :focus-visible { outline-color: var(--yellow); }
 
   .skip-wrap {
@@ -262,6 +264,8 @@
   .work-tile.noctuary .slab { background: var(--rust); }
   .work-tile.built { color: var(--ink); }
   .work-tile.built .slab { background: var(--teal); }
+  .work-tile.testing { color: var(--paper); }
+  .work-tile.testing .slab { background: var(--violet); }
   .work-tile .title {
     font-size: clamp(2.4rem, 11vw, 4.2rem);
     line-height: 0.84;
@@ -331,7 +335,6 @@
       padding: 1.6rem 3vw 2rem 3vw;
       min-height: 16rem;
     }
-    .work-tile.built { grid-column: 1 / -1; }
     .work-tile .title { font-size: clamp(3.2rem, 6vw, 5rem); }
     .work-tile .desc { font-size: 1.15rem; max-width: 30rem; }
     .contact p { font-size: 1.25rem; }
@@ -431,6 +434,12 @@
         <p class="kicker">Structure</p>
         <h3 class="title">How it's built</h3>
         <p class="desc">A diagram of the desk, the Assistant, and how a change is tried before it ships.</p>
+      </a>
+      <a class="work-tile testing" href="/testing/">
+        <span class="slab" aria-hidden="true"></span>
+        <p class="kicker">The eval harness</p>
+        <h3 class="title">How I test AI</h3>
+        <p class="desc">Golden, red-team, and holdout sets, with the scores from the last run.</p>
       </a>
     </nav>
 
