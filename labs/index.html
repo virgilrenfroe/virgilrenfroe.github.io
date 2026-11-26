@@ -221,7 +221,7 @@
     overflow-x: clip;
   }
   .exhibit { overflow: hidden; --par: 0; --tilt: -3deg; }
-  .exhibit a {
+  .exhibit > a:not(.demo-btn) {
     display: block;
     position: relative;
     text-decoration: none;
@@ -270,6 +270,59 @@
     font-weight: 500;
   }
 
+
+  .exhibit--clip .slab {
+    background-size: cover;
+    background-position: center;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .clip-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(8,6,20,0.82) 0%, rgba(8,6,20,0.38) 45%, rgba(8,6,20,0.16) 100%);
+  }
+  .exhibit--clip { color: #fff; }
+  .exhibit--clip .motif { z-index: 2; color: rgba(255,255,255,0.88); }
+  .exhibit--physics.exhibit--clip .motif { color: var(--yellow); }
+  .exhibit--light.exhibit--clip .motif { color: #ffe9a0; }
+  .exhibit--atoms.exhibit--clip .motif { color: #d9c8ff; }
+  .exhibit--clip .title,
+  .exhibit--clip .desc { text-shadow: 0 1px 16px rgba(0,0,0,0.55); }
+  .exhibit--physics.exhibit--clip .slab,
+  .exhibit--physics.exhibit--clip .clip { background-position: 50% 70%; object-position: 50% 70%; }
+  .exhibit--light.exhibit--clip .slab,
+  .exhibit--light.exhibit--clip .clip { background-position: 50% 58%; object-position: 50% 58%; }
+  .exhibit--atoms.exhibit--clip .slab,
+  .exhibit--atoms.exhibit--clip .clip { background-position: 50% 48%; object-position: 50% 48%; }
+  .demo-btn {
+    position: relative;
+    z-index: 4;
+    display: inline-block;
+    margin: 0.7rem 0 0.15rem var(--pad);
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--yellow);
+    font-weight: 650;
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+  .demo-btn:hover,
+  .demo-btn:focus-visible { background: #000; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .clip { display: none; }
+  }
+
   .exhibit--physics { --tilt: -4deg; color: #fff; }
   .exhibit--physics .slab { background: var(--cobalt); }
   .exhibit--light { --tilt: 3.5deg; color: var(--ink); }
@@ -293,17 +346,21 @@
   .exhibit--geometry .motif { color: var(--ink); }
   .exhibit--samples .motif { color: var(--yellow); }
 
-  .exhibit a:hover .title,
-  .exhibit a:focus-visible .title,
-  .exhibit a:active .title {
+  .exhibit--physics.exhibit--clip,
+  .exhibit--light.exhibit--clip,
+  .exhibit--atoms.exhibit--clip { color: #fff; }
+
+  .exhibit > a:not(.demo-btn):hover .title,
+  .exhibit > a:not(.demo-btn):focus-visible .title,
+  .exhibit > a:not(.demo-btn):active .title {
     transform: rotate(calc(var(--tilt) * 1.35)) scale(1.06) translate3d(calc(var(--px) * 10px), -6px, 0);
   }
-  .exhibit a:hover .slab,
-  .exhibit a:focus-visible .slab,
-  .exhibit a:active .slab { transform: scale(1.08); }
-  .exhibit a:hover .motif,
-  .exhibit a:focus-visible .motif,
-  .exhibit a:active .motif { transform: scale(1.12) rotate(18deg); }
+  .exhibit > a:not(.demo-btn):hover .slab,
+  .exhibit > a:not(.demo-btn):focus-visible .slab,
+  .exhibit > a:not(.demo-btn):active .slab { transform: scale(1.08); }
+  .exhibit > a:not(.demo-btn):hover .motif,
+  .exhibit > a:not(.demo-btn):focus-visible .motif,
+  .exhibit > a:not(.demo-btn):active .motif { transform: scale(1.12) rotate(18deg); }
 
   @media (min-width: 900px) {
     .hero {
@@ -326,14 +383,14 @@
       gap: 0.45rem;
       padding: 0.45rem 0.45rem 0;
     }
-    .exhibit a { min-height: 22rem; padding: 2.1rem 2rem 1.8rem; }
+    .exhibit > a:not(.demo-btn) { min-height: 22rem; padding: 2.1rem 2rem 1.8rem; }
     .title { font-size: clamp(4.4rem, 8.6vw, 8.8rem); padding-right: 8.5rem; }
     .motif { width: 11rem; height: 11rem; right: 0.6rem; top: 1rem; }
     .desc { font-size: 1.12rem; max-width: 26rem; }
     .exhibit--physics { grid-column: 1; --tilt: -5deg; }
     .exhibit--light { grid-column: 2; --tilt: 6deg; margin-top: 12vh; }
     .exhibit--machines { grid-column: 1 / -1; --tilt: -2deg; }
-    .exhibit--machines a { min-height: 20rem; }
+    .exhibit--machines > a { min-height: 20rem; }
     .exhibit--machines .title { font-size: clamp(5rem, 11vw, 11rem); }
     .exhibit--atoms { grid-column: 2; --tilt: 4deg; }
     .exhibit--soft { grid-column: 1; --tilt: -6deg; margin-top: -4rem; }
@@ -391,17 +448,29 @@
       <p class="frame">Writer and educator who builds interactive science labs.</p>
     </header>
     <ul class="hall">
-      <li class="exhibit exhibit--physics">
+      <li class="exhibit exhibit--physics exhibit--clip">
         <a href="/physics-lab/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/waves-string-2nd-harmonic.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/waves-string-2nd-harmonic.jpg" width="1600" height="1000">
+              <source src="clips/waves-string-2nd-harmonic.webm" type="video/webm" />
+              <source src="clips/waves-string-2nd-harmonic.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="18" r="7" fill="currentColor"/><line x1="50" y1="25" x2="50" y2="68" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="80" r="14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
           <h2 class="title"><span>Physics</span> <span>Lab</span></h2>
           <p class="desc">Ten interactive physics lessons — mechanics, waves, circuits, magnets, and light — with numbers that change as you play.</p>
         </a>
       </li>
-      <li class="exhibit exhibit--light">
+      <li class="exhibit exhibit--light exhibit--clip">
         <a href="/light-lab/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/aperture.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/aperture.jpg" width="1600" height="1000">
+              <source src="clips/aperture.webm" type="video/webm" />
+              <source src="clips/aperture.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>
           <h2 class="title"><span>Light</span> <span>Lab</span></h2>
           <p class="desc">An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked.</p>
@@ -415,13 +484,20 @@
           <p class="desc">A gear train passes rotation from one tooth to the next.</p>
         </a>
       </li>
-      <li class="exhibit exhibit--atoms">
+      <li class="exhibit exhibit--atoms exhibit--clip">
         <a href="/how-atoms-work/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/how-atoms-work.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/how-atoms-work.jpg" width="1280" height="800">
+              <source src="clips/how-atoms-work.webm" type="video/webm" />
+              <source src="clips/how-atoms-work.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-28 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(32 50 50)"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>
           <h2 class="title"><span>How</span> <span>Atoms</span> <span>Work</span></h2>
           <p class="desc">An atom is the smallest piece of an element that still has that element’s chemistry.</p>
         </a>
+        <a class="demo-btn" href="/labs/atoms-demo.html">Watch the 108-second demo</a>
       </li>
       <li class="exhibit exhibit--soft">
         <a href="/soft-matter-lab/">
@@ -1030,6 +1106,39 @@
     entered = true;
   }
   raf = requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clips = document.querySelectorAll("video.clip");
+  if (!clips.length) return;
+  if (reduce) {
+    for (var i = 0; i < clips.length; i++) {
+      clips[i].pause();
+      clips[i].removeAttribute("autoplay");
+    }
+    return;
+  }
+  function tryPlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var e = entries[i];
+        if (e.isIntersecting) tryPlay(e.target);
+        else e.target.pause();
+      }
+    }, { threshold: 0.35 });
+    for (var j = 0; j < clips.length; j++) io.observe(clips[j]);
+  } else {
+    for (var k = 0; k < clips.length; k++) tryPlay(clips[k]);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      for (var i = 0; i < clips.length; i++) clips[i].pause();
+    }
+  });
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-"""Draft ShopConvergence architecture diagrams, drawn with open-diagram (MIT).
+"""ShopConvergence architecture diagrams, drawn with open-diagram (MIT).
 
 Public-safe: no shop or customer names, no amounts, no secrets, hostnames, or
 env var names, and no product former name. Structure and lessons only.
@@ -74,8 +74,8 @@ STEPS_PATH = [
     (3, "A change is tried"),
 ]
 
-DRAFT_NOTE = Note(
-    "Draft",
+LIVE_NOTE = Note(
+    "Note",
     "Structure and lessons only.",
     "No shop data, amounts, or host names.",
 )
@@ -128,8 +128,7 @@ def overview() -> Diagram:
     d = Diagram(
         "ShopConvergence, at a glance",
         subtitle="Surfaces, the request path, the Assistant, records, imports, the eval gate, and the safety nets — what is live, in trial, or planned",
-        tag="DRAFT",
-        note=DRAFT_NOTE,
+        note=LIVE_NOTE,
         theme=THEME,
         steps=STEPS_PATH,
         steps_label="The path",
@@ -265,8 +264,7 @@ def overview() -> Diagram:
     d = Diagram(
         "ShopConvergence, at a glance",
         subtitle="Surfaces, the request path, the Assistant, records, imports, the eval gate, and the safety nets — what is live, in trial, or planned",
-        tag="DRAFT",
-        note=DRAFT_NOTE,
+        note=LIVE_NOTE,
         theme=THEME,
         steps=STEPS_PATH,
         steps_label="The path",
@@ -524,7 +522,7 @@ def runtime() -> Diagram:
     d = Diagram(
         "How the desk is built: the runtime",
         subtitle="A request is bound to one shop and one role, then checked on the server, before anything is written",
-        tag="DRAFT",
+        
         theme=THEME,
     )
     cols = d.columns(
@@ -617,7 +615,7 @@ def assistant() -> Diagram:
     d = Diagram(
         "The Assistant, in more depth",
         subtitle="The model can be swapped. Tools and outside apps use the same checks. A person still approves.",
-        tag="DRAFT",
+        
         theme=THEME,
         steps=[
             (1, "Ask"),
@@ -708,7 +706,7 @@ def change() -> Diagram:
     d = Diagram(
         "How a change reaches a shop",
         subtitle="The holdout is a different case set, so a narrower gap is a narrowing, not a like-for-like gain",
-        tag="DRAFT",
+        
         theme=THEME,
         steps=[
             (1, "Score the cases"),
@@ -797,7 +795,7 @@ def layers() -> Diagram:
     d = Diagram(
         "Four layers of the desk",
         subtitle="Top is where you ask. Bottom is where the facts live. Anywhere is still to come.",
-        tag="DRAFT",
+        
         theme=THEME,
     )
     stack = d.stack(

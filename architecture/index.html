@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>How it's built — ShopConvergence (draft)</title>
-<meta name="description" content="A draft, in-depth look at how the desk is built: surfaces, checks, records, the Assistant, the eval gate, and the safety nets." />
-<meta name="robots" content="noindex,nofollow" />
+<title>How it's built — ShopConvergence</title>
+<meta name="description" content="An in-depth look at how the desk is built: surfaces, checks, records, the Assistant, the eval gate, and the safety nets." />
 <link rel="canonical" href="https://seethesystems.com/architecture/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -193,6 +192,29 @@
     color: var(--soft);
   }
 
+
+  .tour {
+    margin: 0;
+    padding: 1.6rem var(--padr) 0.2rem var(--pad);
+    max-width: 88rem;
+  }
+  .tour video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #080716;
+  }
+  .tour figcaption {
+    margin: 0.65rem 0 0;
+    font-size: 0.84rem;
+    color: var(--soft);
+  }
+  .tour-links { margin: 0.55rem 0 0; font-size: 0.84rem; color: var(--soft); }
+  .tour-links a { font-weight: 600; color: var(--soft); }
+
   .notes {
     padding: 1.5rem var(--padr) 2.4rem var(--pad);
     max-width: 46rem;
@@ -221,7 +243,7 @@
   .foot a { font-weight: 600; color: var(--soft); }
 
   @media (min-width: 900px) {
-    header, .banner, .toc, .stage-wrap, .notes, .foot {
+    header, .toc, .stage-wrap, .tour, .notes, .foot {
       padding-left: 3vw;
       padding-right: 3vw;
     }
@@ -241,7 +263,6 @@
   <div id="rings" aria-hidden="true"></div>
   <div class="wrap">
   <a class="skip" href="#diagram">Skip to the diagrams</a>
-  <div class="banner">Draft mock for review — not the live page. Diagrams drawn with open-diagram (MIT). The shell is in the spirit of their cinematic video; no mascot.</div>
   <header>
     <a class="back" href="/">Back home</a>
     <p class="kicker">ShopConvergence · system map</p>
@@ -262,8 +283,16 @@
       <img id="figure" src="diagrams/overview.svg" alt="ShopConvergence system map: surfaces, request path, Assistant, records, imports, eval gate, CI, and safety nets, with live, trial, and planned status." width="2609" height="2171" />
     </div>
     <button type="button" class="zoom" id="zoom">Zoom in on the diagram</button>
-    <a class="zoom" href="film.html" style="margin-left:1.1rem">Watch a short tour</a>
+    <a class="zoom" href="#tour" style="margin-left:1.1rem">Watch a short tour</a>
   </div>
+
+  <figure class="tour" id="tour">
+    <video id="tour-video" controls playsinline preload="metadata" poster="media/how-its-built-tour.jpg" width="1920" height="1080">
+      <source src="media/how-its-built-tour.mp4" type="video/mp4" />
+    </video>
+    <figcaption>A 38-second tour of the map. Click play for sound. The tour does not autoplay.</figcaption>
+    <p class="tour-links"><a href="film.html">Open the interactive tour</a> (best on a wide screen).</p>
+  </figure>
 
   <main class="notes">
     <section class="chapter is-on" id="note-overview">
