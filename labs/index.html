@@ -376,8 +376,9 @@
     .hall {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
+      grid-auto-flow: dense;
       gap: 0.45rem;
-      padding: 0.45rem 0.45rem 0;
+      padding: 0.45rem 0.45rem 1.6rem;
     }
     .exhibit > a:not(.demo-btn) { min-height: 22rem; padding: 2.1rem 2rem 1.8rem; }
     .title { font-size: clamp(4.4rem, 8.6vw, 8.8rem); padding-right: 8.5rem; }
@@ -389,9 +390,15 @@
     .exhibit--machines > a { min-height: 20rem; }
     .exhibit--machines .title { font-size: clamp(5rem, 11vw, 11rem); }
     .exhibit--atoms { grid-column: 2; --tilt: 4deg; }
-    .exhibit--soft { grid-column: 1; --tilt: -6deg; margin-top: -4rem; }
+    .exhibit--soft { grid-column: 1; --tilt: -6deg; margin-top: 0; }
     .exhibit--soft .title { font-size: clamp(4.6rem, 9vw, 9.2rem); }
-    .exhibit--geometry { grid-column: 1; --tilt: 3deg; }
+    .exhibit--geometry {
+      grid-column: 1 / -1;
+      --tilt: 3deg;
+      justify-self: center;
+      width: calc((100% - 0.45rem) * 1.15 / 2);
+      max-width: 100%;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
