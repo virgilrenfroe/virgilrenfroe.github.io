@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>How it's built — ShopConvergence and the labs</title>
-<meta name="description" content="How ShopConvergence and the interactive labs are built: system maps of the desk, and of Physics Lab, Light Lab, How Machines Work, How Atoms Work, Soft Matter Lab, and Seen Geometry." />
+<meta name="description" content="How ShopConvergence and the interactive labs are built: system maps of the desk, and a tour of Physics Lab, Light Lab, How Machines Work, How Atoms Work, Soft Matter Lab, and Seen Geometry." />
 <link rel="canonical" href="https://seethesystems.com/architecture/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -171,13 +171,20 @@
     height: auto;
     transform-origin: 20% 28%;
   }
+  .stage.is-zoom img { transform: scale(1.7); }
+  /* Phones and small tablets: fit the whole diagram to the frame width.
+     Zoom swaps to a wide, pannable copy instead of a transform, so nothing is clipped at the edges. */
   @media (max-width: 899px) {
     .stage img {
+      width: 100%;
+      max-width: 100%;
+    }
+    .stage.is-zoom img {
       width: 72rem;
       max-width: none;
+      transform: none;
     }
   }
-  .stage.is-zoom img { transform: scale(1.7); }
   .zoom {
     margin: 0.65rem 0 0;
     font: inherit;
@@ -294,124 +301,27 @@
     max-width: 48rem;
   }
 
-  .lab-map {
-    margin: 2.1rem 0 0;
-    max-width: 88rem;
-  }
-  .lab-map h3 {
-    margin: 0 0 0.55rem;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
-  }
-
-  .lab-open {
-    display: block;
-    width: 100%;
-    margin: 0;
+  .lab-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0;
     padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
+    list-style: none;
+    max-width: 48rem;
   }
-  .lab-open img { cursor: zoom-in; }
-  .lab-frame {
-    margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: #f6f4ef;
-    box-shadow: 0 0 0 1px rgba(122, 107, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.35);
-    max-width: 100%;
-  }
-  .lab-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    vertical-align: middle;
-    cursor: zoom-in;
-    background: #f6f4ef;
-  }
-  .lab-map .lab-cap {
-    margin: 0.65rem 0 0;
-    font-size: 0.9rem;
-    color: var(--soft);
-    max-width: 44rem;
-  }
-  .lab-map .lab-cap a {
+  .lab-links a {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.86rem;
     font-weight: 600;
-    color: var(--cyan);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    color: var(--ink);
     text-decoration: none;
   }
-  .lab-map .lab-cap a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
-  .lab-enlarge {
-    margin: 0.45rem 0 0;
-    font: inherit;
-    font-size: 0.84rem;
-    font-weight: 600;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
-    color: var(--soft);
-  }
-
-  .lab-dialog {
-    width: min(96vw, 90rem);
-    max-width: 96vw;
-    height: min(92vh, 56rem);
-    max-height: 92vh;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #f6f4ef;
-    padding: 0;
-    overflow: auto;
-    color: #1a1a1a;
-  }
-  .lab-dialog::backdrop {
-    background: rgba(8, 7, 20, 0.84);
-  }
-  .lab-dialog-bar {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.45rem 0.6rem;
-    background: rgba(246, 244, 239, 0.92);
-    z-index: 1;
-  }
-  .lab-dialog-hint {
-    margin: 0;
-    font-size: 0.8rem;
-    color: #3a3a3a;
-  }
-  .lab-dialog-close {
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    background: #0b0a1c;
-    color: #e8eeff;
-    border: 0;
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    cursor: pointer;
-  }
-  .lab-dialog img {
-    display: block;
-    width: auto;
-    max-width: none;
-    height: auto;
-    min-width: min(100%, 72rem);
-    margin: 0 auto;
-    background: #f6f4ef;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lab-dialog { transition: none; }
-  }
+  .lab-links a:hover { border-color: var(--cyan); color: var(--cyan); }
 </style>
 </head>
 <body>
@@ -481,9 +391,9 @@
 
   <section class="labs" id="labs">
     <div class="labs-head">
-      <p class="kicker">The labs · system maps</p>
+      <p class="kicker">The labs · one shape</p>
       <h2>How the labs are built</h2>
-      <p class="labs-lead">These are interactive labs for gifted 11–14-year-olds. Each map shows how that lab is actually built: the lessons a student opens, the rules in the page, the runtime, and sources or checks only where they exist. They are static pages. Open a lab, or tap a map to enlarge it.</p>
+      <p class="labs-lead">Six interactive labs for gifted 11–14-year-olds. They share one shape: lesson pages, shared parts, rules computed in the page, and a light runtime. They are static pages. The tour shows where each lab differs.</p>
     </div>
 
     <figure class="tour labs-tour" id="labs-tour">
@@ -493,80 +403,15 @@
       <figcaption>A 51-second tour of all six labs on one board: the shape they share, and where each one differs. Click play for sound. The tour does not autoplay. Music: Mozart, Piano Sonata K. 545, I. Allegro, recording from <a href="https://musopen.org/">Musopen</a> (public domain).</figcaption>
     </figure>
 
-    <article class="lab-map" id="lab-physics">
-      <h3>Physics Lab</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="physics" aria-label="Enlarge the Physics Lab map">
-          <img src="diagrams/lab-physics.svg" alt="Physics Lab system map: lesson notes, laws computed in the page, ten exhibits, and a vendored three.js runtime." width="1120" height="727" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="physics">Enlarge the map</button>
-      <p class="lab-cap">Ten exhibits. The laws are computed in the page, and a notes file sits beside each one. <a href="https://seethesystems.com/physics-lab/">Open Physics Lab</a>.</p>
-    </article>
-
-    <article class="lab-map" id="lab-light">
-      <h3>Light Lab</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="light" aria-label="Enlarge the Light Lab map">
-          <img src="diagrams/lab-light.svg" alt="Light Lab system map: shared lesson frame, laws computed in the page, eleven lessons, and a three.js runtime loaded from a CDN." width="1161" height="769" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="light">Enlarge the map</button>
-      <p class="lab-cap">Eleven lessons share a lesson frame. The formulas are computed in the page. <a href="https://seethesystems.com/light-lab/">Open Light Lab</a>.</p>
-    </article>
-
-    <article class="lab-map" id="lab-machines">
-      <h3>How Machines Work</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="machines" aria-label="Enlarge the How Machines Work map">
-          <img src="diagrams/lab-machines.svg" alt="How Machines Work system map: shared kinematics modules, ideal mechanical-advantage rules, six lessons, and a three.js runtime loaded from a CDN." width="1086" height="601" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="machines">Enlarge the map</button>
-      <p class="lab-cap">Six shop lessons. The models are kinematic and ideal: no friction is simulated. <a href="https://seethesystems.com/how-machines-work/">Open How Machines Work</a>.</p>
-    </article>
-
-    <article class="lab-map" id="lab-atoms">
-      <h3>How Atoms Work</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="atoms" aria-label="Enlarge the How Atoms Work map">
-          <img src="diagrams/lab-atoms.svg" alt="How Atoms Work system map: cited sources, build scripts and data modules, checks, lessons, rules in the page, and a vendored three.js runtime." width="1383" height="748" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="atoms">Enlarge the map</button>
-      <p class="lab-cap">Cited sources become checked data, and that data drives every 3D lesson. <a href="https://seethesystems.com/how-atoms-work/">Open How Atoms Work</a>.</p>
-    </article>
-
-    <article class="lab-map" id="lab-soft">
-      <h3>Soft Matter Lab</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="soft" aria-label="Enlarge the Soft Matter Lab map">
-          <img src="diagrams/lab-soft.svg" alt="Soft Matter Lab system map: one page and one script, ideas in the page, thirteen specimens, and a three.js runtime loaded from a CDN." width="1149" height="853" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="soft">Enlarge the map</button>
-      <p class="lab-cap">One page, thirteen specimens, one shared WebGL context. There is no separate data or check pipeline. <a href="https://seethesystems.com/soft-matter-lab/">Open Soft Matter Lab</a>.</p>
-    </article>
-
-    <article class="lab-map" id="lab-geometry">
-      <h3>Seen Geometry</h3>
-      <figure class="lab-frame">
-        <button type="button" class="lab-open" data-lab="geometry" aria-label="Enlarge the Seen Geometry map">
-          <img src="diagrams/lab-geometry.svg" alt="Seen Geometry system map: shared drafting-plate look, ideas in the page, twelve lessons, and a three.js runtime loaded from a CDN." width="1139" height="811" />
-        </button>
-      </figure>
-      <button type="button" class="lab-enlarge" data-lab="geometry">Enlarge the map</button>
-      <p class="lab-cap">Twelve lessons, each one HTML file. The picture changes when the numbers change. <a href="https://seethesystems.com/seen-geometry/">Open Seen Geometry</a>.</p>
-    </article>
+    <ul class="lab-links" aria-label="Open a lab">
+      <li><a href="https://seethesystems.com/physics-lab/">Open Physics Lab</a></li>
+      <li><a href="https://seethesystems.com/light-lab/">Open Light Lab</a></li>
+      <li><a href="https://seethesystems.com/how-machines-work/">Open How Machines Work</a></li>
+      <li><a href="https://seethesystems.com/how-atoms-work/">Open How Atoms Work</a></li>
+      <li><a href="https://seethesystems.com/soft-matter-lab/">Open Soft Matter Lab</a></li>
+      <li><a href="https://seethesystems.com/seen-geometry/">Open Seen Geometry</a></li>
+    </ul>
   </section>
-
-  <dialog class="lab-dialog" id="lab-dialog" aria-label="Enlarged lab map">
-    <div class="lab-dialog-bar">
-      <p class="lab-dialog-hint">Scroll to see the rest of the map.</p>
-      <button type="button" class="lab-dialog-close" id="lab-dialog-close">Close</button>
-    </div>
-    <img id="lab-dialog-img" alt="" />
-  </dialog>
 
   <footer class="foot">
     Diagrams generated with <a href="https://github.com/lukendeasy/open-diagram">open-diagram</a> (MIT, © 2026 Luke Deasy). See <a href="THIRD_PARTY.md">third-party notices</a>. The cinematic shell is our own, in the spirit of their video, without their mascot.
@@ -644,41 +489,13 @@
     zoom.addEventListener("click", function () {
       var on = stage.classList.toggle("is-zoom");
       zoom.textContent = on ? "Zoom back out" : "Zoom in on the diagram";
+      if (window.matchMedia("(max-width: 899px)").matches) {
+        // On a phone the zoomed copy is wider than the frame: start the pan where the desktop zoom is centred.
+        var fx = parseFloat((figure.style.transformOrigin || "20% 28%").split(" ")[0]) / 100;
+        stage.scrollLeft = on ? Math.round((stage.scrollWidth - stage.clientWidth) * (isNaN(fx) ? 0.2 : fx)) : 0;
+      }
     });
 
-    var sources = {
-      physics: { src: "diagrams/lab-physics.svg", alt: "Physics Lab system map: lesson notes, laws computed in the page, ten exhibits, and a vendored three.js runtime." },
-      light: { src: "diagrams/lab-light.svg", alt: "Light Lab system map: shared lesson frame, laws computed in the page, eleven lessons, and a three.js runtime loaded from a CDN." },
-      machines: { src: "diagrams/lab-machines.svg", alt: "How Machines Work system map: shared kinematics modules, ideal mechanical-advantage rules, six lessons, and a three.js runtime loaded from a CDN." },
-      atoms: { src: "diagrams/lab-atoms.svg", alt: "How Atoms Work system map: cited sources, build scripts and data modules, checks, lessons, rules in the page, and a vendored three.js runtime." },
-      soft: { src: "diagrams/lab-soft.svg", alt: "Soft Matter Lab system map: one page and one script, ideas in the page, thirteen specimens, and a three.js runtime loaded from a CDN." },
-      geometry: { src: "diagrams/lab-geometry.svg", alt: "Seen Geometry system map: shared drafting-plate look, ideas in the page, twelve lessons, and a three.js runtime loaded from a CDN." }
-    };
-    var dialog = document.getElementById("lab-dialog");
-    var dialogImg = document.getElementById("lab-dialog-img");
-    var dialogClose = document.getElementById("lab-dialog-close");
-    function openLab(id) {
-      var item = sources[id];
-      if (!item || !dialog || !dialogImg) return;
-      dialogImg.src = item.src;
-      dialogImg.alt = item.alt;
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-    }
-    function closeLab() {
-      if (!dialog) return;
-      if (typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
-    }
-    document.querySelectorAll("[data-lab]").forEach(function (el) {
-      el.addEventListener("click", function () { openLab(el.getAttribute("data-lab")); });
-    });
-    if (dialogClose) dialogClose.addEventListener("click", closeLab);
-    if (dialog) {
-      dialog.addEventListener("click", function (ev) {
-        if (ev.target === dialog) closeLab();
-      });
-    }
   })();
   </script>
 <script src="/visit.js" defer></script>
