@@ -295,6 +295,9 @@
   .exhibit--physics.exhibit--clip .motif { color: var(--yellow); }
   .exhibit--light.exhibit--clip .motif { color: #ffe9a0; }
   .exhibit--atoms.exhibit--clip .motif { color: #d9c8ff; }
+  .exhibit--machines.exhibit--clip .motif { color: #ffe3a0; }
+  .exhibit--soft.exhibit--clip .motif { color: #ffd0e0; }
+  .exhibit--geometry.exhibit--clip .motif { color: #c8fff0; }
   .exhibit--clip .title,
   .exhibit--clip .desc { text-shadow: 0 1px 16px rgba(0,0,0,0.55); }
   .exhibit--physics.exhibit--clip .slab,
@@ -303,6 +306,12 @@
   .exhibit--light.exhibit--clip .clip { background-position: 50% 58%; object-position: 50% 58%; }
   .exhibit--atoms.exhibit--clip .slab,
   .exhibit--atoms.exhibit--clip .clip { background-position: 50% 48%; object-position: 50% 48%; }
+  .exhibit--machines.exhibit--clip .slab,
+  .exhibit--machines.exhibit--clip .clip { background-position: 50% 62%; object-position: 50% 62%; }
+  .exhibit--soft.exhibit--clip .slab,
+  .exhibit--soft.exhibit--clip .clip { background-position: 28% 55%; object-position: 28% 55%; }
+  .exhibit--geometry.exhibit--clip .slab,
+  .exhibit--geometry.exhibit--clip .clip { background-position: 72% 50%; object-position: 72% 50%; }
   .demo-btn {
     position: relative;
     z-index: 4;
@@ -344,7 +353,10 @@
 
   .exhibit--physics.exhibit--clip,
   .exhibit--light.exhibit--clip,
-  .exhibit--atoms.exhibit--clip { color: #fff; }
+  .exhibit--atoms.exhibit--clip,
+  .exhibit--machines.exhibit--clip,
+  .exhibit--soft.exhibit--clip,
+  .exhibit--geometry.exhibit--clip { color: #fff; }
 
   .exhibit > a:not(.demo-btn):hover .title,
   .exhibit > a:not(.demo-btn):focus-visible .title,
@@ -477,9 +489,15 @@
           <p class="desc">An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked.</p>
         </a>
       </li>
-      <li class="exhibit exhibit--machines">
+      <li class="exhibit exhibit--machines exhibit--clip">
         <a href="/how-machines-work/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/gear-train.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/gear-train.jpg" width="1280" height="800">
+              <source src="clips/gear-train.webm" type="video/webm" />
+              <source src="clips/gear-train.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 l8 10 12-2 2 12 12 2-2 12 10 8-10 8 2 12-12 2-2 12-12-2-8 10-8-10-12 2-2-12-12-2 2-12-10-8 10-8-2-12 12-2 2-12 12 2z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
           <h2 class="title"><span>How</span> <span>Machines</span> <span>Work</span></h2>
           <p class="desc">A gear train passes rotation from one tooth to the next.</p>
@@ -500,17 +518,29 @@
         </a>
         <a class="demo-btn" href="/labs/atoms-demo.html">Watch the 108-second demo</a>
       </li>
-      <li class="exhibit exhibit--soft">
+      <li class="exhibit exhibit--soft exhibit--clip">
         <a href="/soft-matter-lab/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/wave.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/wave.jpg" width="1280" height="800">
+              <source src="clips/wave.webm" type="video/webm" />
+              <source src="clips/wave.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 58 C 24 20, 40 20, 50 50 C 60 80, 76 80, 92 42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 72 C 28 40, 44 86, 62 60 C 76 42, 86 70, 94 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
           <h2 class="title"><span>Soft</span> <span>Matter</span> <span>Lab</span></h2>
           <p class="desc">A waves, cloth, flow, and surface-tension exhibit for shop class and intro physics.</p>
         </a>
       </li>
-      <li class="exhibit exhibit--geometry">
+      <li class="exhibit exhibit--geometry exhibit--clip">
         <a href="/seen-geometry/">
-          <span class="slab" aria-hidden="true"></span>
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/instanced-field.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/instanced-field.jpg" width="1280" height="800">
+              <source src="clips/instanced-field.webm" type="video/webm" />
+              <source src="clips/instanced-field.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 L90 82 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="12" r="4" fill="currentColor"/><circle cx="90" cy="82" r="4" fill="currentColor"/><circle cx="10" cy="82" r="4" fill="currentColor"/></svg>
           <h2 class="title"><span>Seen</span> <span>Geometry</span></h2>
           <p class="desc">Twelve pictures for a first course in coordinate geometry.</p>
