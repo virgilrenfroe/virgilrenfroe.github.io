@@ -289,6 +289,11 @@
     color: var(--soft);
   }
 
+  .tour.labs-tour {
+    padding: 1.5rem 0 0.2rem;
+    max-width: 48rem;
+  }
+
   .lab-map {
     margin: 2.1rem 0 0;
     max-width: 88rem;
@@ -480,6 +485,13 @@
       <h2>How the labs are built</h2>
       <p class="labs-lead">These are interactive labs for gifted 11–14-year-olds. Each map shows how that lab is actually built: the lessons a student opens, the rules in the page, the runtime, and sources or checks only where they exist. They are static pages. Open a lab, or tap a map to enlarge it.</p>
     </div>
+
+    <figure class="tour labs-tour" id="labs-tour">
+      <video id="labs-tour-video" controls playsinline preload="metadata" poster="media/labs-built-tour.jpg" width="1920" height="1080">
+        <source src="media/labs-built-tour.mp4" type="video/mp4" />
+      </video>
+      <figcaption>A 51-second tour of all six labs on one board: the shape they share, and where each one differs. Click play for sound. The tour does not autoplay. Music: Mozart, Piano Sonata K. 545, I. Allegro, recording from <a href="https://musopen.org/">Musopen</a> (public domain).</figcaption>
+    </figure>
 
     <article class="lab-map" id="lab-physics">
       <h3>Physics Lab</h3>
