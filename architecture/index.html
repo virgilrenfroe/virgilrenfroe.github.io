@@ -171,13 +171,20 @@
     height: auto;
     transform-origin: 20% 28%;
   }
+  .stage.is-zoom img { transform: scale(1.7); }
+  /* Phones and small tablets: fit the whole diagram to the frame width.
+     Zoom swaps to a wide, pannable copy instead of a transform, so nothing is clipped at the edges. */
   @media (max-width: 899px) {
     .stage img {
+      width: 100%;
+      max-width: 100%;
+    }
+    .stage.is-zoom img {
       width: 72rem;
       max-width: none;
+      transform: none;
     }
   }
-  .stage.is-zoom img { transform: scale(1.7); }
   .zoom {
     margin: 0.65rem 0 0;
     font: inherit;
@@ -482,6 +489,11 @@
     zoom.addEventListener("click", function () {
       var on = stage.classList.toggle("is-zoom");
       zoom.textContent = on ? "Zoom back out" : "Zoom in on the diagram";
+      if (window.matchMedia("(max-width: 899px)").matches) {
+        // On a phone the zoomed copy is wider than the frame: start the pan where the desktop zoom is centred.
+        var fx = parseFloat((figure.style.transformOrigin || "20% 28%").split(" ")[0]) / 100;
+        stage.scrollLeft = on ? Math.round((stage.scrollWidth - stage.clientWidth) * (isNaN(fx) ? 0.2 : fx)) : 0;
+      }
     });
 
   })();
