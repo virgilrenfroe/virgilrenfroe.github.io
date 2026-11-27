@@ -195,8 +195,8 @@
 
   .tour {
     margin: 0;
-    padding: 1.6rem var(--padr) 0.2rem var(--pad);
-    max-width: 88rem;
+    padding: 0.15rem var(--padr) 0.85rem var(--pad);
+    max-width: 48rem;
   }
   .tour video {
     display: block;
@@ -270,6 +270,14 @@
     <p class="lead">The Overview is the whole desk at once: surfaces, the request path, the Assistant, records, imports, connectors, the eval gate, CI, backups, and hosting. The other views zoom in from that map. This is structure and lessons, not a shop's records.</p>
   </header>
 
+  <figure class="tour" id="tour">
+    <video id="tour-video" controls playsinline preload="metadata" poster="media/how-its-built-tour.jpg" width="1920" height="1080">
+      <source src="media/how-its-built-tour.mp4" type="video/mp4" />
+    </video>
+    <figcaption>A 38-second tour of the map. Click play for sound. The tour does not autoplay.</figcaption>
+    <p class="tour-links"><a href="film.html">Open the interactive tour</a> (best on a wide screen).</p>
+  </figure>
+
   <nav class="toc" aria-label="Diagrams">
     <button type="button" data-id="overview" data-origin="18% 30%" aria-selected="true">Overview</button>
     <button type="button" data-id="layers" data-origin="50% 40%">Four layers</button>
@@ -283,16 +291,7 @@
       <img id="figure" src="diagrams/overview.svg" alt="ShopConvergence system map: surfaces, request path, Assistant, records, imports, eval gate, CI, and safety nets, with live, trial, and planned status." width="2609" height="2171" />
     </div>
     <button type="button" class="zoom" id="zoom">Zoom in on the diagram</button>
-    <a class="zoom" href="#tour" style="margin-left:1.1rem">Watch a short tour</a>
   </div>
-
-  <figure class="tour" id="tour">
-    <video id="tour-video" controls playsinline preload="metadata" poster="media/how-its-built-tour.jpg" width="1920" height="1080">
-      <source src="media/how-its-built-tour.mp4" type="video/mp4" />
-    </video>
-    <figcaption>A 38-second tour of the map. Click play for sound. The tour does not autoplay.</figcaption>
-    <p class="tour-links"><a href="film.html">Open the interactive tour</a> (best on a wide screen).</p>
-  </figure>
 
   <main class="notes">
     <section class="chapter is-on" id="note-overview">
