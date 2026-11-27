@@ -66,7 +66,6 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .enter-shop :focus-visible,
   .work-tile.shop :focus-visible,
-  .work-tile.noctuary :focus-visible,
   .work-tile.testing :focus-visible { outline-color: var(--paper); }
   .work-tile.samples :focus-visible { outline-color: var(--yellow); }
 
@@ -260,8 +259,6 @@
   .work-tile.shop .slab { background: var(--cobalt); }
   .work-tile.samples { color: var(--yellow); }
   .work-tile.samples .slab { background: var(--ink); }
-  .work-tile.noctuary { color: var(--paper); }
-  .work-tile.noctuary .slab { background: var(--rust); }
   .work-tile.built { color: var(--ink); }
   .work-tile.built .slab { background: var(--teal); }
   .work-tile.testing { color: var(--paper); }
@@ -417,12 +414,6 @@
         <h3 class="title"><span class="n1">Shop</span> <span class="n2">Convergence</span></h3>
         <p class="desc">CRM and books for home-improvement shops.</p>
       </a>
-      <a class="work-tile noctuary" href="https://seethesystems.com/noctuary-corridor/">
-        <span class="slab" aria-hidden="true"></span>
-        <p class="kicker">Noctuary</p>
-        <h3 class="title">Walk through my earlier work</h3>
-        <p class="desc">A portfolio corridor of earlier pieces.</p>
-      </a>
       <a class="work-tile built" href="/architecture/">
         <span class="slab" aria-hidden="true"></span>
         <p class="kicker">Structure</p>
@@ -451,5 +442,6 @@
     }, { passive: true });
   })();
   </script>
+<script src="/visit.js" defer></script>
 </body>
 </html>
