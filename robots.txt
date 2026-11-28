@@ -1,0 +1,57 @@
+# Public pages on this site may be crawled.
+# Search and citation crawlers are allowed explicitly.
+# Training-bot choices (27 November 2026):
+#   Allowed: GPTBot, ClaudeBot, Google-Extended
+#   Blocked: Applebot-Extended, CCBot, anthropic-ai, Bytespider
+# The training rules can be flipped without changing the search/citation rules.
+# CSS and JavaScript are not blocked.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://seethesystems.com/sitemap.xml
