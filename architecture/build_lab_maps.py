@@ -344,7 +344,7 @@ def soft() -> Diagram:
 
 def geometry() -> Diagram:
     d = Diagram(
-        "Seen Geometry, under the hood",
+        "Linear Algebra for Graphics, under the hood",
         subtitle="Each lesson is one HTML file. The picture changes when the numbers change.",
         note=Note("Static by design", "No backend. three.js is loaded from a", "CDN, not copied into the repo."),
         steps=[(1, "Write the idea"), (2, "Teach in 3D")],
