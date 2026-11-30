@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Labs — See the Systems</title>
-<meta name="description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, and geometry." />
+<meta name="description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <link rel="canonical" href="https://seethesystems.com/labs/" />
 <meta property="og:title" content="Labs — See the Systems" />
-<meta property="og:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, and geometry." />
+<meta property="og:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <meta property="og:image" content="https://seethesystems.com/labs/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Labs — See the Systems" />
-<meta name="twitter:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, and geometry." />
+<meta name="twitter:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <meta name="twitter:image" content="https://seethesystems.com/labs/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,7 +60,8 @@
   .exhibit--physics :focus-visible,
   .exhibit--atoms :focus-visible,
   .exhibit--soft :focus-visible,
-  .exhibit--machines :focus-visible { outline-color: #fff; }
+  .exhibit--machines :focus-visible,
+  .exhibit--surfaces :focus-visible { outline-color: #fff; }
 
   #stage {
     position: fixed;
@@ -298,6 +299,7 @@
   .exhibit--machines.exhibit--clip .motif { color: #ffe3a0; }
   .exhibit--soft.exhibit--clip .motif { color: #ffd0e0; }
   .exhibit--geometry.exhibit--clip .motif { color: #c8fff0; }
+  .exhibit--surfaces.exhibit--clip .motif { color: #ffd7b0; }
   .exhibit--clip .title,
   .exhibit--clip .desc { text-shadow: 0 1px 16px rgba(0,0,0,0.55); }
   .exhibit--physics.exhibit--clip .slab,
@@ -312,6 +314,8 @@
   .exhibit--soft.exhibit--clip .clip { background-position: 28% 55%; object-position: 28% 55%; }
   .exhibit--geometry.exhibit--clip .slab,
   .exhibit--geometry.exhibit--clip .clip { background-position: 72% 50%; object-position: 72% 50%; }
+  .exhibit--surfaces.exhibit--clip .slab,
+  .exhibit--surfaces.exhibit--clip .clip { background-position: 68% 50%; object-position: 68% 50%; }
   .demo-btn {
     position: relative;
     z-index: 4;
@@ -343,6 +347,8 @@
   .exhibit--soft .slab { background: var(--magenta); }
   .exhibit--geometry { --tilt: 2deg; color: var(--ink); }
   .exhibit--geometry .slab { background: var(--teal); }
+  .exhibit--surfaces { --tilt: -3.5deg; color: #fff; }
+  .exhibit--surfaces .slab { background: #1c100c; }
 
   .exhibit--physics .motif { color: var(--yellow); }
   .exhibit--light .motif { color: var(--cobalt); }
@@ -350,13 +356,15 @@
   .exhibit--atoms .motif { color: #d9c8ff; }
   .exhibit--soft .motif { color: #ffd0e0; }
   .exhibit--geometry .motif { color: var(--ink); }
+  .exhibit--surfaces .motif { color: #ffd7b0; }
 
   .exhibit--physics.exhibit--clip,
   .exhibit--light.exhibit--clip,
   .exhibit--atoms.exhibit--clip,
   .exhibit--machines.exhibit--clip,
   .exhibit--soft.exhibit--clip,
-  .exhibit--geometry.exhibit--clip { color: #fff; }
+  .exhibit--geometry.exhibit--clip,
+  .exhibit--surfaces.exhibit--clip { color: #fff; }
 
   .exhibit > a:not(.demo-btn):hover .title,
   .exhibit > a:not(.demo-btn):focus-visible .title,
@@ -411,6 +419,13 @@
       width: calc((100% - 0.45rem) * 1.15 / 2);
       max-width: 100%;
     }
+    .exhibit--surfaces {
+      grid-column: 1 / -1;
+      --tilt: -3.5deg;
+      justify-self: center;
+      width: calc((100% - 0.45rem) * 1.15 / 2);
+      max-width: 100%;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -425,6 +440,7 @@
     .exhibit--atoms { animation-delay: 0.16s; }
     .exhibit--soft { animation-delay: 0.2s; }
     .exhibit--geometry { animation-delay: 0.24s; }
+    .exhibit--surfaces { animation-delay: 0.28s; }
     @keyframes slam {
       from { opacity: 0; transform: translateY(3.2rem) scale(0.94); }
       to { opacity: 1; transform: none; }
@@ -544,6 +560,20 @@
           <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 L90 82 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="12" r="4" fill="currentColor"/><circle cx="90" cy="82" r="4" fill="currentColor"/><circle cx="10" cy="82" r="4" fill="currentColor"/></svg>
           <h2 class="title"><span>Seen</span> <span>Geometry</span></h2>
           <p class="desc">Twelve pictures for a first course in coordinate geometry.</p>
+        </a>
+      </li>
+      <li class="exhibit exhibit--surfaces exhibit--clip">
+        <a href="/how-surfaces-work/">
+          <span class="slab" aria-hidden="true" style="background-image:url(clips/how-surfaces-work.jpg)">
+            <video class="clip" muted loop playsinline preload="metadata" poster="clips/how-surfaces-work.jpg" width="1280" height="800">
+              <source src="clips/how-surfaces-work.webm" type="video/webm" />
+              <source src="clips/how-surfaces-work.mp4" type="video/mp4" />
+            </video>
+            <span class="clip-scrim"></span>
+          </span>
+          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22 L50 68 L78 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 78 H86" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+          <h2 class="title"><span>How</span> <span>Surfaces</span> <span>Work</span></h2>
+          <p class="desc">Mirror or matte, sheen, wet or dry, retroreflective road signs, and refractive index — for art, design, and intro materials science.</p>
         </a>
       </li>
     </ul>
