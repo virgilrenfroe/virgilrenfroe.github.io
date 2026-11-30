@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://seethesystems.com/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://seethesystems.com/labs/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://seethesystems.com/labs/atoms-demo.html</loc>
@@ -215,5 +215,9 @@
   <url>
     <loc>https://seethesystems.com/seen-geometry/demos/12-eigenvectors.html</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://seethesystems.com/how-surfaces-work/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
 </urlset>
