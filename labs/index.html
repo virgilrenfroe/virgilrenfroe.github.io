@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Labs — See the Systems</title>
+<title>Labs | See the Systems | Virgil Renfroe</title>
+<meta name="author" content="Virgil Renfroe" />
 <meta name="description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <link rel="canonical" href="https://seethesystems.com/labs/" />
-<meta property="og:title" content="Labs — See the Systems" />
+<meta property="og:title" content="Labs | See the Systems | Virgil Renfroe" />
 <meta property="og:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <meta property="og:image" content="https://seethesystems.com/labs/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -14,7 +15,7 @@
 <meta property="og:url" content="https://seethesystems.com/labs/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Labs — See the Systems" />
+<meta name="twitter:title" content="Labs | See the Systems | Virgil Renfroe" />
 <meta name="twitter:description" content="Interactive science labs you can use in a browser: physics, light, atoms, machines, soft matter, geometry, and surfaces." />
 <meta name="twitter:image" content="https://seethesystems.com/labs/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -456,6 +457,20 @@
     body.just-entered .exhibit, body.just-entered .hero, body.is-burst .reveal { animation: none; }
     .reveal { display: none; }
   }
+  .foot {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0.85rem var(--padr) var(--padb) var(--pad);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  @media (min-width: 900px) {
+    .foot { padding-left: 3vw; padding-right: 3vw; }
+  }
 </style>
 </head>
 <body>
@@ -578,6 +593,7 @@
       </li>
     </ul>
   </main>
+  <footer class="foot">See the Systems · Made by Virgil Renfroe</footer>
 
 <script>
 (function () {
