@@ -500,6 +500,16 @@
     .hoist-hero .name.letters .w { display: inline-block; }
     .hoist-hero .name.letters .w + .w { margin-top: 0; margin-left: 0.18em; }
   }
+  /* Home phone fold: the name sits on one smaller row under 900px, so "Interactive STEM Labs"
+     and its subtitle show above the fold on a 390 by 844 phone. */
+  @media (max-width: 899px) {
+    .hoist-hero { padding-bottom: 1.5rem; }
+    .hoist-hero .name.letters { font-size: clamp(2.5rem, 13.6vw, 3.5rem); margin-top: 68px; white-space: nowrap; }
+    .hoist-hero .name.letters .w { display: inline-block; }
+    .hoist-hero .name.letters .w + .w { margin-top: 0; margin-left: 0.18em; }
+    .enter-labs, .enter-shop { padding-top: 1.5rem; padding-bottom: 1.5rem; min-height: 0; }
+    .enter-labs .title { font-size: clamp(3.15rem, 12.4vw, 4.2rem); }
+  }
 </style>
 </head>
 <body>

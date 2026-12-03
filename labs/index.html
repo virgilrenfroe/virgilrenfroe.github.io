@@ -474,6 +474,21 @@
   @media (min-width: 900px) {
     .foot { padding-left: 3vw; padding-right: 3vw; }
   }
+  /* ---- compact hero: the hall of labs starts in the first screen ---- */
+  .name { font-size: clamp(4rem, 19vw, 7rem); }
+  .hero { padding-bottom: 2rem; }
+  .frame { margin-bottom: 1rem; }
+  .hero-slash { bottom: 0.85rem; width: 30%; }
+  .demo-btn { min-height: 44px; display: inline-flex; align-items: center; }
+  @media (min-width: 900px) {
+    .hero { min-height: 0; padding: 1.4rem 3vw 3rem 3vw; }
+    .hero-disc { width: min(30vw, 24rem); height: min(30vw, 24rem); right: 6%; top: -18%; }
+    .hero-slash { width: 14%; height: 1rem; bottom: 1.6rem; left: 3vw; transform: rotate(-4deg) translate3d(calc(var(--px) * 10px), 0, 0); }
+    .name { font-size: clamp(5rem, 9vw, 8.5rem); max-width: 60%; }
+    .frame { margin-top: 0.75rem; margin-bottom: 1.5rem; font-size: clamp(1.125rem, 1.05rem + .4vw, 1.375rem); max-width: 30rem; }
+    .exhibit > a:not(.demo-btn) { min-height: 20rem; }
+    .exhibit--light { margin-top: 6vh; }
+  }
 </style>
 </head>
 <body>
@@ -610,7 +625,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var param = new URLSearchParams(location.search).get("gate");
   var forced = param === "lever" || param === "lens" || param === "bond" ? param : null;
-  var show = reduce ? null : (forced || (sessionStorage.getItem(KEY) === "1" ? null : "lever"));
+  var show = null; /* The hall opens directly. The full-screen lever gate is off (Dec 3 2026). */
   var mode = show || "lens";
   var entered = !show;
   var done = false;
