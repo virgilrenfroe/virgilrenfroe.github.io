@@ -2,7 +2,7 @@
 
 Status: Part of this design is live as of December 3, 2026 (America/New_York): the home phone fold, `/labs/` opening on the hall with the lever gate off, and the Light Lab lesson-number chips. The rest is a proposal that Virgil has not yet approved. Section 8 lists exactly what shipped.
 Audited: Thursday Dec 3, 2026, about 4:30 AM Eastern, against the live site (last-modified Dec 2 2026, 12:21 PM Eastern).
-Where this file lives: the repo root of `virgilrenfroe/virgilrenfroe.github.io`, next to `index.html` and `CNAME`. That repo serves the home page, `/labs/`, `/architecture/` and `/testing/`. Each lab has its own repo (`physics-lab`, `light-lab`, `soft-matter-lab`, `how-atoms-work`, `how-machines-work`, `how-surfaces-work`, `seen-geometry`). Put a short link in each of those pointing back to this file so the tokens stay shared.
+Where this file lives: `_design/DESIGN.md` in `virgilrenfroe/virgilrenfroe.github.io`. It is kept in the repo and is not published by GitHub Pages, so it is not public on seethesystems.com. That repo serves the home page, `/labs/`, `/architecture/` and `/testing/`. Each lab has its own repo (`physics-lab`, `light-lab`, `soft-matter-lab`, `how-atoms-work`, `how-machines-work`, `how-surfaces-work`, `seen-geometry`). Put a short link in each of those pointing back to this file so the tokens stay shared.
 
 Baseline evidence (screenshots, axe and Lighthouse results) was captured on December 3, 2026 and is kept outside the repo.
 
