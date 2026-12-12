@@ -239,16 +239,6 @@
     pointer-events: none;
     transform-origin: 30% 50%;
   }
-  .motif {
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    right: -0.4rem;
-    top: 0.6rem;
-    width: 7.4rem;
-    height: 7.4rem;
-    opacity: 0.9;
-  }
   .title, .desc { position: relative; z-index: 2; }
   .title {
     margin: 0;
@@ -296,14 +286,6 @@
     background: linear-gradient(to top, rgba(8,6,20,0.82) 0%, rgba(8,6,20,0.38) 45%, rgba(8,6,20,0.16) 100%);
   }
   .exhibit--clip { color: #fff; }
-  .exhibit--clip .motif { z-index: 2; color: rgba(255,255,255,0.88); }
-  .exhibit--physics.exhibit--clip .motif { color: var(--yellow); }
-  .exhibit--light.exhibit--clip .motif { color: #ffe9a0; }
-  .exhibit--atoms.exhibit--clip .motif { color: #d9c8ff; }
-  .exhibit--machines.exhibit--clip .motif { color: #ffe3a0; }
-  .exhibit--soft.exhibit--clip .motif { color: #ffd0e0; }
-  .exhibit--geometry.exhibit--clip .motif { color: #c8fff0; }
-  .exhibit--surfaces.exhibit--clip .motif { color: #ffd7b0; }
   .exhibit--clip .title,
   .exhibit--clip .desc { text-shadow: 0 1px 16px rgba(0,0,0,0.55); }
   .exhibit--physics.exhibit--clip .slab,
@@ -354,13 +336,6 @@
   .exhibit--surfaces { --tilt: -3.5deg; color: #fff; }
   .exhibit--surfaces .slab { background: #1c100c; }
 
-  .exhibit--physics .motif { color: var(--yellow); }
-  .exhibit--light .motif { color: var(--cobalt); }
-  .exhibit--machines .motif { color: #ffe3a0; }
-  .exhibit--atoms .motif { color: #d9c8ff; }
-  .exhibit--soft .motif { color: #ffd0e0; }
-  .exhibit--geometry .motif { color: var(--ink); }
-  .exhibit--surfaces .motif { color: #ffd7b0; }
 
   .exhibit--physics.exhibit--clip,
   .exhibit--light.exhibit--clip,
@@ -378,9 +353,6 @@
   .exhibit > a:not(.demo-btn):hover .slab,
   .exhibit > a:not(.demo-btn):focus-visible .slab,
   .exhibit > a:not(.demo-btn):active .slab { transform: scale(1.08); }
-  .exhibit > a:not(.demo-btn):hover .motif,
-  .exhibit > a:not(.demo-btn):focus-visible .motif,
-  .exhibit > a:not(.demo-btn):active .motif { transform: scale(1.12) rotate(18deg); }
 
   @media (min-width: 900px) {
     .hero {
@@ -406,7 +378,6 @@
     }
     .exhibit > a:not(.demo-btn) { min-height: 22rem; padding: 2.1rem 2rem 1.8rem; }
     .title { font-size: clamp(4.4rem, 8.6vw, 8.8rem); padding-right: 8.5rem; }
-    .motif { width: 11rem; height: 11rem; right: 0.6rem; top: 1rem; }
     .desc { font-size: 1.12rem; max-width: 26rem; }
     .exhibit--physics { grid-column: 1; --tilt: -5deg; }
     .exhibit--light { grid-column: 2; --tilt: 6deg; margin-top: 12vh; }
@@ -433,7 +404,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .slab, .motif, .hero-disc, .hero-slash { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+    .slab, .hero-disc, .hero-slash { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
     .title { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
     body.just-entered .exhibit {
       animation: slam 0.72s cubic-bezier(.16,1,.3,1) both;
@@ -456,7 +427,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .title, .slab, .motif, .hero-disc, .hero-slash { transform: none !important; transition: none; }
+    .title, .slab, .hero-disc, .hero-slash { transform: none !important; transition: none; }
     body.just-entered .exhibit, body.just-entered .hero, body.is-burst .reveal { animation: none; }
     .reveal { display: none; }
   }
@@ -519,7 +490,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 L90 82 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="12" r="4" fill="currentColor"/><circle cx="90" cy="82" r="4" fill="currentColor"/><circle cx="10" cy="82" r="4" fill="currentColor"/></svg>
           <h2 class="title"><span>Linear</span> <span>Algebra</span> <span>for</span> <span>Graphics</span></h2>
           <p class="desc">The matrix math behind 3D graphics: twelve lessons, each with a real thing people build.</p>
         </a>
@@ -533,7 +503,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-28 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(32 50 50)"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>
           <h2 class="title"><span>Inside</span> <span>the Atom</span></h2>
           <p class="desc">An atom is the smallest piece of an element that still has that element’s chemistry.</p>
         </a>
@@ -548,7 +517,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 58 C 24 20, 40 20, 50 50 C 60 80, 76 80, 92 42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 72 C 28 40, 44 86, 62 60 C 76 42, 86 70, 94 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
           <h2 class="title"><span>Soft</span> <span>Matter</span> <span>Lab</span></h2>
           <p class="desc">A waves, cloth, flow, and surface-tension exhibit for shop class and intro physics.</p>
         </a>
@@ -562,7 +530,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="18" r="7" fill="currentColor"/><line x1="50" y1="25" x2="50" y2="68" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="80" r="14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
           <h2 class="title"><span>Physics</span> <span>Lab</span></h2>
           <p class="desc">Sixteen interactive physics lessons — mechanics, rotation, pendulums, waves, circuits, magnets, and light — with numbers that change as you play.</p>
         </a>
@@ -576,7 +543,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>
           <h2 class="title"><span>Light</span> <span>Lab</span></h2>
           <p class="desc">An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked.</p>
         </a>
@@ -590,7 +556,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 l8 10 12-2 2 12 12 2-2 12 10 8-10 8 2 12-12 2-2 12-12-2-8 10-8-10-12 2-2-12-12-2 2-12-10-8 10-8-2-12 12-2 2-12 12 2z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/></svg>
           <h2 class="title"><span>How</span> <span>Machines</span> <span>Work</span></h2>
           <p class="desc">A gear train passes rotation from one tooth to the next.</p>
         </a>
@@ -604,7 +569,6 @@
             </video>
             <span class="clip-scrim"></span>
           </span>
-          <svg class="motif" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22 L50 68 L78 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 78 H86" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
           <h2 class="title"><span>How</span> <span>Surfaces</span> <span>Work</span></h2>
           <p class="desc">Mirror or matte, sheen, wet or dry, retroreflective road signs, and refractive index — for art, design, and intro materials science.</p>
         </a>
