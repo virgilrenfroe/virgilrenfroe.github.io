@@ -344,6 +344,8 @@
       r.classList.toggle("is-on", k === i);
       if (k === i) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current");
     });
+    var rl = document.getElementById("rail");
+    if (rl.scrollWidth > rl.clientWidth) rl.scrollTo({ left: rows[i].offsetLeft - 24, behavior: reduce ? "auto" : "smooth" });
     ci.textContent = pad(i + 1);
     ct.textContent = L.title; cd.textContent = L.desc; cl.setAttribute("href", L.href);
     if (!reduce) { restart(ct); restart(cd); restart(ci.parentNode); }
