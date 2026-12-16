@@ -305,6 +305,32 @@
     * { transition: none !important; }
   }
 </style>
+  <style id="dark-glass">
+  /* —— Dark-glass pass (Dec 2026): night ground, glass panels, Astra accents. —— */
+  :root { color-scheme: dark; --dg-line: #25365a; --dg-hair: rgba(148,180,255,.14); --dg-dim: #8c9fba; --dg-soft: #c9d6ea; }
+  html, body {
+    background: radial-gradient(1100px 640px at 82% -4%, rgba(167,139,250,.12), transparent 62%), linear-gradient(180deg, #0f182b 0%, #0b1222 38%, #090f1d 100%);
+    background-color: #0b1222; color: #e3edfb;
+  }
+  .copy :focus-visible, .back :focus-visible, .chart :focus-visible, :focus-visible { outline-color: #38bdf8; }
+  .skip { background: #38bdf8; color: #0b1324; }
+  .hero { background: radial-gradient(900px 420px at 85% 20%, rgba(167,139,250,.22), transparent 65%), linear-gradient(180deg, rgba(24,36,62,.82), rgba(14,22,40,.88)); color: #fff; border-bottom: 1px solid var(--dg-hair); }
+  .hero h1 { color: #fff; }
+  .hero p { color: var(--dg-soft); }
+  .hero a { color: #7dd3fc; }
+  .back { color: #e3edfb; border: 1px solid var(--dg-line); border-radius: 999px; padding: .38rem .8rem .34rem; background: rgba(16,26,46,.7); }
+  .copy, .chart { color: var(--dg-soft); }
+  .copy a, .chart a { color: #7dd3fc; }
+  h2, h3, .group legend, .chart h2 { color: #fff; }
+  .track { background: rgba(16,26,46,.85); border: 1px solid var(--dg-line); border-radius: 6px; overflow: hidden; }
+  .bar.parser, .sw.parser { background: #8c9fba; }
+  .bar.local, .sw.local { background: #38bdf8; box-shadow: 0 0 14px rgba(56,189,248,.45); }
+  .bar.hosted, .sw.hosted { background: #a78bfa; box-shadow: 0 0 14px rgba(167,139,250,.45); }
+  .sw { border: 1px solid var(--dg-line); border-radius: 3px; }
+  footer, .foot { color: var(--dg-dim); border-top: 1px solid var(--dg-hair); }
+
+  </style>
+  <meta name="theme-color" content="#0b1222" />
 </head>
 <body>
   <div class="skip-wrap">
