@@ -511,6 +511,78 @@
     .enter-labs .title { font-size: clamp(3.15rem, 12.4vw, 4.2rem); }
   }
 </style>
+  <style id="dark-glass">
+  /* —— Dark-glass pass (Dec 2026): night ground, glass panels, Astra accents. —— */
+  :root {
+    --paper: #0b1222; --ink: #e3edfb;
+    --dg-dim: #8c9fba; --dg-soft: #c9d6ea; --dg-line: #25365a; --dg-hair: rgba(148, 180, 255, .14);
+    --dg-glass: linear-gradient(180deg, rgba(24, 36, 62, .82), rgba(14, 22, 40, .88));
+    --dg-cyan: #38bdf8; --dg-ice: #7dd3fc; --dg-lilac: #a78bfa; --dg-mint: #6ee7b7; --dg-rose: #f472b6;
+    color-scheme: dark;
+  }
+  html, body {
+    background:
+      radial-gradient(1100px 640px at 82% -4%, rgba(56, 189, 248, .11), transparent 62%),
+      radial-gradient(900px 640px at -10% 34%, rgba(167, 139, 250, .08), transparent 60%),
+      linear-gradient(180deg, #0f182b 0%, #0b1222 38%, #090f1d 100%);
+    background-color: #0b1222;
+    color: var(--ink);
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(rgba(148, 180, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 180, 255, .045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(120% 80% at 50% 25%, #000 30%, transparent 85%); mask-image: radial-gradient(120% 80% at 50% 25%, #000 30%, transparent 85%);
+  }
+  main, .foot { position: relative; z-index: 1; }
+  :focus-visible { outline-color: var(--dg-cyan) !important; }
+  .skip { background: var(--dg-cyan); color: #0b1324; }
+  .kicker { color: var(--dg-ice); }
+
+  /* hero: the hanging letters stay; the disc becomes a soft cyan glow, the slash a lit hairline */
+  .hero-disc { background: radial-gradient(closest-side, rgba(56, 189, 248, .30), rgba(167, 139, 250, .14) 55%, transparent 72%); filter: blur(6px); }
+  .hero-slash { background: var(--dg-cyan); height: 3px; box-shadow: 0 0 18px rgba(56, 189, 248, .8); }
+  .hoist-hero .name.letters .L { --side: #050a14; }
+  .finish-tag { color: var(--dg-dim); }
+
+  /* the two big doors: glass over a live Astra clip (labs) and a lilac glow (shop) */
+  .enter-labs, .enter-shop, .work-tile { color: var(--ink) !important; isolation: isolate; border-top: 1px solid var(--dg-hair); }
+  .enter-labs .slab, .enter-shop .slab, .work-tile .slab { background: var(--dg-glass) !important; overflow: hidden; }
+  .enter-labs .slab video, .work-tile.labs .slab video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .enter-labs .slab::after, .work-tile.labs .slab::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(11, 18, 34, .94) 0%, rgba(11, 18, 34, .66) 42%, rgba(11, 18, 34, .2) 78%, rgba(11, 18, 34, .35) 100%), linear-gradient(0deg, rgba(11, 18, 34, .6), transparent 45%);
+  }
+  .enter-labs .title, .enter-shop .title { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); }
+  .enter-labs .title .n2 { color: var(--dg-cyan); text-shadow: 0 0 40px rgba(56, 189, 248, .35); }
+  .enter-shop .title .n2 { color: var(--dg-lilac); text-shadow: 0 0 40px rgba(167, 139, 250, .35); }
+  .enter-shop .slab { background: radial-gradient(900px 420px at 85% 30%, rgba(167, 139, 250, .22), transparent 65%), var(--dg-glass) !important; }
+  .enter-labs .desc, .enter-shop .desc, .work-tile .desc { color: var(--dg-soft); }
+  .enter-shop .kicker, .work-tile.shop .kicker { color: var(--dg-lilac); }
+
+  /* about */
+  .about { background: transparent; }
+  .about .sec-title, .work-head .sec-title { color: #fff; }
+  .about-copy { color: var(--dg-soft); }
+  .about-copy a { color: var(--dg-ice); }
+
+  /* selected work: four glass tiles with one accent each */
+  .work { gap: 1px; background: var(--dg-hair); }
+  .work-tile { background: #0b1222; }
+  .work-tile .title { color: #fff; }
+  .work-tile .slab { border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+  .work-tile .slab::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--acc, var(--dg-cyan)); box-shadow: 0 0 16px var(--acc, var(--dg-cyan)); z-index: 1; }
+  .work-tile.labs { --acc: var(--dg-cyan); }
+  .work-tile.shop { --acc: var(--dg-lilac); }
+  .work-tile.built { --acc: var(--dg-mint); }
+  .work-tile.testing { --acc: var(--dg-rose); }
+  .work-tile.samples { --acc: var(--dg-ice); }
+  .work-tile .kicker { color: var(--acc, var(--dg-ice)); }
+  .work-tile:hover .slab, .work-tile:focus-visible .slab, .enter-labs:hover .slab, .enter-shop:hover .slab { box-shadow: inset 0 0 0 1px var(--acc, rgba(56, 189, 248, .5)), 0 0 40px -10px var(--acc, rgba(56, 189, 248, .5)); }
+  .foot { color: var(--dg-dim); border-top: 1px solid var(--dg-hair); }
+  @media (prefers-reduced-motion: reduce) { .enter-labs .slab video, .work-tile.labs .slab video { display: none; } }
+  </style>
+  <meta name="theme-color" content="#0b1222" />
 </head>
 <body>
   <div class="skip-wrap">
@@ -529,7 +601,7 @@
       <p class="finish-tag" aria-hidden="true"><span class="ft-name"></span><span class="ft-src"></span></p>
     </header>
     <a class="enter-labs" id="labs" href="/labs/">
-      <span class="slab" aria-hidden="true"></span>
+      <span class="slab" aria-hidden="true"><video muted loop playsinline autoplay preload="metadata" poster="/labs/clips/spring-orbit-astra.jpg" tabindex="-1"><source src="/labs/clips/spring-orbit-astra.webm" type="video/webm" /><source src="/labs/clips/spring-orbit-astra.mp4" type="video/mp4" /></video></span>
       <p class="kicker">Enter the hall</p>
       <h2 class="title"><span class="n1">Interactive</span> <span class="n2">STEM Labs</span></h2>
       <p class="desc">Hands-on labs you can walk into: physics, light, machines, atoms, soft matter, geometry, and surfaces.</p>
@@ -558,7 +630,7 @@
     </div>
     <nav class="work" aria-label="Selected work">
       <a class="work-tile labs" href="/labs/">
-        <span class="slab" aria-hidden="true"></span>
+        <span class="slab" aria-hidden="true"><video muted loop playsinline autoplay preload="metadata" poster="/labs/clips/spring-orbit-astra.jpg" tabindex="-1"><source src="/labs/clips/spring-orbit-astra.webm" type="video/webm" /><source src="/labs/clips/spring-orbit-astra.mp4" type="video/mp4" /></video></span>
         <p class="kicker">Enter the hall</p>
         <p class="title">Labs</p>
         <p class="desc">Hands-on labs you can walk into.</p>
