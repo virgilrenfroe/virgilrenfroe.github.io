@@ -158,10 +158,10 @@
   <h1 class="sr">Labs: interactive STEM labs you can use in a browser.</h1>
   <section class="hero" id="stage" aria-label="Featured lab stage">
     <div class="layers" aria-hidden="true">
-      <div class="layer is-on" id="layerA" style="background-image:url(clips/worm-gear-hero.jpg)">
-        <video muted loop playsinline autoplay preload="auto" poster="clips/worm-gear-hero.jpg" width="1280" height="800">
-          <source src="clips/worm-gear-hero.webm" type="video/webm" />
-          <source src="clips/worm-gear-hero.mp4" type="video/mp4" />
+      <div class="layer is-on" id="layerA" style="background-image:url(clips/instanced-field-hero.jpg)">
+        <video muted loop playsinline autoplay preload="auto" poster="clips/instanced-field-hero.jpg" width="1280" height="800">
+          <source src="clips/instanced-field-hero.webm" type="video/webm" />
+          <source src="clips/instanced-field-hero.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="layer" id="layerB"><video muted loop playsinline preload="none" width="1280" height="800"></video></div>
@@ -172,15 +172,15 @@
       <div class="r"><span class="live">07 Live instruments</span><a class="hide-s" href="#index">Scroll to index ↓</a></div>
     </div>
     <div class="cap">
-      <p class="ix"><b id="ci" style="font-weight:400">01</b> <span>/ 07</span></p>
-      <p class="display" id="ct">How Machines Work</p>
-      <p class="line1" id="cd">A gear train passes rotation from one tooth to the next.</p>
-      <a class="enter" id="cl" href="/how-machines-work/">Enter the lab <i></i></a>
+      <p class="ix"><b id="ci" style="font-weight:400">03</b> <span>/ 07</span></p>
+      <p class="display" id="ct">Linear Algebra for Graphics</p>
+      <p class="line1" id="cd">Instanced Field: one box, drawn many times, and each copy has its own matrix.</p>
+      <a class="enter" id="cl" href="/seen-geometry/">Enter the lab <i></i></a>
     </div>
     <nav class="rail" id="rail" aria-label="Labs">
-        <a class="row is-on" href="/how-machines-work/" data-i="0" aria-current="true"><span class="n">01</span><span class="nm">How Machines Work</span></a>
+        <a class="row" href="/how-machines-work/" data-i="0"><span class="n">01</span><span class="nm">How Machines Work</span></a>
         <a class="row" href="/physics-lab/" data-i="1"><span class="n">02</span><span class="nm">Physics Lab</span></a>
-        <a class="row" href="/seen-geometry/" data-i="2"><span class="n">03</span><span class="nm">Linear Algebra for Graphics</span></a>
+        <a class="row is-on" href="/seen-geometry/" data-i="2" aria-current="true"><span class="n">03</span><span class="nm">Linear Algebra for Graphics</span></a>
         <a class="row" href="/how-atoms-work/" data-i="3"><span class="n">04</span><span class="nm">Inside the Atom</span></a>
         <a class="row" href="/soft-matter-lab/" data-i="4"><span class="n">05</span><span class="nm">Soft Matter Lab</span></a>
         <a class="row" href="/light-lab/" data-i="5"><span class="n">06</span><span class="nm">Light Lab</span></a>
@@ -318,7 +318,7 @@
   var LABS = [
     {href:"/how-machines-work/",title:"How Machines Work",img:"worm-gear-hero",desc:"A gear train passes rotation from one tooth to the next."},
     {href:"/physics-lab/",title:"Physics Lab",img:"spring-orbit-astra",desc:"Sixteen interactive physics lessons — mechanics, rotation, pendulums, waves, circuits, magnets, and light — with numbers that change as you play."},
-    {href:"/seen-geometry/",title:"Linear Algebra for Graphics",img:"shear-astra",desc:"The matrix math behind 3D graphics: twelve lessons, each with a real thing people build."},
+    {href:"/seen-geometry/",title:"Linear Algebra for Graphics",img:"instanced-field-hero",desc:"Instanced Field: one box, drawn many times, and each copy has its own matrix."},
     {href:"/how-atoms-work/",title:"Inside the Atom",img:"microwave-oven",desc:"An atom is the smallest piece of an element that still has that element’s chemistry."},
     {href:"/soft-matter-lab/",title:"Soft Matter Lab",img:"wave-astra",desc:"A waves, cloth, flow, and surface-tension exhibit for shop class and intro physics."},
     {href:"/light-lab/",title:"Light Lab",img:"polar-astra",desc:"An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked."},
@@ -330,7 +330,7 @@
   var layers = [document.getElementById("layerA"), document.getElementById("layerB")];
   var rows = Array.prototype.slice.call(document.querySelectorAll("#rail .row"));
   var ci = document.getElementById("ci"), ct = document.getElementById("ct"), cd = document.getElementById("cd"), cl = document.getElementById("cl");
-  var cur = 0, top = 0, token = 0, heroVisible = true;
+  var cur = 2, top = 0, token = 0, heroVisible = true;
   var useWebm = !!document.createElement("video").canPlayType("video/webm");
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
