@@ -116,10 +116,6 @@
   .spread:hover .title a::after,.title a:focus-visible::after{transform:scaleX(1)}
   .title a:focus-visible{outline:none}
   .desc{margin:20px 0 0;max-width:36ch;font-size:1.02rem;color:var(--dim)}
-  .pill{position:absolute;z-index:3;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid var(--rule-hi);border-radius:999px;
-    background:rgba(9,14,27,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12.5px;letter-spacing:.03em;color:#e8eef9;transition:border-color .2s}
-  .pill i{width:6px;height:6px;border-radius:50%;background:var(--brass)}
-  .pill:hover,.pill:focus-visible{border-color:var(--brass)}
   .foot{padding:36px var(--gut) max(40px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
   .foot a:hover{color:#fff}
@@ -145,7 +141,6 @@
     .txt{margin-top:26px}
     .spread--pan .txt{display:block;margin:26px var(--gut) 0}
     .spread--pan .ix{margin-bottom:14px}
-    .pill{left:calc(var(--gut) + 0px)}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -234,7 +229,6 @@
             </video>
           </span>
         </a>
-          <a class="pill" href="/labs/atoms-demo.html"><i></i>Watch the 108-second demo</a>
       </div>
       <div class="txt">
         <p class="ix">03<span> / 06</span></p>
