@@ -1,5 +1,7 @@
 # seethesystems.com
 
+![See the Systems](og.jpg)
+
 Source for the portfolio site at https://seethesystems.com/: the front page, the interactive STEM labs index, the architecture page, and the "How I test AI" page.
 
 ## Pages
