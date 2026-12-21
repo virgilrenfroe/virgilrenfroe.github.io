@@ -477,7 +477,13 @@
         art.id = "ulab-" + String(d.slug || idx).replace(/[^a-z0-9_-]/gi, "");
 
         var mediaHtml;
-        if (d.previewClip) {
+        var poster = d.poster || (Array.isArray(d.lessons) && d.lessons.length ? d.lessons[0].poster : null);
+        if (poster) {
+          mediaHtml =
+            '<span class="plate-in">' +
+              '<img class="clip" src="' + esc(poster) + '" alt="" loading="lazy" width="1280" height="720" style="object-fit:cover" />' +
+            '</span>';
+        } else if (d.previewClip) {
           mediaHtml =
             '<span class="plate-in">' +
               '<video class="clip" muted loop playsinline ' + (reduce ? '' : 'autoplay ') + 'preload="metadata" width="1280" height="800">' +
