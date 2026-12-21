@@ -147,6 +147,8 @@
     .layer,.title a::after,.enter i,.rail .row::before{transition:none}
     .swap{animation:none}
   }
+  .plate-in--studio{background:linear-gradient(rgba(148,180,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(148,180,255,.07) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(circle at 50% 42%,rgba(56,189,248,.18),#0b1222 72%);display:flex;align-items:flex-end;padding:18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+  .txt .meta-tag{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
 </style>
 </head>
 <body>
@@ -412,6 +414,96 @@
       el.addEventListener("pointerleave", function () { tx = 0; ty = 0; ts = 1; kick(); });
     });
   }
+})();
+</script>
+<script>
+(function () {
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  fetch("/universal-labs/manifest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.disciplines) || data.disciplines.length === 0) return;
+      var main = document.getElementById("index");
+      var rail = document.getElementById("rail");
+      if (!main || !rail) return;
+
+      var existingSpreads = main.querySelectorAll("article.spread");
+      var baseRailCount = rail.querySelectorAll("a.row").length;
+      var baseSpreadCount = existingSpreads.length;
+      var added = data.disciplines;
+      var totalRail = baseRailCount + added.length;
+      var totalSpreads = baseSpreadCount + added.length;
+
+      // Update live counter, stage denominator, and index head
+      var liveEl = document.querySelector(".hud .live");
+      if (liveEl) liveEl.textContent = pad(totalRail) + " Live instruments";
+      var ciSpan = document.querySelector(".cap .ix span");
+      if (ciSpan) ciSpan.textContent = "/ " + pad(totalRail);
+      var idxHeadP = document.querySelector(".index-head p");
+      if (idxHeadP) idxHeadP.textContent = "Index · " + pad(totalSpreads) + " more instruments";
+
+      // Update existing spread denominators so numbering stays unified
+      existingSpreads.forEach(function (art) {
+        var sp = art.querySelector(".txt .ix span");
+        if (sp) sp.textContent = " / " + pad(totalSpreads);
+      });
+
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      added.forEach(function (d, idx) {
+        var railNum = baseRailCount + idx + 1;
+        var spreadNum = baseSpreadCount + idx + 1;
+        var href = d.href || ("/universal-labs/" + encodeURIComponent(d.slug) + "/");
+        var title = d.labTitle || ((d.name || d.slug) + " Lab");
+        var desc = d.description || ("Interactive " + (d.name || "systems") + " lab.");
+        var count = Number(d.lessonCount || (Array.isArray(d.lessons) ? d.lessons.length : 1));
+        var metaText = count + " " + (count === 1 ? "interactive lesson" : "interactive lessons") + " · WebAssembly";
+
+        // Append to hero rail
+        var row = document.createElement("a");
+        row.className = "row";
+        row.href = href;
+        row.innerHTML = '<span class="n">' + pad(railNum) + '</span><span class="nm">' + esc(title) + '</span>';
+        rail.appendChild(row);
+
+        // Append matching spread to main index
+        var spreadClass = (spreadNum % 2 === 1) ? "spread spread--a" : "spread spread--b";
+        var art = document.createElement("article");
+        art.className = spreadClass;
+        art.id = "ulab-" + String(d.slug || idx).replace(/[^a-z0-9_-]/gi, "");
+
+        var mediaHtml;
+        if (d.previewClip) {
+          mediaHtml =
+            '<span class="plate-in">' +
+              '<video class="clip" muted loop playsinline ' + (reduce ? '' : 'autoplay ') + 'preload="metadata" width="1280" height="800">' +
+                '<source src="' + esc(d.previewClip) + '" type="video/mp4" />' +
+              '</video>' +
+            '</span>';
+        } else {
+          mediaHtml = '<span class="plate-in plate-in--studio">' + esc(title) + ' · WASM</span>';
+        }
+
+        art.innerHTML =
+          '<div class="plate-wrap">' +
+            '<a class="plate tilt" href="' + esc(href) + '" tabindex="-1" aria-hidden="true">' +
+              mediaHtml +
+            '</a>' +
+          '</div>' +
+          '<div class="txt">' +
+            '<p class="ix">' + pad(spreadNum) + '<span> / ' + pad(totalSpreads) + '</span></p>' +
+            '<h2 class="title"><a href="' + esc(href) + '">' + esc(title) + '</a></h2>' +
+            '<p class="desc">' + esc(desc) + '</p>' +
+            '<p class="meta-tag">' + esc(metaText) + '</p>' +
+          '</div>';
+        main.appendChild(art);
+      });
+    })
+    .catch(function () { /* keep static labs intact if manifest unavailable */ });
 })();
 </script>
 <script src="/visit.js" defer></script>
