@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Department Procurement &amp; Pilot Kit | See the Systems | Virgil Renfroe</title>
+<meta name="author" content="Virgil Renfroe" />
+<meta name="description" content="One-page department procurement and pilot kit for See the Systems interactive STEM labs: pricing, 1-semester pilot terms, student-data summary, LMS and accessibility readiness, and procurement checklist." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://seethesystems.com/licensing/department-kit.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg0:#0b1222; --ink:#e8eef9; --dim:#8c9fba; --faint:#6f83a6;
+    --rule:rgba(148,180,255,.16); --rule-hi:rgba(148,180,255,.34);
+    --brass:#38bdf8; --ice:#7dd3fc;
+    --display:"Bricolage Grotesque",sans-serif; --body:"Instrument Sans",sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#070b14;color:var(--ink);font-family:var(--body);line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:1px solid var(--brass);outline-offset:3px}
+
+  .bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;
+    background:rgba(11,18,34,.9);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9d6ec}
+  .bar button,.bar a{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:1px solid var(--rule-hi);padding:8px 12px;cursor:pointer}
+  .bar button{background:var(--brass);border-color:var(--brass);color:#07101f;font-weight:700}
+  .bar a:hover{color:#fff}
+
+  /* Sheet is sized to US Letter minus 0.4in margins: 7.7in x 10.2in */
+  .sheet{width:7.7in;min-height:10.2in;margin:24px auto 48px;padding:.34in .36in .28in;background:var(--bg0);
+    box-shadow:0 30px 80px -30px #000,inset 0 0 0 1px var(--rule);display:flex;flex-direction:column;
+    font-size:8.6pt;color:#d5deee}
+  h1,h2,h3,p,ul,ol{margin:0}
+  .k{font-family:var(--mono);font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:var(--brass)}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:9px;border-bottom:1px solid var(--rule-hi)}
+  .hd h1{margin-top:4px;font-family:var(--display);font-weight:700;font-size:21pt;line-height:.98;letter-spacing:-.03em;color:#f4f8ff}
+  .hd .sub{margin-top:5px;color:var(--dim);font-size:8.8pt}
+  .hd .who{text-align:right;font-size:7.8pt;color:var(--dim);line-height:1.45;max-width:3.1in}
+  .hd .who strong{display:block;color:#f4f8ff;font-size:9pt}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 .26in}
+  .blk{padding:9px 0 8px;border-bottom:1px solid var(--rule)}
+  .blk h2{font-family:var(--display);font-weight:700;font-size:11.5pt;letter-spacing:-.015em;color:#f4f8ff;margin:2px 0 5px}
+  .blk p+p{margin-top:4px}
+  ul.l{list-style:none;padding:0}
+  ul.l li{position:relative;padding:1.5px 0 1.5px 11px}
+  ul.l li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--brass)}
+  strong{color:#f4f8ff;font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:8.3pt}
+  th,td{text-align:left;vertical-align:top;padding:3.5px 6px 3.5px 0;border-bottom:1px solid var(--rule)}
+  th{font-family:var(--mono);font-weight:400;font-size:6.6pt;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  td.p{font-family:var(--mono);color:var(--brass);white-space:nowrap;text-align:right;padding-right:0}
+  tr.hl td{background:rgba(56,189,248,.07)}
+  .pilot{margin-top:6px;padding:6px 8px;border:1px solid var(--rule-hi);background:rgba(56,189,248,.06)}
+  .pilot .k{color:var(--ice)}
+  .pilot p{margin-top:2px}
+
+  .check{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;list-style:none;padding:0}
+  .check li{position:relative;padding:2px 0 2px 15px}
+  .check li::before{content:"";position:absolute;left:0;top:.32em;width:8px;height:8px;border:1px solid var(--rule-hi)}
+
+  .ft{margin-top:auto;padding-top:8px;border-top:1px solid var(--rule-hi);display:flex;justify-content:space-between;gap:16px;
+    font-family:var(--mono);font-size:6.8pt;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  .ft .cta{color:var(--ice)}
+
+  @media screen and (max-width:820px){
+    .sheet{width:auto;min-height:0;margin:14px 10px 32px;padding:20px 18px;font-size:14px}
+    .cols{grid-template-columns:1fr}
+    .hd{flex-direction:column;align-items:flex-start}
+    .hd .who{text-align:left;max-width:none}
+    .hd h1{font-size:30px}
+    .k,.ft,th{font-size:10px}
+    .blk h2{font-size:19px}
+    table{font-size:13px}
+    .check{grid-template-columns:1fr}
+  }
+
+  @page{size:letter;margin:0.4in}
+  @media print{
+    html,body{background:var(--bg0);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar{display:none}
+    .sheet{width:auto;height:10.2in;min-height:0;margin:0;padding:.22in .3in .18in;box-shadow:none;overflow:hidden}
+    .blk{padding:6px 0 6px}
+    .hd{padding-bottom:7px}
+    .pilot{margin-top:5px;padding:5px 8px}
+    .ft{padding-top:6px}
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="/licensing/">← Back to Licensing</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="hd">
+      <div>
+        <p class="k">See the Systems · Department kit</p>
+        <h1>Department Procurement<br />&amp; Pilot Kit</h1>
+        <p class="sub">Interactive 3D STEM &amp; systems labs, packaged for university departments.</p>
+      </div>
+      <div class="who">
+        <strong>Virgil Renfroe</strong>
+        Maker of See the Systems · seethesystems.com/licensing<br />
+        LinkedIn: linkedin.com/in/virgil-renfroe-61b9a46a<br />
+        Former Lecturer, University Studies, NC A&amp;T State University (Aug 2004–May 2016); Director of Digital Learning (2008–2012). MFA, UNC Greensboro.
+      </div>
+    </header>
+
+    <div class="cols">
+      <section class="blk">
+        <p class="k">01 · Pricing</p>
+        <h2>Institutional tiers</h2>
+        <table>
+          <thead><tr><th>Tier</th><th>Covers</th><th style="text-align:right">Price</th></tr></thead>
+          <tbody>
+            <tr><td>Individual Instructor</td><td>One instructor, one course</td><td class="p">$390 / course / year</td></tr>
+            <tr class="hl"><td><strong>Department</strong></td><td>Up to 10 instructors, 600 students</td><td class="p">$2,400 / yr</td></tr>
+            <tr><td>Campus / Institution</td><td>One campus, unlimited seats</td><td class="p">$7,500 / yr</td></tr>
+            <tr><td>Publisher / OEM</td><td>One lab in one title, 3-year term</td><td class="p">$18,000</td></tr>
+            <tr><td>Custom lab commission</td><td>Syllabus-matched lab; range $6,000–$15,000</td><td class="p">$9,500 / lab</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:5px;color:var(--dim)">Publisher / OEM renews at $4,000 / year after the 3-year term. Published lab code stays open under the MIT license; a license pays for hosted, supported, documented course use and the packaging below.</p>
+        <div class="pilot">
+          <p class="k">1-semester department pilot</p>
+          <p>One full term, 3–5 named instructors, at least two courses, under a one-page pilot agreement. Converts to the Department license at <strong>50% off year one: $1,200</strong>, if a PO arrives within 30 days of term end. Otherwise the pilot ends with no obligation.</p>
+        </div>
+      </section>
+
+      <section class="blk">
+        <p class="k">02 · IT security review</p>
+        <h2>Zero student data / FERPA-safe summary</h2>
+        <ul class="l">
+          <li>The labs are browser-based simulations that run on the student's own device.</li>
+          <li><strong>No student accounts, no login, no sign-up.</strong></li>
+          <li><strong>No personally identifiable information is collected</strong>, and no education records are created, stored, or received by See the Systems.</li>
+          <li>No advertising trackers and no third-party analytics in the labs.</li>
+          <li>Outside requests: lab pages load fonts from Google Fonts, and some lessons load the three.js library from cdn.jsdelivr.net. These requests carry no student data. A self-hosted bundle for institutions that block outside hosts is available on request as a deliverable.</li>
+          <li>Because the labs receive no student data, FERPA exposure is minimal. A HECVAT Lite has not been completed; it can be prepared for a campus review.</li>
+        </ul>
+      </section>
+
+      <section class="blk">
+        <p class="k">03 · Course integration</p>
+        <h2>LMS &amp; accessibility readiness</h2>
+        <p class="k" style="color:var(--faint);margin-top:2px">Canvas &amp; Blackboard</p>
+        <ul class="l">
+          <li>Every lesson can be linked directly or embedded with an iframe in a Canvas or Blackboard module.</li>
+          <li>Common Cartridge (<code>.imscc</code>) / LMS module packaging is prepared for licensed courses. SCORM and LTI 1.3 are not built yet.</li>
+          <li>A 1-page student worksheet and an instructor sheet per lab.</li>
+        </ul>
+        <p class="k" style="color:var(--faint);margin-top:5px">Accessibility</p>
+        <ul class="l">
+          <li>Keyboard-operable controls, high-contrast telemetry, and reduced-motion support.</li>
+          <li>A written accessibility note on WCAG 2.1 AA alignment and known gaps.</li>
+          <li>No VPAT / accessibility conformance report exists yet. It is a Campus-tier deliverable, committed to an agreed date. Departments are welcome to review a sample lab first.</li>
+        </ul>
+      </section>
+
+      <section class="blk">
+        <p class="k">04 · Purchasing</p>
+        <h2>Procurement checklist</h2>
+        <ul class="check">
+          <li>Purchase order accepted</li>
+          <li>W-9 available</li>
+          <li>Invoice payable by ACH or card (Stripe Invoicing)</li>
+          <li>Net-30 terms</li>
+          <li>Sole-source letter on request</li>
+          <li>One-page pilot agreement</li>
+          <li>Student-data &amp; privacy summary (this page)</li>
+          <li>Accessibility note</li>
+        </ul>
+        <p style="margin-top:6px;color:var(--dim)">The $1,200 pilot conversion and the $2,400 annual department license sit under typical department-chair signing thresholds, so a chair can often approve them from lab-fee or instructional-technology funds without a campus-wide bid.</p>
+        <p style="margin-top:5px"><strong>To start:</strong> send a message on LinkedIn (linkedin.com/in/virgil-renfroe-61b9a46a) naming your department, the courses, and 3–5 instructors for the pilot.</p>
+      </section>
+    </div>
+
+    <footer class="ft">
+      <span>See the Systems · Made by Virgil Renfroe</span>
+      <span class="cta">seethesystems.com/licensing</span>
+    </footer>
+  </main>
+</body>
+</html>
