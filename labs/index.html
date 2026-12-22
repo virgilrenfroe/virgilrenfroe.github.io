@@ -186,7 +186,7 @@
   </section>
 
   <main id="index">
-    <div class="index-head"><p>Index · 06 more instruments</p><p class="sub">Interactive STEM labs you can use in a browser.</p></div>
+    <div class="index-head"><p>Index · 07 instruments</p><p class="sub">Interactive STEM labs you can use in a browser.</p></div>
     <article class="spread spread--a" id="lab-01">
       <div class="plate-wrap">
         <a class="plate tilt" href="/how-machines-work/" tabindex="-1" aria-hidden="true">
@@ -199,7 +199,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">01<span> / 06</span></p>
+        <p class="ix">01<span> / 07</span></p>
         <h2 class="title"><a href="/how-machines-work/">How Machines Work</a></h2>
         <p class="desc">A gear train passes rotation from one tooth to the next.</p>
       </div>
@@ -216,7 +216,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">02<span> / 06</span></p>
+        <p class="ix">02<span> / 07</span></p>
         <h2 class="title"><a href="/physics-lab/">Physics Lab</a></h2>
         <p class="desc">Sixteen interactive physics lessons — mechanics, rotation, pendulums, waves, circuits, magnets, and light — with numbers that change as you play.</p>
       </div>
@@ -233,7 +233,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">03<span> / 06</span></p>
+        <p class="ix">04<span> / 07</span></p>
         <h2 class="title"><a href="/how-atoms-work/">Inside the Atom</a></h2>
         <p class="desc">An atom is the smallest piece of an element that still has that element’s chemistry.</p>
       </div>
@@ -250,7 +250,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">04<span> / 06</span></p>
+        <p class="ix">05<span> / 07</span></p>
         <h2 class="title"><a href="/soft-matter-lab/">Soft Matter Lab</a></h2>
         <p class="desc">A waves, cloth, flow, and surface-tension exhibit for shop class and intro physics.</p>
       </div>
@@ -267,7 +267,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">05<span> / 06</span></p>
+        <p class="ix">06<span> / 07</span></p>
         <h2 class="title"><a href="/light-lab/">Light Lab</a></h2>
         <p class="desc">An aperture is an opening that cuts a beam: some light gets through, and the rest is blocked.</p>
       </div>
@@ -284,7 +284,7 @@
         </a>
       </div>
       <div class="txt">
-        <p class="ix">06<span> / 06</span></p>
+        <p class="ix">07<span> / 07</span></p>
         <h2 class="title"><a href="/how-surfaces-work/">How Surfaces Work</a></h2>
         <p class="desc">Mirror or matte, sheen, wet or dry, retroreflective road signs, and refractive index — for art, design, and intro materials science.</p>
       </div>
@@ -395,7 +395,9 @@
 
   /* ---- pointer tilt with inertia (fine pointers only, never under reduced motion) ---- */
   if (fine && !reduce) {
-    document.querySelectorAll(".spread:not(.spread--pan) .tilt").forEach(function (el) {
+    function bindTilt(el) {
+      if (!el || el.__tiltBound) return;
+      el.__tiltBound = true;
       var cx = 0, cy = 0, tx = 0, ty = 0, ts = 1, cs = 1, raf = 0, clip = el.querySelector(".clip");
       function frame() {
         cx += (tx - cx) * 0.09; cy += (ty - cy) * 0.09; cs += (ts - cs) * 0.09;
@@ -412,7 +414,9 @@
         tx = ((e.clientX - b.left) / b.width - 0.5) * 2; ty = ((e.clientY - b.top) / b.height - 0.5) * 2; ts = 1.012; kick();
       });
       el.addEventListener("pointerleave", function () { tx = 0; ty = 0; ts = 1; kick(); });
-    });
+    }
+    document.querySelectorAll(".spread:not(.spread--pan) .tilt").forEach(bindTilt);
+    window.__labsBindTilt = bindTilt;
   }
 })();
 </script>
@@ -436,8 +440,9 @@
       var baseRailCount = rail.querySelectorAll("a.row").length;
       var baseSpreadCount = existingSpreads.length;
       var added = data.disciplines;
+      // One numbering for the whole page: the hero rail lists every lab, and Linear Algebra for
+      // Graphics (03) lives only in the hero, so it is counted in the total but has no spread below.
       var totalRail = baseRailCount + added.length;
-      var totalSpreads = baseSpreadCount + added.length;
 
       // Update live counter, stage denominator, and index head
       var liveEl = document.querySelector(".hud .live");
@@ -445,18 +450,17 @@
       var ciSpan = document.querySelector(".cap .ix span");
       if (ciSpan) ciSpan.textContent = "/ " + pad(totalRail);
       var idxHeadP = document.querySelector(".index-head p");
-      if (idxHeadP) idxHeadP.textContent = "Index · " + pad(totalSpreads) + " more instruments";
+      if (idxHeadP) idxHeadP.textContent = "Index · " + pad(totalRail) + " instruments";
 
       // Update existing spread denominators so numbering stays unified
       existingSpreads.forEach(function (art) {
         var sp = art.querySelector(".txt .ix span");
-        if (sp) sp.textContent = " / " + pad(totalSpreads);
+        if (sp) sp.textContent = " / " + pad(totalRail);
       });
 
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       added.forEach(function (d, idx) {
         var railNum = baseRailCount + idx + 1;
-        var spreadNum = baseSpreadCount + idx + 1;
         var href = d.href || ("/universal-labs/" + encodeURIComponent(d.slug) + "/");
         var title = d.labTitle || ((d.name || d.slug) + " Lab");
         var desc = d.description || ("Interactive " + (d.name || "systems") + " lab.");
@@ -471,7 +475,8 @@
         rail.appendChild(row);
 
         // Append matching spread to main index
-        var spreadClass = (spreadNum % 2 === 1) ? "spread spread--a" : "spread spread--b";
+        var pos = baseSpreadCount + idx + 1; // position among the spreads, used only for left/right alternation
+        var spreadClass = (pos % 2 === 1) ? "spread spread--a" : "spread spread--b";
         var art = document.createElement("article");
         art.className = spreadClass;
         art.id = "ulab-" + String(d.slug || idx).replace(/[^a-z0-9_-]/gi, "");
@@ -501,12 +506,14 @@
             '</a>' +
           '</div>' +
           '<div class="txt">' +
-            '<p class="ix">' + pad(spreadNum) + '<span> / ' + pad(totalSpreads) + '</span></p>' +
+            '<p class="ix">' + pad(railNum) + '<span> / ' + pad(totalRail) + '</span></p>' +
             '<h2 class="title"><a href="' + esc(href) + '">' + esc(title) + '</a></h2>' +
             '<p class="desc">' + esc(desc) + '</p>' +
             '<p class="meta-tag">' + esc(metaText) + '</p>' +
           '</div>';
         main.appendChild(art);
+        // Hover tilt is bound on load, before these spreads exist, so bind each new plate here.
+        if (window.__labsBindTilt) window.__labsBindTilt(art.querySelector(".plate.tilt"));
       });
     })
     .catch(function () { /* keep static labs intact if manifest unavailable */ });
