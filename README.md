@@ -23,4 +23,13 @@ See [architecture/THIRD_PARTY.md](architecture/THIRD_PARTY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Third-party material keeps its own license, as listed in the notices above.
+Copyright © 2026 Virgil Renfroe. All rights reserved.
+
+Visitors may view and use the labs on seethesystems.com for personal and classroom
+learning, but may not copy, redistribute, modify, rehost or sell the code or
+content without written permission, except as third-party licenses allow.
+
+Third-party components included with these labs keep their own licenses. See the
+third-party license and notice files served alongside them.
+
+See [LICENSE](LICENSE) and the [terms of use](https://seethesystems.com/terms.html). Third-party material keeps its own license, as listed in the notices above.
