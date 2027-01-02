@@ -1,8 +1,12 @@
-Copyright © 2026 Virgil Renfroe. All rights reserved.
+Copyright (c) 2026–2027 Virgil Renfroe. All rights reserved.
 
-Visitors may view and use the labs on seethesystems.com for personal and classroom
-learning, but may not copy, redistribute, modify, rehost or sell the code or
-content without written permission, except as third-party licenses allow.
+This repository and its contents, including the See the Systems site,
+pages, images, videos, and related materials, are proprietary.
 
-Third-party components included with these labs keep their own licenses. See the
-third-party license and notice files served alongside them.
+Visitors may view and use the labs on seethesystems.com for personal and
+classroom learning, but may not copy, redistribute, modify, rehost or sell
+the code or content without written permission, except as third-party
+licenses allow.
+
+Third-party components remain under their own licenses. See
+THIRD_PARTY_NOTICES, architecture/THIRD_PARTY.md, and credits.html.

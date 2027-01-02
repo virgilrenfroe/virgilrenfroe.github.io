@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Credits · See the Systems</title>
+<style>
+:root{--bg:#07090f;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--ink:#e8ecf4;--mut:#98a2b8;--acc:#7fd4ff;--gold:#f2c879}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#14203a 0%,var(--bg) 60%);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#bfe6ff 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px;margin:0 0 22px}
+.back{display:inline-block;margin:0 0 18px;color:var(--acc);text-decoration:none}
+.back:hover{text-decoration:underline}
+section{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;margin:0 0 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h2{font-size:16px;margin:0 0 10px}
+p,li{color:#d5dbe8}
+.mut{color:var(--mut)}
+ul{margin:0 0 14px;padding-left:1.2em}
+li{margin:0 0 8px}
+a{color:var(--acc)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:#d7ecff}
+</style>
+<link rel="stylesheet" href="./sts-copyright.css">
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./index.html">← Back to See the Systems</a>
+<h1>Credits</h1>
+<p class="sub">Third-party pieces verified in this repository’s public pages and shipped files. Only items actually loaded, embedded, or documented as used are listed.</p>
+
+<section>
+<h2>Fonts loaded from Google Fonts</h2>
+<p>These pages request webfonts from <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>:</p>
+<ul>
+<li><strong>Bricolage Grotesque</strong> — home, labs index, testing, terms, and the atoms demo. License: <a href="https://github.com/google/fonts/blob/main/ofl/bricolagegrotesque/OFL.txt">SIL Open Font License 1.1</a></li>
+<li><strong>Instrument Sans</strong> — home, labs index, testing, terms, and the atoms demo. License: <a href="https://github.com/google/fonts/blob/main/ofl/instrumentsans/OFL.txt">SIL Open Font License 1.1</a></li>
+<li><strong>Space Mono</strong> — home, labs index, testing, terms, and the atoms demo. License: <a href="https://github.com/google/fonts/blob/main/ofl/spacemono/OFL.txt">SIL Open Font License 1.1</a></li>
+<li><strong>Inter</strong> — architecture page and the architecture film. License: <a href="https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt">SIL Open Font License 1.1</a> · Project: <a href="https://github.com/rsms/inter">rsms/inter</a></li>
+</ul>
+<p class="mut">The OFL allows embedding. The font files themselves are not sold or redistributed as standalone fonts from this site.</p>
+</section>
+
+<section>
+<h2>Diagrams and architecture media</h2>
+<ul>
+<li><strong>open-diagram</strong> generated the SVG diagrams on the architecture page. The library source is not vendored here. License: <a href="https://github.com/lukendeasy/open-diagram/blob/main/LICENSE">MIT</a> · Project: <a href="https://github.com/lukendeasy/open-diagram">lukendeasy/open-diagram</a> · © 2026 Luke Deasy</li>
+<li><strong>Inter</strong> is recorded in the existing architecture notices as bundled with open-diagram. The generated SVGs draw lettering as shapes, so that Inter font file is not shipped in this repository. License: <a href="https://github.com/rsms/inter/blob/master/LICENSE.txt">SIL Open Font License 1.1</a></li>
+<li><strong>Mozart, Piano Sonata No. 16 in C major, K. 545, I. Allegro</strong> (Musopen recording) is the music bed in <code>architecture/media/labs-built-tour.mp4</code>. License: public domain (recording PD-author Musopen; music PD-old-100). Source: <a href="https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major,_k.545_%27sonata_facile%27_-_i._allegro.ogg">Wikimedia Commons</a>. Courtesy credit: <a href="https://musopen.org/">Musopen</a></li>
+</ul>
+</section>
+
+<section>
+<h2>Fonts embedded in the job-aid PDF</h2>
+<p><code>ld-samples/benefits-enrollment/job-aid.pdf</code> embeds subsetted fonts identified in the PDF font descriptors:</p>
+<ul>
+<li><strong>Roboto</strong> (Regular and Italic). License: <a href="https://github.com/googlefonts/roboto/blob/main/LICENSE">Apache License 2.0</a></li>
+<li><strong>Arimo</strong>. License: <a href="https://github.com/google/fonts/blob/main/ofl/arimo/OFL.txt">SIL Open Font License 1.1</a></li>
+<li><strong>DejaVu Sans</strong>. License: <a href="https://dejavu-fonts.github.io/License.html">Bitstream Vera / DejaVu license</a></li>
+</ul>
+</section>
+
+<section>
+<h2>three.js, HDRIs, textures, models, and other audio</h2>
+<ul>
+<li>This repository does not load three.js or three.js addons. The interactive labs live in their own repositories.</li>
+<li>No HDRI, EXR, or environment image files are loaded.</li>
+<li>Lab preview clips under <code>labs/clips/</code> are video-only recordings used as local posters and loops. No separate third-party texture, model, or audio files were found beside them.</li>
+<li><code>architecture/media/how-its-built-tour.mp4</code> and <code>labs/media/how-atoms-work-demo.mp4</code> contain audio tracks. This repository does not name a third-party source or license for those tracks.</li>
+</ul>
+</section>
+
+<section>
+<h2>What was checked</h2>
+<p>All public HTML pages, <code>visit.js</code>, the architecture diagrams and build scripts, shipped videos, and the job-aid PDF were scanned for CDN URLs, font loads, import maps, and references to HDRI, model, texture, and audio files. Existing notices in <a href="./architecture/THIRD_PARTY.md">architecture/THIRD_PARTY.md</a> were kept and copied into <a href="./THIRD_PARTY_NOTICES">THIRD_PARTY_NOTICES</a>.</p>
+</section>
+</div>
+<script src="./sts-copyright.js"></script>
+</body>
+</html>

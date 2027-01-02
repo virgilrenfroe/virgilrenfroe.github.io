@@ -1,0 +1,108 @@
+THIRD-PARTY NOTICES
+===================
+
+This file records third-party software and media verified in the
+See the Systems site repository (virgilrenfroe.github.io).
+The earlier architecture notices in architecture/THIRD_PARTY.md are kept.
+
+Google Fonts
+------------
+Loaded by public HTML pages from fonts.googleapis.com / fonts.gstatic.com.
+
+Bricolage Grotesque
+  Used by: index.html, labs/index.html, labs/atoms-demo.html,
+           testing/index.html, terms.html
+  License: SIL Open Font License 1.1
+  License URL: https://github.com/google/fonts/blob/main/ofl/bricolagegrotesque/OFL.txt
+
+Instrument Sans
+  Used by: index.html, labs/index.html, labs/atoms-demo.html,
+           testing/index.html, terms.html
+  License: SIL Open Font License 1.1
+  License URL: https://github.com/google/fonts/blob/main/ofl/instrumentsans/OFL.txt
+
+Space Mono
+  Used by: index.html, labs/index.html, labs/atoms-demo.html,
+           testing/index.html, terms.html
+  License: SIL Open Font License 1.1
+  License URL: https://github.com/google/fonts/blob/main/ofl/spacemono/OFL.txt
+
+Inter
+  Used by: architecture/index.html, architecture/film.html
+  License: SIL Open Font License 1.1
+  License URL: https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+  Project: https://github.com/rsms/inter
+
+open-diagram
+------------
+Used by: architecture diagrams (generated SVGs; library source not vendored)
+Homepage: https://github.com/lukendeasy/open-diagram
+License: MIT
+License URL: https://github.com/lukendeasy/open-diagram/blob/main/LICENSE
+Copyright (c) 2026 Luke Deasy
+
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Inter (bundled with open-diagram)
+---------------------------------
+Recorded in architecture/THIRD_PARTY.md: the generated SVGs draw Inter as
+shapes, so that font file is not shipped here.
+License: SIL Open Font License 1.1
+License URL: https://github.com/rsms/inter/blob/master/LICENSE.txt
+
+Mozart, Piano Sonata No. 16 in C major, K. 545, I. Allegro
+(Musopen recording)
+---------------------------------------------------------
+Used by: music bed in architecture/media/labs-built-tour.mp4
+Source: https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major,_k.545_%27sonata_facile%27_-_i._allegro.ogg
+License: Public domain (recording: PD-author Musopen; music: PD-old-100)
+Courtesy credit: https://musopen.org/
+
+Job-aid PDF fonts
+-----------------
+Used by: ld-samples/benefits-enrollment/job-aid.pdf
+Embedded families identified in the PDF font descriptors:
+
+Roboto
+  License: Apache License 2.0
+  License URL: https://github.com/googlefonts/roboto/blob/main/LICENSE
+
+Arimo
+  License: SIL Open Font License 1.1
+  License URL: https://github.com/google/fonts/blob/main/ofl/arimo/OFL.txt
+
+DejaVu Sans
+  License: Bitstream Vera / DejaVu license
+  License URL: https://dejavu-fonts.github.io/License.html
+
+Existing architecture notice
+----------------------------
+The table and notes previously published in architecture/THIRD_PARTY.md
+remain in that file and are incorporated here by reference.
+
+Not used / not found
+--------------------
+A scan of this repository found no three.js runtime, three.js addons,
+HDRI/EXR environment maps, or third-party 3D model files.
+
+Audio tracks are present in architecture/media/how-its-built-tour.mp4 and
+labs/media/how-atoms-work-demo.mp4. No source or license for those tracks
+is recorded in this repository.
