@@ -1,0 +1,139 @@
+/* Shared copyright footer for See the Systems dark-glass pages.
+   Overlay mode is used on fullscreen pages; flow mode is used on
+   scrolling pages such as the home page, labs index, and credits. */
+
+.sts-legal {
+  box-sizing: border-box;
+  color: #98a2b8;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sts-legal *,
+.sts-legal *::before,
+.sts-legal *::after {
+  box-sizing: border-box;
+}
+
+.sts-legal-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em 0.45em;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  background: rgba(16, 26, 46, 0.78);
+  box-shadow: 0 8px 24px -16px #000, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  text-align: center;
+}
+
+.sts-legal a {
+  color: #c9d7ee;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  pointer-events: auto;
+}
+
+.sts-legal a:hover,
+.sts-legal a:focus-visible {
+  color: #eaf7ff;
+}
+
+.sts-legal a:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.sts-legal-sep {
+  color: rgba(152, 162, 184, 0.7);
+  pointer-events: none;
+}
+
+.sts-legal-flow {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 36px));
+  margin: 28px auto 24px;
+}
+
+.sts-legal-flow .sts-legal-inner {
+  justify-content: flex-start;
+  background: rgba(16, 26, 46, 0.78);
+}
+
+.sts-legal-overlay {
+  position: fixed;
+  z-index: 25;
+  left: 8px;
+  right: 8px;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sts-legal-overlay .sts-legal-inner {
+  pointer-events: auto;
+  max-width: min(720px, calc(100vw - 16px));
+}
+
+.sts-legal-overlay[data-sts-place="bottom-right"] {
+  justify-content: flex-end;
+}
+
+.sts-legal-overlay[data-sts-place="bottom-left"] {
+  justify-content: flex-start;
+}
+
+.sts-legal-overlay[data-sts-place="top-center"],
+.sts-legal-overlay[data-sts-place="top-right"],
+.sts-legal-overlay[data-sts-place="above-panel"] {
+  bottom: auto;
+}
+
+/* In-place update of an older "© 2026 Virgil Renfroe · Terms" line. */
+.sts-copy.sts-legal {
+  display: inline-flex;
+  max-width: 100%;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  opacity: 1;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  white-space: normal;
+}
+
+.sts-copy .sts-legal-inner {
+  justify-content: flex-start;
+  background: rgba(16, 26, 46, 0.78);
+}
+
+@media (max-width: 420px) {
+  .sts-legal {
+    font-size: 10px;
+  }
+
+  .sts-legal-inner {
+    padding: 5px 8px;
+    gap: 0.12em 0.35em;
+  }
+
+  .sts-legal-flow {
+    width: calc(100% - 24px);
+    margin: 22px auto 18px;
+  }
+
+  .sts-copy.sts-legal {
+    display: flex;
+    margin: 0.45em 0 0;
+  }
+}

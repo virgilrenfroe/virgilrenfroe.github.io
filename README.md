@@ -19,11 +19,11 @@ Static files served by GitHub Pages, with the custom domain in `CNAME`. No build
 
 ## Third-party notices
 
-See [architecture/THIRD_PARTY.md](architecture/THIRD_PARTY.md).
+See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES), [credits.html](credits.html), and [architecture/THIRD_PARTY.md](architecture/THIRD_PARTY.md).
 
 ## License
 
-Copyright © 2026 Virgil Renfroe. All rights reserved.
+Copyright (c) 2026–2027 Virgil Renfroe. All rights reserved.
 
 Visitors may view and use the labs on seethesystems.com for personal and classroom
 learning, but may not copy, redistribute, modify, rehost or sell the code or
